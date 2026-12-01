@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WowSpeak Escape Room — 13+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a24;--gold:#f2b544;--gold2:#ffd889;--panel:rgba(20,16,30,.86);--ok:#3fbf6a;--bad:#e25555;--txt:#fff6e6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0d0b12;color:var(--txt);font-family:Montserrat,Arial,sans-serif;overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+#app{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,calc(100vh*1.5));height:min(100vh,calc(100vw/1.5));background:#000;overflow:hidden;border-radius:6px}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center}
+.screen.on{display:flex}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.25),rgba(0,0,0,.75));z-index:1}
+.box{position:relative;z-index:2;background:var(--panel);border:1px solid rgba(242,181,68,.45);border-radius:22px;padding:2.4vh 3vw;max-width:88%;box-shadow:0 10px 40px rgba(0,0,0,.6);text-align:center}
+h1{font-weight:800;font-size:5vh;margin:.3em 0;color:var(--gold2);letter-spacing:.02em}
+h2{font-weight:800;font-size:3.6vh;margin:.2em 0 .5em;color:var(--gold2)}
+.ru{font-size:2.4vh;line-height:1.45;color:#f1e7d6}
+.en{font-size:2.2vh;color:#c9bda8;font-style:italic;margin-top:.6em}
+.brand{position:absolute;left:2vw;top:2vh;z-index:5;font-weight:800;font-size:2.2vh;color:var(--gold2);letter-spacing:.06em;text-shadow:0 2px 6px #000}
+.brand small{display:block;font-weight:500;font-size:1.5vh;color:#d9cbb4;letter-spacing:.02em}
+.btn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink);border:0;border-radius:14px;padding:1.4vh 2.6vw;font-size:2.4vh;font-weight:800;box-shadow:0 4px 0 #a36f12}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a36f12}
+.btn.ghost{background:rgba(255,255,255,.1);color:var(--txt);box-shadow:none;border:1px solid rgba(255,255,255,.3)}
+/* верхняя панель */
+#topbar{position:absolute;right:1.2vw;top:1.4vh;z-index:20;display:flex;gap:.6vw}
+.tb{background:rgba(20,16,30,.8);border:1px solid rgba(242,181,68,.5);color:var(--txt);border-radius:12px;padding:.8vh 1vw;font-size:2.2vh;font-weight:700}
+.tb.plan{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink)}
+#parts{position:absolute;left:50%;transform:translateX(-50%);top:1.4vh;z-index:20;display:none;gap:.4vw}
+#parts button{background:rgba(20,16,30,.8);border:1px solid rgba(255,255,255,.25);color:#d8ccb8;border-radius:10px;padding:.5vh .9vw;font-size:1.7vh;font-weight:700}
+#parts button.cur{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+#nav{position:absolute;right:1.2vw;bottom:1.6vh;z-index:45;display:flex;gap:.6vw}
+#nav button{font-size:2.3vh}
+.hint{position:absolute;left:1.2vw;bottom:1.6vh;z-index:20}
+/* комната */
+.room .obj{position:absolute;z-index:3;transform:translate(-50%,-100%);cursor:pointer;transition:transform .2s,filter .2s}
+.room .obj img{height:100%;width:auto;display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))}
+.room .obj.live img{animation:glow 2.2s ease-in-out infinite}
+.room .obj:hover{transform:translate(-50%,-100%) scale(1.08)}
+.room .obj.done{cursor:default;opacity:.55}
+.room .obj.cut{transform:none}
+.room img.front{position:absolute;z-index:4;pointer-events:none;object-fit:fill}
+.room .obj.cut img{width:100%;height:100%;object-fit:fill;filter:none}
+.room .obj.cut.live img{animation:glow2 2.2s ease-in-out infinite}
+.room .obj.cut:hover{transform:scale(1.06)}
+.room .obj.cut.done{opacity:1}.room .obj.cut.done img{visibility:hidden}.room .obj.cut.done:hover{transform:none}
+@keyframes glow2{0%,100%{filter:drop-shadow(0 0 .2vh rgba(255,216,137,.5))}50%{filter:drop-shadow(0 0 1.6vh rgba(255,216,137,1)) drop-shadow(0 0 .5vh rgba(255,240,200,.9)) brightness(1.12)}}
+.room .obj.done:hover{transform:translate(-50%,-100%)}
+.room .obj .shd{position:absolute;left:8%;right:8%;bottom:-5%;height:14%;background:radial-gradient(ellipse at center,rgba(0,0,0,.6),rgba(0,0,0,0) 70%);z-index:-1;pointer-events:none}
+.room .obj .tick{position:absolute;right:-.6vw;top:-.6vh;background:var(--ok);color:#fff;border-radius:50%;width:3.2vh;height:3.2vh;font-size:2vh;display:none;align-items:center;justify-content:center;font-weight:800}
+.room .obj.done .tick{display:flex}
+.room .obj.cut .tick{right:auto;transform:translate(-50%,-50%)}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,216,137,0)) drop-shadow(0 6px 8px rgba(0,0,0,.6))}50%{filter:drop-shadow(0 0 1.4vh rgba(255,216,137,.95)) drop-shadow(0 6px 8px rgba(0,0,0,.6))}}
+.roomTitle{pointer-events:none;position:absolute;left:50%;top:7vh;transform:translateX(-50%);z-index:4;background:var(--panel);border-radius:14px;padding:.8vh 1.6vw;font-weight:800;font-size:2.4vh;color:var(--gold2);white-space:nowrap}
+.roomTip{pointer-events:none;position:absolute;left:50%;top:13vh;transform:translateX(-50%);z-index:4;background:var(--panel);border-radius:14px;padding:.8vh 1.6vw;font-size:2vh;white-space:nowrap}
+/* конверт с кусками записки (45) */
+#env{pointer-events:none;position:absolute;left:1.4vw;top:1.6vh;z-index:15;display:none;align-items:center;gap:.8vw;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+#env svg{width:10vh;height:7.2vh;display:block;transition:transform .25s}
+#env.pulse svg{transform:scale(1.18)}
+#env .cnt{background:rgba(20,16,30,.85);border:1px solid rgba(242,181,68,.6);color:var(--gold2);font-weight:800;font-size:2.4vh;border-radius:12px;padding:.6vh 1vw;white-space:nowrap}
+.fly{position:absolute;z-index:44;pointer-events:none;transition:left .8s cubic-bezier(.5,0,.6,1),top .8s cubic-bezier(.5,0,.6,1),width .8s,opacity .8s;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+/* задание */
+.task{position:relative;z-index:2;width:92%;height:82%;overflow:hidden;background:var(--panel);border:1px solid rgba(242,181,68,.4);border-radius:22px;padding:2vh 2vw;display:flex;flex-direction:column}
+.task .head{display:flex;align-items:center;gap:1vw;margin-bottom:1vh}
+.task .head img{height:6vh}
+.task .head .ttl{font-size:2.5vh;font-weight:800;color:var(--gold2);text-align:left}
+.task .head .cnt{margin-left:auto;font-size:1.9vh;color:#bfb39e;white-space:nowrap}
+.task .body{flex:1;display:flex;gap:2vw;align-items:safe center;justify-content:safe center;min-height:0}
+.task .pic{flex:0 1 50%;min-width:0;max-width:50%;max-height:100%;display:flex;align-items:center;justify-content:center}
+.task .pic img{max-width:100%;max-height:58vh;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.6)}
+.task .side{flex:1;display:flex;flex-direction:column;align-items:center;gap:1.6vh;min-width:0}
+.q{font-size:3.1vh;font-weight:700;text-align:center;line-height:1.35}
+.opts{display:flex;flex-wrap:wrap;gap:1vw;justify-content:center}
+.opt{background:#f7efe0;color:var(--ink);border:3px solid transparent;border-radius:14px;padding:1.2vh 1.6vw;font-size:2.6vh;font-weight:700;min-width:10vw}
+.opt.ok{background:var(--ok);color:#fff}.opt.bad{background:var(--bad);color:#fff}.opt.show{border-color:var(--ok)}
+.opt[disabled]{cursor:default}
+.fix{font-size:2.4vh;color:#9ff0b6;min-height:3vh}
+.task .pic.wide{flex:1 1 58%;max-width:58%}
+.imgs2{display:flex;gap:1vw;width:100%;align-items:stretch;justify-content:center}
+.imgs2 .ic{flex:1 1 0;min-width:0;height:34vh;background:rgba(255,255,255,.07);border:1px solid rgba(242,181,68,.3);border-radius:16px;padding:1.2vh;display:flex;align-items:center;justify-content:center}
+.task .pic .imgs2 img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:none;border-radius:0}
+.listen .pic{flex:0 0 26%;max-width:26%;flex-direction:column}
+.listen .player{flex-direction:column;border-radius:20px;padding:2vh 1vw}
+.listen .player .bar{width:18vw}
+.qlist{align-items:stretch!important;gap:1.6vh!important;overflow:auto;max-height:100%;padding-right:.5vw}
+.qblock{background:rgba(255,255,255,.05);border-radius:14px;padding:1vh 1vw}
+.qblock .q{font-size:2.5vh;text-align:left}
+.qblock .opts{justify-content:flex-start;margin-top:.6vh}
+.qblock .opt{font-size:2.1vh;padding:.7vh 1.1vw;min-width:0}
+.oralq{max-width:100%!important;width:100%;padding:1.6vh 2vw!important}
+.oralq .qq{font-size:3vh;margin:0}
+.fixline .chip{font-size:2.8vh}
+.chip.pic{padding:.4vh}.chip.pic img{height:12vh}
+.dragghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%) scale(1.05);opacity:.92;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.checkb{margin-top:1.2vh}.checkb[disabled]{opacity:.6}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.flag{width:22vh;height:14.6vh;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.6);overflow:hidden}
+.family{display:grid;grid-template-columns:repeat(3,auto);gap:.6vh 1.6vw;justify-items:center;align-items:end}
+.family .p{text-align:center;font-size:1.8vh;font-weight:700}
+.family .p img{height:11vh;display:block;margin:0 auto}
+.family .p small{display:block;color:#bfb39e;font-weight:500}
+/* сортировка, пары, порядок */
+.chips{display:flex;flex-wrap:wrap;gap:.8vw;justify-content:center}
+.chip{background:#f7efe0;color:var(--ink);border:3px solid transparent;border-radius:12px;padding:.8vh 1vw;font-size:2.2vh;font-weight:700;display:flex;align-items:center;gap:.5vw}
+.chip img{height:6vh}
+.chip.sel{border-color:var(--gold)}
+.chip.ok{background:#d9f5df}.chip.bad{background:#ffd9d9}
+.groups{display:flex;gap:1.2vw;width:100%;justify-content:center}
+.grp{flex:1;max-width:30vw;min-height:20vh;border:2px dashed rgba(242,181,68,.6);border-radius:16px;padding:1vh .8vw;display:flex;flex-direction:column;align-items:center;gap:.6vh;cursor:pointer}
+.grp .gt{font-size:2.3vh;font-weight:800;color:var(--gold2)}
+.grp .chips{gap:.5vw}
+.side > .chips{width:100%;flex-shrink:0}
+.task .chip.pic,.task .mi.pic{flex:0 0 auto;max-width:none;max-height:none;min-width:0}
+.task .chip.pic img{box-shadow:none;border-radius:8px}
+.match{display:flex;gap:3vw;width:100%;justify-content:center;align-items:flex-start}
+.match .col{display:flex;flex-direction:column;gap:1.2vh;align-items:stretch;justify-content:center}
+.match .col .mi{font-size:2.5vh}
+.match .col.imgs{display:grid;grid-template-columns:repeat(2,auto);gap:1.2vh 1.2vw}
+.mi{background:#f7efe0;color:var(--ink);border:3px solid transparent;border-radius:12px;padding:.9vh 1vw;font-size:2.2vh;font-weight:700;text-align:left}
+.mi img{height:17vh;display:block;border-radius:8px}
+.mi.pic{padding:.4vh}
+.mi.sel{border-color:var(--gold)}.mi.ok{background:#bfeccb}.mi.bad{background:#ffc9c9}
+/* значки после Check (замечание 51) */
+.chip,.mi,.slot{position:relative}
+.chip.ok::after,.mi.ok::after,.slot.ok::after,.chip.bad::after,.mi.bad::after,.slot.bad::after{position:absolute;top:-1.1vh;right:-1.1vh;width:3vh;height:3vh;border-radius:50%;color:#fff;font-size:1.9vh;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 2px 5px rgba(0,0,0,.45);z-index:2}
+.chip.ok::after,.mi.ok::after,.slot.ok::after{content:'✓';background:var(--ok)}
+.chip.bad::after,.mi.bad::after,.slot.bad::after{content:'✗';background:var(--bad)}
+/* слово → поле под картинкой (замечание 47) */
+.mpool{min-height:6vh;width:100%}
+.mcards{display:flex;flex-wrap:nowrap;gap:1.4vh 1.4vw;justify-content:center;width:100%}
+.mcard{display:flex;flex-direction:column;align-items:center;gap:.8vh;background:rgba(255,255,255,.07);border:2px solid rgba(242,181,68,.35);border-radius:16px;padding:1vh;cursor:pointer}
+.mcard{flex:0 1 22%;min-width:0}
+.mcard img{height:17vh;max-width:100%;object-fit:contain;display:block;border-radius:10px}
+.slot{width:100%;min-width:0;min-height:5.2vh;border:2px dashed rgba(242,181,68,.7);border-radius:30px;display:flex;align-items:center;justify-content:center;padding:.2vh .4vw}
+.slot.ok{border:2px solid var(--ok);background:rgba(63,191,106,.18)}.slot.bad{border:2px solid var(--bad);background:rgba(226,85,85,.18)}
+.slot .chip{border-radius:30px}
+.mright{font-size:1.9vh;color:#9ff0b6;min-height:2.4vh;font-weight:700}
+/* стрелки в парах «текст — текст» (замечание 53) */
+.match.txt{position:relative;gap:11vw}
+.match.txt .col{flex:0 1 36%}
+.match.txt svg.arr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+/* животные в реальном размере (42–43) */
+.zoo{display:flex;align-items:flex-end;justify-content:center;gap:2.4vh;width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(242,181,68,.3);border-radius:16px;padding:2vh 1.6vh 1.6vh;border-bottom:4px solid rgba(242,181,68,.45)}
+.task .pic .zoo img{width:auto;max-width:none;max-height:none;box-shadow:none;border-radius:0;display:block}
+/* второй шаг вопроса: ответить устно (40) */
+.then{margin-top:1.4vh;padding:1.2vh 1.6vw;border:2px solid var(--gold);border-radius:16px;background:rgba(242,181,68,.12);font-size:2.6vh;font-weight:700;text-align:center}
+.then .answer{font-size:2.4vh;min-height:0;margin-top:.6vh}
+.mi .tag{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:0 .4vw;font-size:1.6vh;margin-top:.3vh}
+.ord .line{min-height:7vh;border-bottom:3px solid rgba(242,181,68,.7);display:flex;flex-wrap:wrap;gap:.6vw;justify-content:center;align-items:center;padding:.6vh;width:90%}
+.hot{position:relative;height:60vh}
+.hot img{height:100%}
+.hot .arrow{position:absolute;width:5vh;height:5vh;transform:translate(-50%,-50%);border-radius:50%;border:.6vh solid #ff4d4d;box-shadow:0 0 0 .5vh rgba(255,255,255,.8);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.25)}}
+.player{display:flex;align-items:center;gap:1vw;background:rgba(255,255,255,.08);border-radius:40px;padding:1vh 1.4vw}
+.player button{width:7vh;height:7vh;border-radius:50%;border:0;background:var(--gold);font-size:3vh}
+.player .bar{width:24vw;height:1vh;background:rgba(255,255,255,.2);border-radius:1vh;overflow:hidden}
+.player .bar i{display:block;height:100%;width:0;background:var(--gold)}
+.phone{font-size:8vh}
+.sus{display:flex;gap:1vw}
+.sus button{border:3px solid transparent;background:#f7efe0;border-radius:14px;padding:.4vh}
+.sus img{height:20vh;display:block}
+.sus button.ok{border-color:var(--ok);background:#bfeccb}.sus button.bad{border-color:var(--bad);background:#ffc9c9}
+/* называем предмет / and you */
+.big{height:42vh;filter:drop-shadow(0 10px 20px rgba(0,0,0,.7))}
+.ask{font-size:4.2vh;font-weight:800;color:var(--gold2);margin:1vh 0}
+.answer{font-size:3vh;font-weight:700;color:#9ff0b6;min-height:4vh}
+.card{background:linear-gradient(160deg,#2b2240,#191424);border:2px solid var(--gold);border-radius:22px;padding:3vh 3vw;max-width:70%;text-align:center}
+.card .lbl{font-size:2vh;letter-spacing:.2em;color:var(--gold);font-weight:800}
+.card .qq{font-size:3.6vh;font-weight:700;margin-top:1vh;line-height:1.35}
+/* записка */
+#noteStage{position:relative;width:60vh;height:40vh}
+#noteStage canvas{position:absolute;left:0;top:0;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+/* замок */
+.lockbox{display:flex;gap:1vw;justify-content:center;margin:2vh 0}
+.lockbox span{width:6vh;height:8.4vh;border-radius:10px;background:#111;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:5vh;font-weight:800;color:var(--gold2);transition:transform .3s}
+.lockbox span.in{transform:scale(1.15)}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:30}
+.toast{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:40;background:#1d1830;cursor:pointer;border:2px solid var(--gold);border-radius:20px;padding:2vh 2.4vw;text-align:center;font-size:2.6vh;font-weight:700;display:none}
+.toast canvas{max-width:30vh;max-height:24vh;display:block;margin:2.4vh auto 2.6vh}
+.toast .btn{display:block;margin:0 auto}
+.tbg{position:absolute;inset:0;z-index:39;background:rgba(8,6,14,.82);display:none}
+#loader{position:fixed;inset:0;z-index:999;background:#0d0b12;color:var(--gold2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;font-weight:800;font-size:3vh}
+#loader .b{width:40vw;height:1.2vh;background:#2a2238;border-radius:1vh;overflow:hidden}#loader .b i{display:block;height:100%;width:0;background:var(--gold)}
+</style>
+</head>
+<body>
+<div id="loader"><div>Loading…</div><div class="b"><i id="lbar"></i></div></div>
+<div id="app"><div id="stage">
+  <div id="topbar"><button class="tb plan" id="checkBtn" title="Чек-лист (для менеджера)">✅</button><button class="tb plan" id="planBtn" title="План урока (для менеджера)">📋</button><button class="tb" id="finBtn" title="Открыть замок и закончить">🚪</button></div>
+  <div id="parts"></div>
+  <div id="screens"></div>
+  <div id="env"></div>
+  <div id="nav"><button class="btn ghost" id="restartBtn" title="Начать урок заново">↻</button><button class="btn ghost" id="backBtn">←</button><button class="btn" id="nextBtn">Next ➜</button></div>
+  <div class="tbg" id="tbg"></div><div class="toast" id="toast"></div>
+  <canvas id="fx"></canvas>
+</div></div>
+<script>
+const D = {"media": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/mvu_13plus/", "audio": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/mvu_13plus/", "family": [["fam_grandfather", "George", "grandfather"], ["fam_grandmother", "Rose", "grandmother"], ["fam_uncle", "Bob", "uncle"], ["fam_father", "Mark", "father"], ["fam_mother", "Kate", "mother"], ["fam_aunt", "Lily", "aunt"], ["fam_boy", "Tom", "Tom, 14"], ["fam_girl", "Emma", "Emma, 10"]], "checklist": [{"title": "ЧАСТЬ 1. Уровень А1.1 – А1.2", "blocks": [["PR 1 Unit 0-4", ["Families", "Countries", "School objects", "To be", "Have got", "There is"]], ["PR 1 Unit 5-9", ["Sports", "Body parts", "Food and drinks", "Present Simple", "Can/Can’t", "Some, any, lots of"]], ["PR 1 Unit 10-14", ["Jobs", "Transport", "Entertainment", "Present Simple vs Present Continuous", "Adverbs of frequency", "Let’s…"]], ["PR 1 Unit 15-20", ["Weather", "Pets and farm animals", "Clothes", "Need, want", "Comparatives", "Past Simple"]]]}, {"title": "ЧАСТЬ 2. Уровень А2.1 – В1.1", "blocks": [["PR 2 Unit 0-4", ["Sports", "Daily routines and food", "Emotions", "Present Simple vs Present Continuous", "Like / love / hate + -ing", "Past Simple of be (was / were)"]], ["PR 3 Unit 1-4", ["Personality adjectives", "Geographical features and animals", "Homes", "Present Simple vs Present Continuous", "Past Simple", "Past Continuous vs Past Simple"]], ["PR 4 Unit 1-4", ["Describing people", "Clothes", "Sports", "Present Simple vs Present Continuous", "Comparatives and superlatives (not as … as)", "Past Continuous"]], ["PR 2 Unit 5-9", ["Jobs and work", "Holidays", "Clothes and materials", "Past Simple: regular and irregular verbs", "Past Simple: negatives and questions", "Someone, anyone, everyone"]], ["PR 3 Unit 5-9", ["School subjects", "Materials and describing objects", "Household appliances", "Comparative and superlative adverbs", "Future with will, may, might", "Must / have to / don’t have to"]], ["PR 4 Unit 5-9", ["Crime and criminals", "City problems", "Money and shopping", "Past Simple vs Past Continuous", "Have to / must / should", "Be going to vs Present Continuous for future"]], ["PR 2 Unit 10-15", ["Buying and selling", "Technology and the internet", "Health and illness", "Some, any, a lot of, a few", "Comparatives and superlatives", "Should / shouldn’t"]], ["PR 3 Unit 10-15", ["Relationships and the internet", "Places in a city", "Films", "Gerunds and infinitives", "Relative pronouns who / which / that", "Present Perfect (ever, never, just, yet, already, for, since)"]], ["PR 4 Unit 10-15", ["Food and drink adjectives", "Body, health and illnesses", "Computer phrases", "Present Perfect vs Past Simple (for / since)", "Modals of probability", "Relative clauses"]], ["PR 2 Unit 16-20", ["Animals", "Television and entertainment", "School and trips", "Past Simple vs Past Continuous", "Going to", "Have to / don’t have to"]], ["PR 3 Unit 16-20", ["Body parts and health", "Books and reading", "Cooking and ingredients", "Present Perfect vs Past Simple", "1st Conditional", "Present Simple and Past Simple Passive"]], ["PR 4 Unit 16-20", ["Jobs", "Arts and entertainment", "Collocations with look, see, watch", "Zero and 1st Conditional", "2nd Conditional", "Reported speech"]]]}, {"title": "ЧАСТЬ 3. Уровень В1.2 – В2.2", "blocks": [["PR 5 Unit 1-4", ["Shopping", "Personality adjectives", "Sport phrases", "Determiners", "Ing forms", "Past Simple and used to"]], ["PR 6 Unit 1-4", ["Education", "Phrasal verbs for relationships", "Natural disasters", "Question forms (complex)", "Past tense review", "Making comparisons (too, so, such)"]], ["PR 7 Unit 1-4", ["Online, films and media", "Abstract nouns", "Stress and health", "Simple, continuous or perfect", "Present Perfect Simple and Continuous", "Modals of necessity and obligation"]], ["PR 5 Unit 5-9", ["Health verbs", "Music", "Technology", "Modals of obligation and advice", "Present Perfect vs Past Simple", "Future forms and Future Continuous"]], ["PR 6 Unit 5-9", ["Food and drink phrasal verbs", "Fiction", "Money", "Relative clauses", "Modals of ability and possibility", "Future: plans, intentions, predictions"]], ["PR 7 Unit 5-9", ["History", "Expressing emotions", "Community", "Present and past habits", "Narrative tenses", "Future Continuous and perfect"]], ["PR 5 Unit 10-15", ["Nature and wildlife", "Social media", "Cooking verbs", "2nd Conditional", "Past Perfect", "Passive (incl. modal passives)"]], ["PR 6 Unit 10-15", ["Personality adjectives", "Accidents and emergencies", "Reporting verbs", "Passive: complex forms", "Reported questions and requests", "Causative (have / get something done)"]], ["PR 7 Unit 10-15", ["Phrasal verbs: relationships", "Leadership and achievement", "Global issues", "Modals in the past", "Passive and causative", "Reported speech"]], ["PR 5 Unit 16-20", ["Film", "Verbs of communication", "Hopes and dreams", "Reported speech and reporting verbs", "Reported questions", "Causative have"]], ["PR 6 Unit 16-20", ["Climate change", "Art", "Crime and criminals", "2nd Conditional and I wish", "Modals of deduction in the past", "3rd conditional and wish + past perfect"]], ["PR 7 Unit 16-20", ["Advertising", "The world of work", "Idioms", "3rd and mixed Conditionals", "Uses of verb + -ing", "Determiners"]]]}], "parts": [{"room": "room1_v2", "room_name": "🛋 The Living Room", "intro": "", "intro_en": "You are locked in the WowSpeak Escape Room! Find the pieces of the secret note to open the door.", "objects": [{"id": "family_photo", "img": "family_photo", "x": 84, "y": 50, "h": 12, "wall": 0, "name": "a family photo", "ask": "What’s this?", "name_t": [], "tasks": [{"kind": "choice", "title": "Посмотри на семейное дерево Тома и выбери верный вариант", "en": "Look at the family tree and choose.", "image": "family_tree", "items": [{"q": "Bob is Emma’s ___ .", "o": ["uncle", "father", "grandfather"], "t": ["p1b1t1"]}, {"q": "Mark and Kate ___ Tom’s parents.", "o": ["are", "is", "am"], "t": ["p1b1t4"]}]}], "you": [["Tell me about your family.", ["p1b1t1", "p1b1t4"]]], "cut": {"room": "room1_v2", "x": 79.56, "y": 33.59, "w": 9.9, "h": 11.91, "tx": 88.7, "ty": 9.6}}, {"id": "schoolbag", "img": "schoolbag", "x": 30.7, "y": 88, "h": 19, "wall": 0, "name": "a schoolbag (a backpack)", "ask": "What’s this?", "name_t": ["p1b1t3"], "tasks": [{"kind": "choice", "title": "Это рюкзак Тома. Посмотри, что в нём лежит, и выбери верный вариант", "en": "Look and choose.", "image": "schoolbag_open", "items": [{"q": "There ___ two pens.", "o": ["are", "is", "am"], "t": ["p1b1t6"]}, {"q": "Tom ___ got a pencil case.", "o": ["has", "have", "is"], "t": ["p1b1t5"]}]}], "you": [["What have you got in your school bag?", ["p1b1t3", "p1b1t5"]]], "cut": {"room": "room1_v2", "x": 20.05, "y": 46.29, "w": 11.07, "h": 21.09, "tx": 80.9, "ty": 7.6}}, {"id": "passport", "img": "passport", "x": 41, "y": 68, "h": 5, "wall": 0, "name": "a passport", "ask": "What’s this?", "name_t": [], "tasks": [{"kind": "choice", "title": "Это паспорт друга Тома. Посмотри на флаг и выбери верный вариант", "en": "Look at the flag and choose.", "items": [{"flag": "de", "q": "Hans is from Germany. He’s ___ .", "o": ["German", "Germany", "Germanish"], "t": ["p1b1t2"]}]}], "you": [["Where are you from? Which country would you like to visit?", ["p1b1t2"]]], "cut": {"room": "room1_v2", "x": 37.89, "y": 62.5, "w": 10.42, "h": 7.03, "tx": 68.4, "ty": 13.4}}, {"id": "fruit_bowl", "img": "fruit_bowl", "x": 50, "y": 68.3, "h": 9, "wall": 0, "name": "fruit (a bowl of fruit)", "ask": "What’s this?", "name_t": ["p1b2t3"], "tasks": [{"kind": "choice", "title": "Фрукты есть в вазе, а что в холодильнике у Тома? Выбери слово", "en": "Look and choose.", "image": "fridge_open", "items": [{"q": "There is ___ milk in the fridge.", "o": ["some", "any", "a"], "t": ["p1b2t6"]}, {"q": "There aren’t ___ apples in the fridge.", "o": ["any", "some", "a"], "t": ["p1b2t6"]}]}], "you": [["What do you usually have for breakfast?", ["p1b2t3"]]], "cut": {"room": "room1_v2", "x": 51.17, "y": 53.32, "w": 12.11, "h": 14.84, "tx": 84.6, "ty": 8.9}}, {"id": "football", "img": "football", "x": 21, "y": 96.6, "h": 11, "wall": 0, "name": "a football (a ball)", "ask": "What’s this?", "name_t": ["p1b2t1"], "tasks": [{"kind": "hotspot", "title": "Это Том, он играет в футбол. Что показывает стрелка? Выбери слово", "en": "Look and choose one word.", "image": "athlete", "words": ["head", "arm", "hand", "knee", "foot", "leg"], "items": [{"x": 33, "y": 71, "a": "knee", "t": ["p1b2t2"]}, {"x": 48, "y": 6, "a": "head", "t": ["p1b2t2"]}]}, {"kind": "choice", "title": "Том очень любит спорт. Посмотри на картинку и выбери верный вариант", "en": "Look and choose.", "items": [{"img": "sport_bike", "q": "___ Tom ride a bike to school?", "o": ["Does", "Do", "Is"], "t": ["p1b2t4"], "then": "Now answer the question: Does Tom ride a bike to school?", "then_exp": "Yes, he does."}, {"img": "sport_tennis", "q": "Tom can play tennis, but he ___ play basketball.", "o": ["can’t", "can", "don’t can"], "t": ["p1b2t5"]}]}], "you": [], "cut": {"room": "room1_v2", "x": 9.44, "y": 77.15, "w": 10.48, "h": 15.62, "tx": 86.6, "ty": 9.4}}, {"id": "bus", "img": "bus", "x": 93.5, "y": 50, "h": 6, "wall": 0, "name": "a bus", "ask": "What’s this?", "name_t": ["p1b3t2"], "tasks": [{"kind": "oral", "title": "Вид из окна. Спросите ученика, кого он видит и чем люди заняты; ответов на экране нет", "image": "street", "en": "Look out of the window!", "qs": [["Who can you see? What do they do?", ["p1b3t1"], "a police officer, a doctor, a chef…"], ["What is she doing?", ["p1b3t4"], "She is riding a bike."], ["What’s on the bridge?", ["p1b3t2"], "a train"]]}], "you": [], "cut": {"room": "room1_v2", "x": 14.84, "y": 17.19, "w": 8.2, "h": 6.25, "tx": 89.7, "ty": 9.9}}, {"id": "cinema_tickets", "img": "cinema_tickets", "x": 59.6, "y": 68, "h": 5, "wall": 0, "name": "cinema tickets", "ask": "What are these?", "name_t": ["p1b3t3"], "tasks": [{"kind": "order", "title": "Том и его друзья любят кино. Собери предложение", "en": "Put the words in order.", "items": [{"s": "I always go to the cinema on Fridays.", "t": ["p1b3t5"]}]}, {"kind": "choice", "title": "У Тома два билета в кино. Выбери верный вариант", "en": "Choose the right answer.", "items": [{"q": "Let’s ___ to the cinema tonight!", "o": ["go", "going", "to go"], "t": ["p1b3t6"]}]}], "you": [["How often do you go to the cinema? What are your favourite places in your city?", ["p1b3t5", "p1b3t3"]]], "cut": {"room": "room1_v2", "x": 88.67, "y": 44.14, "w": 9.11, "h": 5.37, "tx": 77.5, "ty": 14.0}}, {"id": "umbrella", "img": "umbrella", "x": 82, "y": 93, "h": 16, "wall": 0, "name": "an umbrella", "ask": "What’s this?", "name_t": [], "tasks": [{"kind": "sort", "title": "Завтра едем на море: солнечно и жарко. Что берём, а что оставляем? Ученик раскладывает и называет каждую вещь вслух", "en": "What do you take? Sort and name.", "image": "w_sunny", "groups": ["Take ✅", "Don’t take ❌"], "items": [{"w": "shorts", "img": "cl_shorts", "g": 0, "t": ["p1b4t3"]}, {"w": "a T-shirt", "img": "cl_tshirt", "g": 0, "t": ["p1b4t3"]}, {"w": "a jacket", "img": "cl_jacket", "g": 1, "t": ["p1b4t3"]}, {"w": "a scarf", "img": "cl_scarf", "g": 1, "t": ["p1b4t3"]}]}, {"kind": "choice", "title": "Выбери слово", "en": "Choose the right word.", "items": [{"q": "Tom ___ to the beach every summer.", "o": ["goes", "go", "gos"], "t": ["p1b2t4"]}]}], "you": [["What’s the weather like today? What do you need for a trip to the mountains?", ["p1b4t1", "p1b4t4", "p1b4t3"]]], "cut": {"room": "room1_v2", "x": 66.54, "y": 29.1, "w": 5.21, "h": 30.86, "tx": 86.3, "ty": 7.4}}, {"id": "cat", "img": "cat", "x": 66.3, "y": 96.6, "h": 17, "wall": 0, "name": "a cat", "ask": "What’s this?", "name_t": ["p1b4t2"], "tasks": [{"kind": "choice", "title": "Это кошка Тома. Посмотри на животных и выбери верный вариант", "en": "Look and choose.", "items": [{"img2": ["an_horse", "an_cat"], "scale": [1, 0.38], "q": "A horse is ___ than a cat.", "o": ["bigger", "big", "biggest"], "t": ["p1b4t5"]}, {"img2": ["an_tiger", "an_cat"], "scale": [1, 0.45], "q": "A tiger is ___ than a cat.", "o": ["more dangerous", "dangerouser", "most dangerous"], "t": ["p1b4t5"]}, {"img2": ["an_cow", "an_pig", "an_chicken"], "scale": [1, 0.62, 0.38], "q": "Which animal gives us milk?", "o": ["a cow", "a pig", "a chicken"], "t": ["p1b4t2"]}]}], "you": [["What did you do last weekend?", ["p1b4t6"]]], "cut": {"room": "room1_v2", "x": 77.73, "y": 59.57, "w": 13.67, "h": 29.69, "tx": 43.0, "ty": 5.8}}], "front": []}, {"room": "room2_v2", "room_name": "📚 The Secret Study", "intro": "Смотри — стена сдвинулась! За ней тайный кабинет. Здесь спрятана ещё одна записка.", "intro_en": "Look — the wall is moving! There is a secret study behind it.", "objects": [{"id": "wardrobe", "img": "wardrobe", "x": 89.3, "y": 77.8, "h": 40, "wall": 0, "name": "a wardrobe (a big wooden wardrobe)", "ask": "What’s this?", "name_t": ["p2b5t3"], "tasks": [{"kind": "sort", "title": "Спальня или кухня? Ученик раскладывает картинки и называет каждую вещь", "en": "Sort and name.", "groups": ["Bedroom 🛏", "Kitchen 🍳"], "items": [{"w": "a bed", "img": "fu_bed", "g": 0, "t": ["p2b5t3"]}, {"w": "a chest of drawers", "img": "fu_drawers", "g": 0, "t": ["p2b5t3"]}, {"w": "a fridge", "img": "fu_fridge", "g": 1, "t": ["p2b5t3"]}, {"w": "a cooker", "img": "fu_cooker", "g": 1, "t": ["p2b5t3"]}]}, {"kind": "choice", "title": "Загляни в шкаф и выбери верный вариант", "en": "Choose the right word.", "items": [{"q": "My sister keeps ___ shoes in this wardrobe — more than fifty pairs!", "o": ["a lot of", "much", "any"], "t": ["p2b7t4"]}, {"q": "Listen! There’s ___ in the wardrobe!", "o": ["someone", "anyone", "everyone"], "t": ["p2b4t6"]}]}], "you": [["Describe your home. What is the furniture in your room made of?", ["p2b2t3", "p2b5t2"]]], "cut": {"room": "room2_v2", "x": 0.0, "y": 3.52, "w": 19.14, "h": 50.78, "tx": 93.7, "ty": 6.7}}, {"id": "suitcase", "img": "suitcase", "x": 48.5, "y": 98, "h": 14, "wall": 0, "name": "a suitcase", "ask": "What’s this?", "name_t": ["p2b4t2"], "tasks": [{"kind": "choice", "title": "Это чемодан Mia — она поехала отдыхать. Выбери верный вариант", "en": "Choose the right answer.", "items": [{"q": "Mia ___ happy on her first day at the camp — she ___ any friends there.", "o": ["wasn’t … didn’t have", "wasn’t … didn’t had", "weren’t … didn’t have"], "gaps": [["p2b1t6"], ["p2b4t5"]]}, {"q": "Mia usually ___ to the beach on holiday, but today she ___ a castle.", "o": ["goes … is visiting", "is going … visits", "goes … visits"], "t": ["p2b1t4", "p2b2t4", "p2b3t4"]}]}], "you": [["Tell me about your best trip. Where did you go? How did you feel?", ["p2b4t2", "p2b4t4", "p2b1t3"]]], "cut": {"room": "room2_v2", "x": 49.28, "y": 63.48, "w": 18.75, "h": 21.97, "tx": 91.8, "ty": 7.5}}, {"id": "map", "img": "map", "x": 32.2, "y": 27.8, "h": 13, "wall": 1, "name": "a map", "ask": "What’s this?", "name_t": ["p2b2t2"], "tasks": [{"kind": "match", "title": "Путешествие по карте: что можно увидеть в пути? Соедини слова с картинками", "en": "Match the words and the pictures.", "items": [{"w": "a river", "img": "geo_river", "t": ["p2b2t2"]}, {"w": "go camping", "img": "tr_camping", "t": ["p2b10t3"]}, {"w": "a museum", "img": "city_museum", "t": ["p2b8t2"]}, {"w": "a traffic jam", "img": "city_traffic_jam", "t": ["p2b6t2"]}]}, {"kind": "choice", "title": "Это карта путешествий. Выбери верный вариант", "en": "Choose the right answer.", "items": [{"q": "I’m not sure, but I ___ go to Italy next year.", "o": ["might", "am going to", "must"], "t": ["p2b5t5"]}]}], "you": [["What are you going to do this summer?", ["p2b10t5"]]], "cut": {"room": "room2_v2", "x": 21.61, "y": 12.11, "w": 20.18, "h": 24.61, "tx": 93.7, "ty": 6.0}}, {"id": "first_aid_kit", "img": "first_aid_kit", "x": 9.3, "y": 67.8, "h": 9, "wall": 0, "name": "a first-aid kit", "ask": "What’s this?", "name_t": ["p2b7t3", "p2b9t2"], "tasks": [{"kind": "choice", "title": "Разговор у врача. Выбери верный вариант", "en": "Choose the right answer.", "items": [{"q": "— I’ve got a ___ . — You ___ eat so many sweets!", "o": ["stomachache … shouldn’t", "stomachache … don’t should", "stomach … shouldn’t"], "gaps": [["p2b7t3", "p2b9t2"], ["p2b7t6"]]}, {"q": "You’ve got a high temperature. You ___ stay in bed today — don’t go out!", "o": ["must", "mustn’t", "don’t have to"], "t": ["p2b5t6", "p2b6t5"]}, {"q": "It’s Saturday tomorrow — you ___ go to school.", "o": ["don’t have to", "have to", "mustn’t to"], "t": ["p2b10t6"]}]}], "you": [["What do you do every morning before school? What do you have for breakfast? What do you love or hate doing?", ["p2b1t2", "p2b1t5"]]], "cut": {"room": "room2_v2", "x": 89.19, "y": 19.73, "w": 8.98, "h": 10.35, "tx": 89.4, "ty": 12.8}}, {"id": "novel", "img": "novel", "x": 31.5, "y": 71, "h": 5.5, "wall": 0, "name": "a book (a novel)", "ask": "What’s this?", "name_t": ["p2b11t2"], "tasks": [{"kind": "choice", "title": "Это отзыв о книге. Выбери верный вариант", "en": "Choose the right answer.", "items": [{"q": "This book ___ by a 15-year-old girl in 2010.", "o": ["was written", "wrote", "is writing"], "t": ["p2b11t6"]}, {"q": "I love it! I ___ it three times.", "o": ["have read", "am reading", "reads"], "t": ["p2b8t6"]}, {"q": "Sam is ___ and funny, so Kate ___ in love with him.", "o": ["kind … fell", "kind … got", "rude … fell"], "gaps": [["p2b2t1"], ["p2b8t1"]]}, {"q": "If you like adventures, you ___ love it.", "o": ["will", "would", "are"], "t": ["p2b11t5", "p2b12t4"]}]}], "you": [["What’s your favourite school subject? What kind of books and films do you like?", ["p2b5t1", "p2b11t2", "p2b8t3"]]], "cut": {"room": "room2_v2", "x": 3.91, "y": 60.06, "w": 16.67, "h": 15.33, "tx": 74.9, "ty": 16.8}}, {"id": "wanted_poster", "img": "wanted_poster", "x": 50, "y": 55.6, "h": 13, "wall": 1, "name": "a poster (a wanted poster)", "ask": "What’s this?", "name_t": ["p2b6t1"], "tasks": [{"kind": "choice", "title": "Что было в музее той ночью? Выбери верный вариант", "en": "Choose the right answer.", "items": [{"q": "The thief ___ the painting when the alarm ___ .", "o": ["was taking … rang", "took … was ringing", "was taking … was ringing"], "t": ["p2b2t6", "p2b6t4", "p2b10t4", "p2b3t6"]}, {"q": "Tom ___ be the thief — he was at home with his family all night!", "o": ["can’t", "mustn’t", "doesn’t have to"], "t": ["p2b9t5"]}]}], "you": [["Describe someone in your family. What does he or she look like?", ["p2b3t1"]]], "cut": {"room": "room2_v2", "x": 69.01, "y": 13.67, "w": 14.58, "h": 25.0, "tx": 93.6, "ty": 6.0}}, {"id": "wallet", "img": "wallet", "x": 22.5, "y": 60.5, "h": 5, "wall": 0, "name": "a wallet", "ask": "What’s this?", "name_t": ["p2b6t3", "p2b7t1"], "tasks": [{"kind": "choice", "title": "Покупки и праздник. Выбери верный вариант", "en": "Choose the right answer.", "items": [{"q": "I ___ any new clothes for two years.", "o": ["haven’t bought", "didn’t buy", "don’t buy"], "t": ["p2b11t4", "p2b9t4"]}, {"q": "I ___ my friends at the shopping centre at 5 tomorrow — it’s all arranged.", "o": ["am meeting", "meet", "met"], "t": ["p2b6t6"]}, {"q": "To make the cake, ___ the flour, sugar and eggs together, then put it in the oven.", "o": ["mix", "fry", "boil"], "t": ["p2b11t3"]}]}], "you": [], "cut": {"room": "room2_v2", "x": 23.11, "y": 63.48, "w": 9.44, "h": 6.84, "tx": 80.8, "ty": 13.7}}, {"id": "laptop", "img": "laptop", "x": 18.1, "y": 69.4, "h": 11, "wall": 0, "name": "a laptop", "ask": "What’s this?", "name_t": ["p2b9t3", "p2b7t2"], "tasks": [{"kind": "fix", "title": "Переписка в чате: в каждом предложении ошибка. Ученик нажимает на неверное слово и говорит правильно вслух", "en": "Find the mistake and correct it.", "items": [{"s": "Tom said that he will come, but he didn’t.", "bad": 4, "fix": "would", "t": ["p2b12t6"]}, {"s": "The boy which lives next door is my friend.", "bad": 2, "fix": "who", "t": ["p2b8t5", "p2b9t6"]}, {"s": "I’m really good at make videos.", "bad": 4, "fix": "making", "t": ["p2b8t4"]}]}], "you": [["What do you usually do on your phone?", ["p2b9t3", "p2b7t2"]]], "cut": {"room": "room2_v2", "x": 14.32, "y": 44.92, "w": 18.55, "h": 16.11, "tx": 50.3, "ty": 10.0}}, {"id": "binoculars", "img": "binoculars", "x": 28.5, "y": 62, "h": 6, "wall": 0, "name": "binoculars", "ask": "What are these?", "name_t": [], "tasks": [{"kind": "match", "title": "Посмотри в бинокль на кафе напротив. Какая там еда на вкус? Соедини слово с блюдом", "en": "Match the words and the pictures.", "items": [{"w": "spicy", "img": "food_spicy", "t": ["p2b9t1"]}, {"w": "sour", "img": "food_sour", "t": ["p2b9t1"]}, {"w": "sweet", "img": "food_sweet", "t": ["p2b9t1"]}, {"w": "salty", "img": "food_salty", "t": ["p2b9t1"]}]}, {"kind": "choice", "title": "Что можно делать с биноклем? Выбери верный вариант", "en": "Choose the right word.", "items": [{"q": "___ at that bird! It’s huge!", "o": ["Look", "See", "Watch"], "t": ["p2b12t3"]}, {"q": "If I had better binoculars, I ___ see the birds on that island.", "o": ["would", "will", "am"], "t": ["p2b12t5"]}, {"q": "My dad drives ___ than my uncle. In fact, he drives ___ in our family.", "o": ["more carefully … the most carefully", "more carefully … the most careful", "more careful … the most carefully"], "t": ["p2b5t4"]}]}, {"kind": "oral", "title": "Сафари-парк в бинокль. Спросите ученика, каких животных он видит; ответов на экране нет", "image": "safari", "en": "Look through the binoculars!", "qs": [["What animals can you see?", ["p2b10t1"], "an elephant, a giraffe, a zebra, a lion…"]]}], "you": [], "cut": {"room": "room2_v2", "x": 82.68, "y": 56.45, "w": 9.11, "h": 9.96, "tx": 90.2, "ty": 16.9}}], "front": [{"file": "rooms/room2_v2_front_desk", "x": 0.0, "y": 48.828, "w": 23.438, "h": 9.766}, {"file": "rooms/room2_v2_front_lamp", "x": 0.0, "y": 37.891, "w": 10.938, "h": 24.707}]}, {"room": "room3_v2", "room_name": "🧪 The Secret Lab", "intro": "В кабинете нашёлся люк на чердак. Там — тайная лаборатория и последняя записка.", "intro_en": "There is a secret door to the attic. Welcome to the secret lab!", "objects": [{"id": "trophy", "img": "trophy", "x": 7, "y": 57.8, "h": 11, "wall": 0, "name": "a trophy", "ask": "What’s this?", "name_t": ["p3b1t3"], "tasks": [{"kind": "choice", "title": "Этот кубок выиграла наша команда! Выбери более подходящий вариант", "en": "Choose the best answer.", "items": [{"q": "Would you like to ___ our tennis club?", "o": ["join", "enter", "win"], "t": ["p3b1t3"]}, {"q": "Everyone in the team listens to her — she’s a natural ___ .", "o": ["leader", "leadership", "leading"], "t": ["p3b9t2"]}, {"q": "I’m really good at ___ penalties.", "o": ["scoring", "score", "to score"], "t": ["p3b1t5"]}, {"q": "Nick ___ like snowboarding, but now he loves it.", "o": ["didn’t use to", "doesn’t used to", "not used to"], "t": ["p3b1t6"]}]}], "you": [], "cut": {"room": "room3_v2", "x": 14.97, "y": 9.18, "w": 6.38, "h": 17.77, "tx": 93.5, "ty": 23.4}}, {"id": "stethoscope", "img": "stethoscope", "x": 89.3, "y": 57.8, "h": 9, "wall": 0, "name": "a stethoscope", "ask": "What’s this?", "name_t": [], "tasks": [{"kind": "choice", "title": "Ты на приёме у врача. Выбери верный вариант", "en": "Choose the best answer.", "items": [{"q": "I fell down the stairs and ___ my ankle.", "o": ["sprained", "coughed", "sneezed"], "t": ["p3b4t1", "p3b8t2"]}, {"q": "I’ve been so stressed that I’ve ___ my appetite.", "o": ["lost", "missed", "dropped"], "t": ["p3b3t3"]}]}], "you": [["What should people do to stay healthy? What do you do?", ["p3b4t4", "p3b3t6", "p3b4t1"]]], "cut": {"room": "room3_v2", "x": 19.27, "y": 42.38, "w": 12.37, "h": 8.4, "tx": 73.0, "ty": 12.6}}, {"id": "microphone", "img": "microphone", "x": 14.4, "y": 58.3, "h": 10, "wall": 0, "name": "a microphone", "ask": "What’s this?", "name_t": [], "tasks": [{"kind": "match", "title": "Это студия школьного радио. О чём сегодняшние передачи? Соедини слова с картинками", "en": "Today on school radio! Match the words and the pictures.", "items": [{"w": "chop", "img": "radio_chop", "t": ["p3b7t3"]}, {"w": "wildlife", "img": "radio_wildlife", "t": ["p3b7t1"]}, {"w": "a sculpture", "img": "radio_sculpture", "t": ["p3b11t2"]}, {"w": "furious", "img": "radio_furious", "t": ["p3b6t2"]}]}, {"kind": "choice", "title": "Кулинарное шоу в эфире школьного радио. Выбери верный вариант", "en": "Choose the right answer.", "items": [{"q": "The milk has ___ off — it’s ___ bad that I can’t drink it.", "o": ["gone … so", "gone … such", "got … so"], "gaps": [["p3b5t1"], ["p3b2t6"]]}]}], "you": [["What kind of music do you listen to? Have you ever been to a concert?", ["p3b4t2"]]], "cut": {"room": "room3_v2", "x": 32.55, "y": 30.47, "w": 4.82, "h": 14.65, "tx": 74.2, "ty": 7.6}}, {"id": "smartphone", "img": "smartphone", "x": 21.1, "y": 59.4, "h": 8, "wall": 0, "name": "a smartphone", "ask": "What’s this?", "name_t": ["p3b7t2"], "tasks": [{"kind": "choice", "title": "Anna выложила в сеть фото заката. Выбери верный вариант", "en": "Choose the right answer.", "items": [{"q": "When Emma saw the photo, Jess ___ a comment under it.", "o": ["had already left", "has already left", "already leaves"], "t": ["p3b7t5"]}, {"q": "“Let’s record a video together!” → Anna ___ recording a video together.", "o": ["suggested", "told", "agreed"], "t": ["p3b10t4", "p3b8t3"]}, {"q": "Jess ___ Emma that Anna could be a great photographer.", "o": ["told", "said", "spoke"], "t": ["p3b10t2"]}, {"q": "Anna’s phone screen was broken, so ___ yesterday.", "o": ["she had it repaired", "she had repaired it", "she have it repair"], "t": ["p3b10t6", "p3b8t6", "p3b9t5"]}]}], "you": [], "cut": {"room": "room3_v2", "x": 75.2, "y": 42.77, "w": 8.14, "h": 5.08, "tx": 85.9, "ty": 5.2}}, {"id": "graduation_cap", "img": "graduation_cap", "x": 96, "y": 58.5, "h": 6, "wall": 0, "name": "a graduation cap", "ask": "What’s this?", "name_t": ["p3b2t1"], "tasks": [{"kind": "choice", "title": "Школа и университет. Выбери верный вариант", "en": "Choose the right answer.", "items": [{"q": "Do you know where the exam room ___ ?", "o": ["is", "is it", "does"], "t": ["p3b2t4"]}, {"q": "Our school is believed ___ more than 200 years ago.", "o": ["to have been built", "to build", "building"], "t": ["p3b8t4", "p3b7t6", "p3b9t5"]}, {"q": "I get ___ really well with my classmates.", "o": ["on", "up", "off"], "t": ["p3b2t2", "p3b9t1"]}, {"q": "I ___ for this exam for three weeks, and I ___ almost all the units now.", "o": ["have been studying … have revised", "have been studying … am revising", "study … have revised"], "gaps": [["p3b3t5"], ["p3b3t4"]]}]}], "you": [["Do you know what you would like to study in the future? Why?", ["p3b2t1", "p3b2t4"]]], "cut": {"room": "room3_v2", "x": 31.77, "y": 49.02, "w": 13.28, "h": 10.74, "tx": 92.2, "ty": 10.2}}, {"id": "seismograph", "img": "seismograph", "x": 81.1, "y": 57.8, "h": 9, "wall": 0, "name": "a seismograph", "ask": "What’s this?", "name_t": ["p3b2t3"], "tasks": [{"kind": "match", "title": "Сейсмограф следит за природой. Соедини слова с картинками", "en": "Match the words and the pictures.", "items": [{"w": "a volcanic eruption", "img": "dis_volcano", "t": ["p3b2t3"]}, {"w": "a flood", "img": "dis_flood", "t": ["p3b2t3"]}, {"w": "an earthquake", "img": "dis_earthquake", "t": ["p3b2t3"]}]}, {"kind": "choice", "title": "Выбери верный вариант", "en": "Choose the right answer.", "items": [{"q": "When the volcano erupted, most people ___ escape in time.", "o": ["were able to", "could to", "can"], "t": ["p3b5t5"]}]}], "you": [["What could you do to stay safe in an earthquake?", ["p3b5t5"]]], "cut": {"room": "room3_v2", "x": 0.91, "y": 34.96, "w": 17.32, "h": 16.8, "tx": 83.5, "ty": 6.0}}, {"id": "magnifying_glass", "img": "magnifying_glass", "x": 27.8, "y": 63.3, "h": 8, "wall": 0, "name": "a magnifying glass", "ask": "What’s this?", "name_t": ["p3b11t3"], "tasks": [{"kind": "choice", "title": "Ты детектив. Посмотри на место кражи и выбери верный вариант", "en": "Look and choose.", "image": "crime_scene", "items": [{"q": "The broken glass is inside the room. The thief ___ through the window.", "o": ["must have come", "can’t have come", "must come"], "t": ["p3b11t5"]}, {"q": "“Where were you last night?” → The detective asked me where I ___ the night before.", "o": ["had been", "have been", "was being"], "t": ["p3b10t5", "p3b8t5", "p3b9t6"]}, {"q": "“I didn’t take the money!” → The suspect ___ taking the money.", "o": ["denied", "admitted", "suggested"], "t": ["p3b8t3", "p3b10t4"]}, {"q": "If the window had been locked, the thief ___ in.", "o": ["wouldn’t have got", "won’t get", "didn’t get"], "t": ["p3b11t6"]}, {"q": "The owner always tells the truth. She is very ___ .", "o": ["honest", "selfish", "lazy"], "t": ["p3b1t2", "p3b8t1"]}, {"q": "A person who breaks into a house and steals things is a ___ .", "o": ["burglar", "witness", "judge"], "t": ["p3b11t3"]}]}], "you": [], "cut": {"room": "room3_v2", "x": 85.94, "y": 40.23, "w": 13.02, "h": 11.13, "tx": 48.2, "ty": 12.9}}, {"id": "scroll", "img": "scroll", "x": 8.5, "y": 96.7, "h": 13, "wall": 0, "name": "a scroll", "ask": "What’s this?", "name_t": ["p3b6t1"], "tasks": [{"kind": "choice", "title": "История свитка. Выбери верный вариант", "en": "Choose the right answer.", "items": [{"q": "An old man ___ along the beach when he found an ancient scroll.", "o": ["was walking", "walked", "has walked"], "t": ["p3b6t5", "p3b2t5"]}, {"q": "The people in the scroll fought for ___ .", "o": ["freedom", "free", "freely"], "t": ["p3b3t2"]}, {"q": "The story in the scroll has a ___ plot — I knew the ending from the first page.", "o": ["predictable", "unpredictable", "predicting"], "t": ["p3b5t2"]}]}], "you": [["What did your grandparents use to do when they were young?", ["p3b6t4"]]], "cut": {"room": "room3_v2", "x": 7.81, "y": 60.94, "w": 15.36, "h": 9.77, "tx": 91.0, "ty": 12.1}}, {"id": "time_capsule", "img": "time_capsule", "x": 32.2, "y": 95.6, "h": 9, "wall": 0, "name": "a time capsule", "ask": "What’s this?", "name_t": ["p3b10t3"], "tasks": [{"kind": "choice", "title": "Загляни в будущее и выбери верный вариант", "en": "Look and choose.", "items": [{"img": "fut_travel", "q": "This time next week Mia ___ to London.", "o": ["will be flying", "will have flown", "flies"], "t": ["p3b6t6", "p3b4t6"]}, {"img": "fut_graduation", "q": "By the end of the year they ___ from university.", "o": ["will have graduated", "will be graduate", "graduated"], "t": ["p3b6t6"]}, {"q": "Our village is very ___ now, but I’m sure it ___ much bigger in 30 years.", "o": ["remote … will be", "remote … is being", "crowded … will be"], "gaps": [["p3b6t3"], ["p3b5t6"]]}]}], "you": [], "cut": {"room": "room3_v2", "x": 48.83, "y": 68.36, "w": 20.96, "h": 17.19, "tx": 90.6, "ty": 10.6}}, {"id": "billboard", "img": "billboard", "x": 70.7, "y": 96.7, "h": 17, "wall": 0, "name": "a billboard", "ask": "What’s this?", "name_t": ["p3b12t1"], "tasks": [{"kind": "match", "title": "Это слоганы с рекламных щитов. Собери половинки предложений", "en": "Match the halves.", "halves": true, "items": [{"w": "This new phone is great, but it costs", "d": "an arm and a leg.", "t": ["p3b12t3"]}, {"w": "Our new board game will help you break", "d": "the ice at any party!", "t": ["p3b12t3"]}, {"w": "The company could have chosen", "d": "a better slogan for this advert.", "t": ["p3b9t4"]}, {"w": "Working from home gives many people", "d": "a better work–life balance.", "t": ["p3b12t2"]}]}, {"kind": "choice", "title": "Про рекламу. Выбери слово (— значит без артикля)", "en": "Choose the right word.", "items": [{"q": "This is ___ best advert of the year!", "o": ["the", "a", "—"], "t": ["p3b1t4", "p3b12t6"]}, {"q": "It’s ___ advert for a new electric car.", "o": ["an", "a", "the"], "t": ["p3b1t4", "p3b12t6"]}, {"q": "This advert asks us to stop ___ — the air in our city is dirty.", "o": ["pollution", "poverty", "honesty"], "t": ["p3b9t3", "p3b11t1"]}, {"q": "You can ___ the new series online — no need to download it.", "o": ["stream", "print", "post"], "t": ["p3b3t1", "p3b10t1"]}]}], "you": [["Have you ever bought something because of an advert? If you hadn’t seen it, would you have bought it?", ["p3b12t4"]]], "cut": {"room": "room3_v2", "x": 73.96, "y": 53.91, "w": 22.4, "h": 33.2, "tx": 90.8, "ty": 7.3}}], "front": []}], "topic_ru": {"Families": "семья", "Countries": "страны", "School objects": "школьные принадлежности", "Sports": "спорт", "Body parts": "части тела", "Food and drinks": "еда и напитки", "Jobs": "профессии", "Transport": "транспорт", "Entertainment": "развлечения", "Weather": "погода", "Pets and farm animals": "домашние животные и животные на ферме", "Clothes": "одежда", "Holidays": "отдых и каникулы", "Emotions": "эмоции", "Household and furniture": "дом и мебель", "Ways of travelling": "способы путешествовать", "Adjectives to describe objects": "прилагательные для описания предметов", "Describing people": "описание внешности", "Crime and criminals": "преступления", "Money and shopping": "деньги и покупки", "Health and Illnesses": "здоровье и болезни", "Geographical features": "география: реки, горы, острова", "Travelling activities": "занятия в путешествии", "Relationships": "отношения", "Free time activities: books and films": "книги и фильмы", "Food and drink adjectives": "вкус еды", "Computer phrases": "компьютер и интернет", "Sport phrases": "спортивные выражения", "Health verbs": "глаголы о здоровье", "Music": "музыка", "Education": "образование", "Phrasal verbs for relationships": "фразовые глаголы об отношениях", "Natural disasters": "стихийные бедствия", "Online, films and media": "интернет, кино и медиа", "Abstract nouns": "абстрактные существительные", "History": "история", "Social media": "соцсети", "Verbs of communication": "глаголы общения", "Hopes and dreams": "мечты и планы", "Personal qualities": "черты характера", "Idioms": "идиомы", "Advertising": "реклама", "Global issues": "глобальные проблемы", "Daily routines and food": "распорядок дня и еда", "Jobs and work": "профессии и работа", "Clothes and materials": "одежда и материалы", "Buying and selling": "покупки", "Technology and the internet": "техника и интернет", "Health and illness": "здоровье и болезни", "Animals": "животные", "Television and entertainment": "телевидение и развлечения", "School and trips": "школа и поездки", "Personality adjectives": "черты характера", "Geographical features and animals": "география и животные", "Homes": "дом", "School subjects": "школьные предметы", "Materials and describing objects": "материалы и описание предметов", "Household appliances": "мебель и бытовая техника", "Relationships and the internet": "отношения и интернет", "Places in a city": "места в городе", "Films": "кино", "Body parts and health": "части тела и здоровье", "Books and reading": "книги и чтение", "Cooking and ingredients": "готовка и продукты", "City problems": "проблемы города", "Body, health and illnesses": "тело, здоровье и болезни", "Arts and entertainment": "искусство и развлечения", "Shopping": "шопинг", "Technology": "техника", "Nature and wildlife": "природа и дикие животные", "Cooking verbs": "глаголы готовки", "Film": "кино и сериалы", "Food and drink phrasal verbs": "фразовые глаголы о еде", "Fiction": "художественная литература", "Money": "деньги", "Accidents and emergencies": "несчастные случаи", "Climate change": "изменение климата", "Art": "искусство", "Stress and health": "стресс и здоровье", "Expressing emotions": "выражение эмоций", "Community": "место, где живёшь", "Phrasal verbs: relationships": "фразовые глаголы об отношениях", "Leadership and achievement": "лидерство и достижения", "The world of work": "мир работы"}, "alias": {"Jobs and work": "Jobs", "Clothes and materials": "Clothes", "Television and entertainment": "Entertainment", "Arts and entertainment": "Entertainment", "Comparatives and superlatives": "Comparatives", "Comparatives and superlatives (not as … as)": "Comparatives", "Body parts and health": "Body parts", "Shopping": "Money and shopping", "Money": "Money and shopping", "Technology": "Technology and the internet", "2nd Conditional and I wish": "2nd Conditional", "Uses of verb + -ing": "Ing forms"}, "preload": ["an_cat", "an_chicken", "an_cow", "an_horse", "an_pig", "an_tiger", "athlete", "billboard", "binoculars", "bus", "cat", "cinema_tickets", "city_museum", "city_traffic_jam", "cl_jacket", "cl_scarf", "cl_shorts", "cl_tshirt", "crime_scene", "dis_earthquake", "dis_flood", "dis_volcano", "door_open", "family_photo", "family_tree", "first_aid_kit", "food_salty", "food_sour", "food_spicy", "food_sweet", "football", "fridge_open", "fruit_bowl", "fu_bed", "fu_cooker", "fu_drawers", "fu_fridge", "fut_graduation", "fut_travel", "geo_river", "graduation_cap", "laptop", "magnifying_glass", "map", "microphone", "novel", "passport", "radio_chop", "radio_furious", "radio_sculpture", "radio_wildlife", "room1_living", "room1_v2", "room2_study", "room2_v2", "room3_lab", "room3_v2", "rooms/room1_v2_bus", "rooms/room1_v2_cat", "rooms/room1_v2_cinema_tickets", "rooms/room1_v2_family_photo", "rooms/room1_v2_football", "rooms/room1_v2_fruit_bowl", "rooms/room1_v2_passport", "rooms/room1_v2_schoolbag", "rooms/room1_v2_umbrella", "rooms/room2_v2_binoculars", "rooms/room2_v2_first_aid_kit", "rooms/room2_v2_front_desk", "rooms/room2_v2_front_lamp", "rooms/room2_v2_laptop", "rooms/room2_v2_map", "rooms/room2_v2_novel", "rooms/room2_v2_suitcase", "rooms/room2_v2_wallet", "rooms/room2_v2_wanted_poster", "rooms/room2_v2_wardrobe", "rooms/room3_v2_billboard", "rooms/room3_v2_graduation_cap", "rooms/room3_v2_magnifying_glass", "rooms/room3_v2_microphone", "rooms/room3_v2_scroll", "rooms/room3_v2_seismograph", "rooms/room3_v2_smartphone", "rooms/room3_v2_stethoscope", "rooms/room3_v2_time_capsule", "rooms/room3_v2_trophy", "safari", "schoolbag", "schoolbag_open", "scroll", "seismograph", "smartphone", "sport_bike", "sport_tennis", "stethoscope", "street", "suitcase", "time_capsule", "tr_camping", "trophy", "umbrella", "w_sunny", "wallet", "wanted_poster", "wardrobe"], "plan_html": "<!DOCTYPE html><html lang=\"ru\"><head><meta charset=\"UTF-8\"><title>План урока — Escape Room 13+<\/title><style>body{font-family:'Segoe UI',Arial,sans-serif;background:#f6efe2;color:#2a1a10;padding:18px 22px;max-width:1200px;margin:0 auto;font-size:14px}table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid #d9cdb8;padding:5px 8px;vertical-align:top}th{background:#6e3510;color:#fff;text-align:left}.legend{background:#fffaf0;border-left:4px solid #f2b544;padding:8px 12px;margin:8px 0}.dl a{display:inline-block;margin:0 8px 10px 0;padding:8px 16px;border-radius:10px;background:#e8631a;color:#fff;font-weight:700;text-decoration:none}.dl a.pdf{background:#7b4bd6}.must{background:#fff0ee;border:3px solid #d32f2f;border-radius:12px;padding:8px 18px 6px;margin:10px 0 16px}.must h2{margin:4px 0 8px;color:#c62828;font-size:18px}.must p{margin:6px 0;line-height:1.45}.ru{color:#555;font-style:normal}table.plan td.st{font-weight:700;white-space:nowrap}table.plan td.tl{color:#7a3d10;font-style:italic;width:24%}table.plan td.sa{color:#1f5fa8;width:22%}table.plan tr.part td{background:#2b2240;color:#ffd889;font-weight:700}<\/style><\/head><body><h1 style=\"color:#6e3510;margin:4px 0 10px\">🗝 План урока: Escape Room 13+ (вводный урок)<\/h1><p class=\"dl\"><a href=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/lessons/mvu_13plus/plans/mvu_13plus_plan.docx\" download>⬇ Скачать план (Word)<\/a><a class=\"pdf\" href=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/lessons/mvu_13plus/plans/mvu_13plus_plan.pdf\" download>⬇ Скачать план (PDF)<\/a><\/p><div class=\"must\"><h2>❗ Как работать с уроком — прочитайте обязательно<\/h2><p><b>Окна.<\/b> Вверху урока две кнопки: ✅ открывает чек-лист, 📋 — этот план. Оба открываются отдельными окнами: держите их у себя, а ученику показывайте только экран урока. В чек-листе сразу впишите имя ученика, пол и возраст — они попадут в отчёт.<\/p><p><b>Как идёт урок.<\/b> Ученик выбирает светящийся предмет в комнате, вы нажимаете на него и идёте по экранам кнопкой Next: ученик называет предмет, выполняет задания и отвечает на вопросы о себе. За каждый предмет он получает кусочек записки с кодом — даже если ошибся. Урок всегда начинается с Part 1 и длится 40 минут.<\/p><p><b>Баллы.<\/b> Задания с вариантами ответов (выбрать, соединить, разложить, найти ошибку) ставят балл в чек-лист сами. Устные ответы — назвать предмет, вопросы о себе, вопросы по картинке — оцениваете вы: вверху чек-листа есть рамка «Сейчас на экране», в ней вопрос, ожидаемый ответ и кнопки 0 / 1 / 2. Любой балл можно поменять прямо в таблице — ваш заменит посчитанный.<\/p><p><b>Предметы в чек-листе.<\/b> Над каждой частью чек-листа — картинки предметов этой части. Нажмите на предмет — подсветятся темы, которые он проверяет. Это удобно, когда времени мало и нужно проверить конкретную тему: рядом с каждой темой стоит метка 🔎 с предметом, нажатие на неё сразу открывает этот предмет в уроке.<\/p><p><b>Дальше или к замку.<\/b> После каждой части посмотрите суммы блоков в чек-листе: если везде 9 из 12 или больше, ведите ученика в следующую комнату, если нет — к замку. Решение за вами. Если время кончается, кнопка 🚪 вверху ведёт сразу к замку.<\/p><p><b>Отчёт.<\/b> В конце нажмите «📝 Отчёт» — чек-лист откроется на готовом отчёте: какие темы ученик знает уверенно, с какими знаком, каких пока не знает, и какая программа ему рекомендуется. Отчёт можно править прямо в окне: удалить лишнее, дописать своё, добавить комментарий. Потом нажмите «Скопировать отчёт».<\/p><p><b>Если ученик не понимает английский.<\/b> Историю и инструкции можно говорить по-русски — русский вариант стоит в колонке «Teacher’s language» под английским.<\/p><\/div><table class=\"plan\"><tr><th>Шаг<\/th><th>Что делать<\/th><th>Teacher’s language<\/th><th>Ожидаемые ответы<\/th><\/tr><tr><td class=\"st\">1. Welcome<\/td><td>Поздоровайтесь и скажите, что это не тест, а игра: ошибаться можно, отвечать можно как получается.<\/td><td class=\"tl\">Hi! Welcome to WowSpeak School! This is not a test — it’s a game. Let’s have fun! Are you ready?<br><span class=\"ru\">Привет! Это не тест, а игра — ошибаться можно. Готов?<\/span><\/td><td class=\"sa\">Yes! / I’m ready.<\/td><\/tr><tr><td class=\"st\">2. Get to know you<\/td><td>Задайте три вопроса с карточек, следующая карточка открывается кнопкой Next. Баллов здесь нет: вы знакомитесь и смотрите, как ученик держится.<\/td><td class=\"tl\">What’s your name? How old are you? What do you like doing in your free time?<br><span class=\"ru\">Как тебя зовут? Сколько тебе лет? Что ты любишь делать в свободное время?<\/span><\/td><td class=\"sa\">My name is… I’m 14. I like playing football…<\/td><\/tr><tr><td class=\"st\">3. История<\/td><td>Расскажите историю квеста. На экране только название — рассказываете вы. Если ученик плохо понимает английский, расскажите по-русски. Сколько цифр в коде, не говорите.<\/td><td class=\"tl\">You are locked in the WowSpeak Escape Room! The door has a code lock. The code is on a secret note, and the note is in pieces. Find the pieces — choose a glowing object and say what it is in English.<br><span class=\"ru\">Ты заперт в квест-комнате WowSpeak! Дверь закрыта на кодовый замок. В комнате спрятаны кусочки старой записки с кодом. Найди их — нажимай на предметы!<\/span><\/td><td class=\"sa\">—<\/td><\/tr><tr class=\"part\"><td colspan=\"4\">PART 1 · 🛋 The Living Room<\/td><\/tr><tr><td class=\"st\">Предметы<\/td><td>Ученик выбирает светящийся предмет, вы нажимаете на него. Дальше идите по экранам кнопкой Next: ученик называет предмет, выполняет задания и отвечает на вопросы о себе. Когда открыты все предметы, нажмите «Put the note together» — кусочки сложатся, и ученик прочитает цифры.<\/td><td class=\"tl\">What’s this? / And you?<br><span class=\"ru\">Что это? А ты?<\/span><\/td><td class=\"sa\">Ожидаемые ответы — в чек-листе, в рамке «Сейчас на экране».<\/td><\/tr><tr><td class=\"st\">Дальше или к замку<\/td><td>Посмотрите в чек-листе суммы блоков этой части. Если везде 9 из 12 или больше, ведите дальше — «Keep looking». Если нет, к замку — «Open the lock». Решение за вами.<\/td><td class=\"tl\">Great job! Let’s keep looking! / Great job! Shall we open the lock?<br><span class=\"ru\">Отлично! Ищем дальше? / Откроем замок?<\/span><\/td><td class=\"sa\">—<\/td><\/tr><tr class=\"part\"><td colspan=\"4\">PART 2 · 📚 The Secret Study<\/td><\/tr><tr><td class=\"st\">История<\/td><td>Нажмите «Keep looking» и расскажите продолжение. Не говорите «нам нужно ещё цифр» — просто нашлась новая комната.<\/td><td class=\"tl\">Look — the wall is moving! There is a secret study behind it.<br><span class=\"ru\">Смотри — стена сдвинулась! За ней тайный кабинет. Здесь спрятана ещё одна записка.<\/span><\/td><td class=\"sa\">—<\/td><\/tr><tr><td class=\"st\">Предметы<\/td><td>Ученик выбирает светящийся предмет, вы нажимаете на него. Дальше идите по экранам кнопкой Next: ученик называет предмет, выполняет задания и отвечает на вопросы о себе. Когда открыты все предметы, нажмите «Put the note together» — кусочки сложатся, и ученик прочитает цифры.<\/td><td class=\"tl\">What’s this? / And you?<br><span class=\"ru\">Что это? А ты?<\/span><\/td><td class=\"sa\">Ожидаемые ответы — в чек-листе, в рамке «Сейчас на экране».<\/td><\/tr><tr><td class=\"st\">Дальше или к замку<\/td><td>Посмотрите в чек-листе суммы блоков этой части. Если везде 9 из 12 или больше, ведите дальше — «Keep looking». Если нет, к замку — «Open the lock». Решение за вами.<\/td><td class=\"tl\">Great job! Let’s keep looking! / Great job! Shall we open the lock?<br><span class=\"ru\">Отлично! Ищем дальше? / Откроем замок?<\/span><\/td><td class=\"sa\">—<\/td><\/tr><tr class=\"part\"><td colspan=\"4\">PART 3 · 🧪 The Secret Lab<\/td><\/tr><tr><td class=\"st\">История<\/td><td>Нажмите «Keep looking» и расскажите продолжение. Не говорите «нам нужно ещё цифр» — просто нашлась новая комната.<\/td><td class=\"tl\">There is a secret door to the attic. Welcome to the secret lab!<br><span class=\"ru\">В кабинете нашёлся люк на чердак. Там — тайная лаборатория и последняя записка.<\/span><\/td><td class=\"sa\">—<\/td><\/tr><tr><td class=\"st\">Предметы<\/td><td>Ученик выбирает светящийся предмет, вы нажимаете на него. Дальше идите по экранам кнопкой Next: ученик называет предмет, выполняет задания и отвечает на вопросы о себе. Когда открыты все предметы, нажмите «Put the note together» — кусочки сложатся, и ученик прочитает цифры.<\/td><td class=\"tl\">What’s this? / And you?<br><span class=\"ru\">Что это? А ты?<\/span><\/td><td class=\"sa\">Ожидаемые ответы — в чек-листе, в рамке «Сейчас на экране».<\/td><\/tr><tr><td class=\"st\">🔐 Замок<\/td><td>Ученик читает код по-английски, вы нажимаете «Enter the code».<\/td><td class=\"tl\">Read the code in English, please!<br><span class=\"ru\">Прочитай код по-английски.<\/span><\/td><td class=\"sa\">four, seven, two, nine…<\/td><\/tr><tr><td class=\"st\">🎉 Финал<\/td><td>Дверь открыта. Нажмите «📝 Отчёт» внизу слева и поработайте с отчётом (см. рамку вверху).<\/td><td class=\"tl\">Well done! You escaped! How did you like the game?<br><span class=\"ru\">Ура, ты выбрался! Понравилась игра?<\/span><\/td><td class=\"sa\">—<\/td><\/tr><\/table><\/body><\/html>", "mw_html": "<!DOCTYPE html>\n<html lang=\"ru\"><head><meta charset=\"UTF-8\"><title>Чек-лист — Escape Room 13+<\/title>\n<style>\nbody{font-family:'Segoe UI',Arial,sans-serif;background:#f6efe2;color:#2a1a10;margin:0;font-size:14px}\nheader{position:sticky;top:0;background:#2b2240;color:#fff;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;z-index:5}\nheader input,header select{padding:5px 8px;border-radius:6px;border:0;font-size:14px}\nheader .tabs button{background:#4a3d68;color:#fff;border:0;border-radius:8px;padding:6px 14px;font-weight:700;cursor:pointer}\nheader .tabs button.on{background:#f2b544;color:#2a1a10}\nheader .code{margin-left:auto;font-weight:700;color:#ffd889}\nmain{padding:14px 18px;max-width:1200px;margin:0 auto}\n.now{background:#fff;border:2px solid #f2b544;border-radius:12px;padding:10px 14px;margin-bottom:14px}\n.now h3{margin:0 0 6px;font-size:15px}\n.oral{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}\n.oral .lab{flex:1;min-width:260px}\n.oral .exp{color:#1f7a3a;font-style:italic}\n.mk button{border:1px solid #bbb;background:#fafafa;border-radius:6px;padding:3px 10px;font-weight:700;cursor:pointer;margin-left:3px}\n.mk button.on2{background:#3fbf6a;color:#fff;border-color:#3fbf6a}.mk button.on1{background:#f2b544;border-color:#f2b544}.mk button.on0{background:#e25555;color:#fff;border-color:#e25555}\ntable{border-collapse:collapse;width:100%;background:#fff;margin:6px 0 14px}\nth,td{border:1px solid #d9cdb8;padding:4px 8px;vertical-align:middle}\nth{background:#6e3510;color:#fff;text-align:left}\ntd.sc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\ntr.cur td{background:#fff3cf}\ntr.hl td{background:#dff0ff}tr.hl td:first-child{box-shadow:inset 4px 0 #3a8ee6}\ntable{table-layout:fixed}th:last-child{width:300px}\n.objbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}.objbar .lab{color:#6a5a46;font-size:13px;margin-right:4px}\n.objbar button.ob{display:flex;align-items:center;gap:6px;border:1px solid #d9cdb8;background:#fff;border-radius:18px;padding:3px 10px 3px 4px;cursor:pointer;font-size:13px;color:#2a1a10}\n.objbar button.ob img{width:28px;height:28px;object-fit:contain}.objbar button.ob.on{background:#3a8ee6;color:#fff;border-color:#3a8ee6}\ntr.unset.past td:first-child{box-shadow:inset 4px 0 #f2b544}\n.sum{font-weight:700}.pass{color:#1f7a3a}.fail{color:#b03030}\n.auto{font-size:11px;color:#8a7a66;margin-left:4px}\n.mk button.f2{background:#c9efd5;border-color:#3fbf6a}.mk button.f1{background:#fde7b8;border-color:#f2b544}.mk button.f0{background:#f7c9c9;border-color:#e25555}\nspan.objs{float:right}button.obj{margin-left:6px;border:1px solid #e0d3bd;background:#fbf6ec;color:#8a6a46;border-radius:10px;padding:1px 8px;font-size:12px;cursor:pointer}button.obj:hover{background:#f2b544;color:#2a1a10;border-color:#f2b544}\n#cm{height:70px;font-family:inherit;font-size:14px}\nh2{margin:14px 0 4px;color:#6e3510;font-size:17px}\n.legend{background:#fffaf0;border-left:4px solid #f2b544;padding:8px 12px;margin:8px 0;font-size:13px}\ntextarea{width:100%;height:220px;font-family:Consolas,monospace;font-size:13px}\n.act button{background:#e8631a;color:#fff;border:0;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer;margin-right:8px}\n.act button.gray{background:#888}\n#plan table td{font-size:13px}\n.dl a{display:inline-block;margin:0 8px 10px 0;padding:8px 16px;border-radius:10px;background:#e8631a;color:#fff;font-weight:700;text-decoration:none}\n.dl a.pdf{background:#7b4bd6}\n<\/style><\/head><body>\n<header>\n  <b>✅ Чек-лист · Escape Room 13+<\/b>\n  <label>Имя ученика <input id=\"nm\" placeholder=\"Имя по-русски\"><\/label>\n  <label>Пол <select id=\"gd\"><option value=\"m\">мальчик<\/option><option value=\"f\">девочка<\/option><\/select><\/label>\n  <label>Возраст <input id=\"ag\" size=\"3\"><\/label>\n  <span class=\"code\" id=\"code\"><\/span>\n<\/header>\n<main>\n<div id=\"check\">\n  <div class=\"now\" id=\"now\"><\/div>\n  <div class=\"legend\"><b>0 · 1 · 2.<\/b> 2 — сам, верно, полной фразой (в задании с нажатием — всё верно); 1 — после подсказки, исправил себя, ответил словом вместо фразы (в задании — не меньше половины); 0 — не смог и с подсказкой, по-русски, не понял (в задании — меньше половины).\n  Балл по нажатиям ученика и ваши устные отметки («Сейчас на экране») сразу видны в таблице: <b>бледная<\/b> кнопка — посчитанный балл, рядом — откуда он («из задания», «устно», «из другой части»). Нажатие на 0/1/2 в таблице ставит ваш балл (<b>яркая<\/b> кнопка) вместо посчитанного; повторное нажатие — снять.\n  Над каждой частью — предметы: нажмите, и подсветятся темы, которые предмет проверяет (нажмите ещё раз — снять). Метка 🔎 у темы открывает этот предмет в уроке.\n  Часть пройдена, если в каждом блоке ≥ 9 из 12 — это подсказка, решение за вами.<\/div>\n  <div id=\"tables\"><\/div>\n  <h2 id=\"repH\">Отчёт<\/h2><div class=\"legend\">Отчёт собирается сам. Его можно править прямо здесь — удалить лишнее, дописать своё. После правки он больше не обновляется сам; «↺ Собрать отчёт заново» вернёт автоматический.<\/div>\n  <label><b>Комментарий преподавателя<\/b> (попадёт в отчёт)<textarea id=\"cm\" placeholder=\"Например: стеснялся говорить, но всё понимал; хорошо читает.\"><\/textarea><\/label>\n  <textarea id=\"rep\"><\/textarea>\n  <div class=\"act\"><button id=\"cp\">📋 Скопировать отчёт<\/button><button class=\"gray\" id=\"rb\">↺ Собрать отчёт заново<\/button><button class=\"gray\" id=\"rs\">Новый ученик (сбросить всё)<\/button><\/div>\n<\/div>\n<\/main>\n<script>\nconst A = window.APP;\nfunction $(s){return document.querySelector(s)}\nconst st=A.S.student; $('#nm').value=st.name; $('#gd').value=st.gender; $('#ag').value=st.age;\n$('#cm').value=A.S.comment||'';$('#cm').oninput=e=>{A.S.comment=e.target.value;A.save();if(A.S.repEdit==null)$('#rep').value=A.report()};\n$('#rep').oninput=e=>{A.S.repEdit=e.target.value;A.save()};\n$('#rb').onclick=()=>{if(A.S.repEdit==null||confirm('Ваши правки в отчёте пропадут. Собрать заново?')){A.S.repEdit=null;A.save();$('#rep').value=A.report()}};\nwindow.goReport=()=>{$('#repH').scrollIntoView({behavior:'smooth'});$('#cm').focus()};\n$('#nm').oninput=e=>{st.name=e.target.value;A.save();render()}; $('#gd').onchange=e=>{st.gender=e.target.value;A.save();render()}; $('#ag').oninput=e=>{st.age=e.target.value;A.save();render()};\n$('#cp').onclick=()=>{const ok=()=>{$('#cp').textContent='✔ Скопировано';setTimeout(()=>$('#cp').textContent='📋 Скопировать отчёт',1500)};const old=()=>{const r=$('#rep');r.focus();r.select();try{document.execCommand('copy');ok()}catch(e){alert('Не получилось скопировать — выделите текст отчёта и нажмите Ctrl+C')}};if(navigator.clipboard)navigator.clipboard.writeText($('#rep').value).then(ok,old);else old()};\n$('#rs').onclick=()=>{if(confirm('Сбросить все баллы и начать с новым учеником? Урок начнётся сначала, это окно закроется — откройте чек-лист снова кнопкой ✅.'))A.reset()};\nfunction mk(cur,fn,faint){const d=document.createElement('span');d.className='mk';[2,1,0].forEach(v=>{const b=document.createElement('button');b.textContent=v===2?'✓ 2':v===1?'~ 1':'✗ 0';if(cur===v)b.className='on'+v;else if(faint===v)b.className='f'+v;b.onclick=()=>fn(cur===v?null:v);d.append(b)});return d}\nfunction screenTopics(s){const t=new Set();if(s.task)(s.task.items||[]).forEach(i=>(i.t||[]).forEach(x=>t.add(x)));(s.oral||[]).forEach(o=>o.topics.forEach(x=>t.add(x)));return t}\nfunction render(){\n  const S=A.S,D=A.D,s=A.screen();\n  // код\n  const ds=[];for(const p of [1,2,3]) ds.push('Part '+p+': '+S.digits[p].join(''));$('#code').textContent='Код: '+ds.join(' · ');\n  // сейчас на экране\n  const now=$('#now');now.innerHTML='';const h=document.createElement('h3');h.textContent='Сейчас на экране: '+(s?s.title:'—');now.append(h);\n  if(s&&s.oral)s.oral.forEach(o=>{const r=document.createElement('div');r.className='oral';const l=document.createElement('div');l.className='lab';l.innerHTML=o.label+(o.expect?' <span class=\"exp\">→ '+o.expect+'<\/span>':'');r.append(l);if(o.topics.length){const cur=S.oral[o.key]?S.oral[o.key].v:null;r.append(mk(cur,v=>{if(v===null)delete S.oral[o.key];else A.oralMark(o.key,o.topics,v);A.save();render()}))}else{const i=document.createElement('i');i.textContent='без балла';r.append(i)}now.append(r)});\n  if(s&&s.task){const p=document.createElement('div');p.style.color='#6a5a46';p.textContent='Задание с нажатием — балл ставится сам по ответам ученика. Темы подсвечены в таблице.';now.append(p)}\n  const curT=s?screenTopics(s):new Set();\n  // таблицы\n  const box=$('#tables');box.innerHTML='';\n  D.checklist.forEach((P,pi)=>{const h2=document.createElement('h2');h2.textContent=P.title;box.append(h2);if(D.parts[pi]){const bar=document.createElement('div');bar.className='objbar';const lab=document.createElement('span');lab.className='lab';lab.textContent='Что проверяет предмет:';bar.append(lab);D.parts[pi].objects.forEach(o=>{const c=document.createElement('button');c.className='ob'+(window._hl===o.id?' on':'');const im=document.createElement('img');im.src=A.img(o.img);c.append(im,document.createTextNode(o.name.split(' (')[0].replace(/^(a|an) /,'')));c.onclick=()=>{window._hl=window._hl===o.id?null:o.id;window._hlJump=true;render()};bar.append(c)});box.append(bar)}\n    P.blocks.forEach((b,bi)=>{const t=document.createElement('table');const th=document.createElement('tr');th.innerHTML='<th>'+b[0]+'<\/th><th>балл<\/th>';t.append(th);let sum=0,filled=0;\n      b[1].forEach((name,ti)=>{const id='p'+(pi+1)+'b'+(bi+1)+'t'+(ti+1);const sc=A.topicScore(id);if(sc.v!==null){sum+=sc.v;filled++}\n        const tr=document.createElement('tr');if(curT.has(id))tr.className='cur';if(window._hl&&A.where(id).some(x=>x.id===window._hl))tr.classList.add('hl');const td=document.createElement('td');td.textContent=name;const ob=document.createElement('span');ob.className='objs';td.append(ob);A.where(id).slice().sort((x,y)=>(x.part!==pi+1)-(y.part!==pi+1)).forEach(o=>{const c=document.createElement('button');c.className='obj';c.title='Открыть этот предмет в уроке';c.textContent='🔎 '+(o.part!==pi+1?'Part '+o.part+' · ':'')+o.name;c.onclick=()=>A.goObj(o.id);ob.append(c)});const td2=document.createElement('td');td2.className='sc';\n        td2.append(mk(S.override[id]!==undefined?S.override[id]:null,v=>A.setOverride(id,v),sc.src==='auto'?sc.v:null));{const a=document.createElement('span');a.className='auto';a.textContent=sc.src==='auto'?sc.from.join(' + '):'';td2.append(a)}\n        tr.append(td,td2);t.append(tr)});\n      const n=b[1].length,part=filled&&filled<n;const tf=document.createElement('tr');tf.innerHTML='<td class=\"sum\">Сумма блока<\/td><td class=\"sum '+(filled&&!part?(sum>=9?'pass':'fail'):'')+'\">'+(filled?sum+' из 12 '+(sum>=9?'✔':'')+(part?' <span class=\"auto\">(оценено '+filled+' тем из '+n+')<\/span>':''):'—')+'<\/td>';t.append(tf);box.append(t)})});\n  if(A.S.repEdit==null)$('#rep').value=A.report();else if(document.activeElement!==$('#rep'))$('#rep').value=A.S.repEdit;\n  if(window._hlJump){window._hlJump=false;const r=box.querySelector('tr.hl');if(r)r.scrollIntoView({block:'center',behavior:'smooth'})}\n  // новый экран — таблица сама прокручивается к его темам (в частях 2–3 по 12 таблиц)\n  const sid=s?s.id:'';if(sid!==window._lastSid){window._lastSid=sid;const r=box.querySelector('tr.cur');const busy=document.activeElement&&document.activeElement.id===\"cm\";if(r&&!busy)r.scrollIntoView({block:'center',behavior:'smooth'})}\n}\nwindow.render=render;render();\n<\/script><\/body><\/html>\n"};
+const M = D.media;
+const img = n => M + n + '.webp';
+const $ = s => document.querySelector(s);
+const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const k in a) { if (k === 'cls') e.className = a[k]; else if (k === 'html') e.innerHTML = a[k]; else if (k.startsWith('on')) e[k] = a[k]; else e.setAttribute(k, a[k]); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = n => Math.floor(Math.random() * n);
+
+/* ───────── состояние ───────── */
+const S = {
+  student: { name: '', gender: 'm', age: '' },
+  auto: {},    // topic → {ok, n}
+  oral: {},    // promptKey → {topics, v}
+  override: {},// topic → 0/1/2
+  done: {},    // objId → true
+  scraps: { 1: 0, 2: 0, 3: 0 },
+  part: 1, maxPart: 1,
+  digits: { 1: [...Array(4)].map(() => rnd(10)), 2: [...Array(2)].map(() => rnd(10)), 3: [...Array(2)].map(() => rnd(10)) },
+  assembled: { 1: false, 2: false, 3: false },
+  hint: false,
+  comment: '', repEdit: null,
+};
+function save() { if (RESETTING) return; try { localStorage.setItem('mvu13', JSON.stringify(S)); } catch (e) {} }
+// полный сброс: старое окно чек-листа закрываем, иначе оно держит прежние баллы и записывает их обратно (замечание 70)
+let RESETTING = false;
+function hardReset() { RESETTING = true; try { localStorage.removeItem('mvu13'); } catch (e) {} try { if (MW.w && !MW.w.closed) MW.w.close(); } catch (e) {} location.reload(); }
+function load() { try { const s = JSON.parse(localStorage.getItem('mvu13')); if (s && s.digits) Object.assign(S, s); } catch (e) {} S.hint = false; }
+
+/* ───────── оценка ───────── */
+function autoMark(topics, ok) { (Array.isArray(topics) ? topics : [topics]).forEach(t => { const a = S.auto[t] || (S.auto[t] = { ok: 0, n: 0 }); a.n++; if (ok) a.ok++; }); save(); MW.refresh(); }
+function oralMark(key, topics, v) { S.oral[key] = { topics, v }; save(); MW.refresh(); }
+// одинаковые по названию темы в разных частях/блоках получают балл друг от друга (решение Анны 13.11)
+const TNAME = {}, SAME = {};
+const CANON = n => (D.alias && D.alias[n]) || n;   // разные названия одной темы в разных учебниках (сверка 20.11)
+D.checklist.forEach((P, pi) => P.blocks.forEach((b, bi) => b[1].forEach((n, ti) => { const id = `p${pi + 1}b${bi + 1}t${ti + 1}`; TNAME[id] = CANON(n); (SAME[CANON(n)] = SAME[CANON(n)] || []).push(id); })));
+// src: manual — учитель поставил в таблице; auto — посчитано; from — откуда (задание / устно / таблица в другой части)
+function topicScore(t) {
+  if (t in S.override) return { v: S.override[t], src: 'manual', from: [] };
+  const vals = [], from = new Set();
+  (SAME[TNAME[t]] || [t]).forEach(id => {
+    if (id !== t && id in S.override) { vals.push(S.override[id]); from.add('из другой части'); return; }
+    const a = S.auto[id]; if (a && a.n) { vals.push(a.ok === a.n ? 2 : a.ok * 2 >= a.n ? 1 : 0); from.add(id === t ? 'из задания' : 'из другой части'); }
+    for (const k in S.oral) if (S.oral[k].topics.includes(id)) { vals.push(S.oral[k].v); from.add(id === t ? 'устно' : 'из другой части'); }
+  });
+  if (!vals.length) return { v: null, src: '', from: [] };
+  return { v: Math.round(vals.reduce((x, y) => x + y, 0) / vals.length), src: 'auto', from: [...from] };
+}
+
+/* ───────── экраны ───────── */
+const SCREENS = []; // {id, part, render(el), topics:[], oral:[{key,label,topics,expect}], title, kind}
+let cur = 0, history = [];
+function addScreen(s) { s.idx = SCREENS.length; SCREENS.push(s); return s; }
+function show(i, push = true) {
+  if (push && cur !== i) history.push(cur);
+  cur = i; const s = SCREENS[i];
+  const box = $('#screens'); box.innerHTML = '';
+  const node = el('div', { cls: 'screen on ' + (s.cls || '') });
+  window.onresize = null;
+  box.append(node); s.render(node);
+  $('#parts').style.display = (s.part || s.final) ? 'flex' : 'none';
+  [...$('#parts').children].forEach((b, k) => b.classList.toggle('cur', k + 1 === s.part));
+  const showTray = s.part && !s.final && (s.cls === 'room' || /^(note|check|intro)/.test(s.id));
+  $('#env').style.display = showTray ? 'flex' : 'none';
+  $('#nextBtn').style.display = s.noNext ? 'none' : '';
+  $('#nextBtn').disabled = false;
+  renderEnv(); MW.refresh();
+}
+function cardStep(s, label) {
+  s.ci = s.ci || 0; const many = s.cards.length > 1;
+  const c = el('div', { cls: 'card', style: 'position:relative;z-index:2;cursor:pointer;min-width:40vw' }, el('div', { cls: 'lbl' }, label + (many ? ` · ${s.ci + 1} / ${s.cards.length}` : '')), el('div', { cls: 'qq' }, s.cards[s.ci]), null);
+  c.onclick = () => next();
+  return c;
+}
+function next() { if (TOAST.then) return closeToast(); const s = SCREENS[cur]; if (s.cards && (s.ci || 0) < s.cards.length - 1) { s.ci = (s.ci || 0) + 1; return show(cur, false); } if (s.onNext) return s.onNext(); if (s.next != null) return show(s.next); if (cur < SCREENS.length - 1) show(cur + 1); }
+$('#nextBtn').onclick = () => next();
+$('#restartBtn').onclick = () => { if (!confirm('Начать урок заново? Пройденные предметы, обрывки записки и баллы чек-листа будут сброшены. Окно чек-листа закроется — откройте его снова кнопкой ✅.')) return; hardReset(); };
+$('#backBtn').onclick = () => { if (TOAST.then) return closeToast(); const s = SCREENS[cur]; if (s.cards && s.ci > 0) { s.ci--; return show(cur, false); } if (s.step && s.step.i > 0) { s.step.i--; return show(cur, false); } if (history.length) show(history.pop(), false); };
+document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft') $('#backBtn').click(); });
+S.hint = false;   // кнопку «Подсказка» убрали (замечание 67)
+$('#finBtn').onclick = () => show(SCREEN_ID.lock);
+const SCREEN_ID = {};
+
+/* ───────── общие куски ───────── */
+function taskShell(node, o, t, counter) {
+  const sh = el('div', { cls: 'task' },
+    el('div', { cls: 'head' }, el('img', { src: img(o.img), crossorigin: 'anonymous' }), el('div', { cls: 'ttl' }, t.en || t.title), el('div', { cls: 'cnt' }, counter || '')),
+  );
+  const body = el('div', { cls: 'body' }); sh.append(body);
+  node.append(el('img', { cls: 'bg', src: img(D.parts[o.part - 1].room) }), el('div', { cls: 'shade' }), sh);
+  return body;
+}
+function flagSvg(c) {
+  const f = {
+    it: '<rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/>',
+    fr: '<rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/>',
+    de: '<rect width="3" height=".667" fill="#000"/><rect y=".667" width="3" height=".667" fill="#dd0000"/><rect y="1.333" width="3" height=".667" fill="#ffce00"/>',
+    es: '<rect width="3" height="2" fill="#aa151b"/><rect y=".5" width="3" height="1" fill="#f1bf00"/>',
+    jp: '<rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r=".6" fill="#bc002d"/>',
+  }[c];
+  return el('div', { cls: 'flag', html: `<svg viewBox="0 0 3 2" width="100%" height="100%" preserveAspectRatio="none">${f}</svg>` });
+}
+// животные рядом в реальном соотношении размеров (42–43): высота = доля от самого крупного, общий «пол»
+function zoo(names, scale) {
+  const z = el('div', { cls: 'zoo' });
+  const ims = names.map((x, i) => { const im = el('img', { src: img(x) }); im.dataset.s = (scale && scale[i]) || 1; z.append(im); return im; });
+  const fit = () => {
+    if (!z.isConnected) return;
+    let H = z.clientHeight ? Math.min(window.innerHeight * .34, z.clientHeight) : window.innerHeight * .34;
+    for (let k = 0; k < 6; k++) {
+      ims.forEach(im => im.style.height = (H * im.dataset.s) + 'px');
+      const pad = 40, need = ims.reduce((a, im) => a + (im.naturalWidth / im.naturalHeight || 1) * H * im.dataset.s, 0) + (ims.length - 1) * window.innerHeight * .024 + pad;
+      const avail = z.parentNode.clientWidth; if (need <= avail) break; H *= avail / need;
+    }
+  };
+  ims.forEach(im => im.complete ? 0 : im.addEventListener('load', fit));
+  setTimeout(fit, 0); window.addEventListener('resize', fit);
+  return z;
+}
+function choiceItem(side, it, topics, prefix) {
+  side.innerHTML = '';
+  side.append(el('div', { cls: 'q' }, (prefix || '') + it.q));
+  const opts = el('div', { cls: 'opts' });
+  let order = shuffle(it.o.map((x, i) => i));
+  if (S.hint && it.o.length > 2) { const wrong = order.filter(i => i !== 0); order = shuffle([0, wrong[0]]); }
+  order.forEach(i => {
+    const b = el('button', { cls: 'opt' }, it.o[i]);
+    b.onclick = () => {
+      [...opts.children].forEach(x => x.disabled = true);
+      const ok = i === 0; b.classList.add(ok ? 'ok' : 'bad');
+      if (!ok) [...opts.children].find(x => x.textContent === it.o[0]).classList.add('show');
+      if (it.gaps) {   // два пропуска — каждый засчитывается своей теме
+        const got = it.o[i].split(' … '), want = it.o[0].split(' … ');
+        it.gaps.forEach((g, k) => autoMark(g, got[k] === want[k]));
+      } else autoMark(topics, ok);
+      if (it.then) side.append(el('div', { cls: 'then' }, '💬 ' + it.then, S.hint ? el('div', { cls: 'answer' }, it.then_exp) : null));
+    };
+    opts.append(b);
+  });
+  side.append(opts);
+}
+
+/* ───────── рендер заданий ───────── */
+function renderTask(node, o, t, step, done) {
+  const items = t.items || [];
+  const k = t.kind;
+  const self = SCREENS[cur];
+  const nextItem = (i) => { if (i < items.length - 1) { step.i = i + 1; show(cur, false); } else done(); };
+  if (k === 'choice') {
+    const i = step.i || 0; const it = items[i];
+    const body = taskShell(node, o, t, items.length > 1 ? `${i + 1} / ${items.length}` : '');
+    const pic = el('div', { cls: 'pic' }); const side = el('div', { cls: 'side' });
+    if (t.image) pic.append(el('img', { src: img(t.image) }));
+    if (t.image === 'family_tree') pic.classList.add('wide');
+    if (it.img) pic.append(el('img', { src: img(it.img) }));
+    if (it.img2) { pic.classList.add('wide'); pic.append(zoo(it.img2, it.scale)); }
+    if (it.flag) pic.append(flagSvg(it.flag));
+    if (pic.children.length) body.append(pic);
+    body.append(side);
+    choiceItem(side, it, it.t);
+    self.onNext = () => nextItem(i);
+  } else if (k === 'listen') {
+    // запись слева, справа сразу все вопросы — слушать один раз
+    const body = taskShell(node, o, t, '');
+    body.classList.add('listen');
+    const pic = el('div', { cls: 'pic' }, player(t)); const side = el('div', { cls: 'side qlist' });
+    items.forEach((it, n) => { const q = el('div', { cls: 'qblock' }); side.append(q); choiceItem(q, it, it.t, (n + 1) + '. '); });
+    body.append(pic, side);
+    self.onNext = done;
+  } else if (k === 'oral') {
+    const i = step.i || 0; const [q, , exp] = t.qs[i];
+    const body = taskShell(node, o, t, t.qs.length > 1 ? `${i + 1} / ${t.qs.length}` : '');
+    if (t.image) body.append(el('div', { cls: 'pic' }, el('img', { src: img(t.image) })));
+    const side = el('div', { cls: 'side' });
+    side.append(el('div', { cls: 'card oralq' }, el('div', { cls: 'qq' }, q), S.hint ? el('div', { cls: 'answer' }, exp) : null));
+    body.append(side);
+    self.onNext = () => { if (i < t.qs.length - 1) { step.i = i + 1; show(cur, false); } else done(); };
+  } else if (k === 'fix') {
+    const i = step.i || 0; const it = items[i];
+    const body = taskShell(node, o, t, items.length > 1 ? `${i + 1} / ${items.length}` : '');
+    const side = el('div', { cls: 'side' }); body.append(side);
+    const words = it.s.split(' '); const line = el('div', { cls: 'chips fixline' }); const fix = el('div', { cls: 'fix' });
+    let doneOne = false;
+    words.forEach((w, j) => { const b = el('button', { cls: 'chip' }, w); b.onclick = () => { if (doneOne) return; doneOne = true; const ok = j === it.bad; b.classList.add(ok ? 'ok' : 'bad'); if (!ok) line.children[it.bad].classList.add('ok'); fix.textContent = '✔ ' + words.map((x, q) => q === it.bad ? it.fix : x).join(' '); autoMark(it.t, ok); }; line.append(b); });
+    side.append(el('div', { cls: 'q', style: 'font-size:2.4vh;color:#bfb39e' }, 'Tap the wrong word. Then say the sentence correctly.'), line, fix);
+    self.onNext = () => nextItem(i);
+  } else if (k === 'hotspot') {
+    const i = step.i || 0; const it = items[i];
+    const body = taskShell(node, o, t, `${i + 1} / ${items.length}`);
+    const hot = el('div', { cls: 'hot' }, el('img', { src: img(t.image) }), el('div', { cls: 'arrow', style: `left:${it.x}%;top:${it.y}%` }));
+    const side = el('div', { cls: 'side' }); body.append(el('div', { cls: 'pic' }, hot), side);
+    side.append(el('div', { cls: 'q' }, 'What is it?'));
+    const opts = el('div', { cls: 'opts' });
+    (S.hint ? shuffle([it.a, t.words.find(w => w !== it.a)]) : shuffle(t.words)).forEach(w => { const b = el('button', { cls: 'opt' }, w); b.onclick = () => { [...opts.children].forEach(x => x.disabled = true); const ok = w === it.a; b.classList.add(ok ? 'ok' : 'bad'); if (!ok) [...opts.children].find(x => x.textContent === it.a).classList.add('show'); autoMark(it.t, ok); }; opts.append(b); });
+    side.append(opts);
+    self.onNext = () => nextItem(i);
+  } else if (k === 'order') {
+    const i = step.i || 0; const it = items[i];
+    const body = taskShell(node, o, t, items.length > 1 ? `${i + 1} / ${items.length}` : '');
+    const side = el('div', { cls: 'side ord' }); body.append(side);
+    const words = it.s.replace(/[.!?]$/, '').split(' ');
+    const line = el('div', { cls: 'line drop' }); const pool = el('div', { cls: 'chips drop' }); const fix = el('div', { cls: 'fix' });
+    let ws = shuffle(words.map((w, j) => ({ w, j }))); if (ws.map(x => x.w).join(' ') === words.join(' ')) ws = ws.reverse();
+    const checked = { v: false };
+    const chips = ws.map(x => { const c = el('button', { cls: 'chip' }, x.w); c.dataset.w = x.w; return c; });
+    if (S.hint) { const first = chips.find(c => c.dataset.w === words[0]); line.append(first); first.classList.add('ok'); first.dataset.fixed = 1; }
+    chips.forEach(c => { if (!c.parentNode) pool.append(c); c.onclick = () => { if (checked.v || c.dataset.fixed) return; (c.parentNode === pool ? line : pool).append(c); }; });
+    dragify(chips, [line, pool], checked, (c, zone) => zone.append(c));
+    const chk = checkBtn(() => { checked.v = true; const got = [...line.children].map(c => c.dataset.w); const ok = got.join(' ') === words.join(' '); line.querySelectorAll('.chip').forEach(c => c.classList.add(ok ? 'ok' : 'bad')); if (!ok) fix.textContent = '✔ ' + it.s; autoMark(it.t, ok); });
+    side.append(line, pool, chk, fix);
+    self.onNext = () => nextItem(i);
+  } else if (k === 'sort') {
+    const body = taskShell(node, o, t, '');
+    const side = el('div', { cls: 'side' }); body.append(side);
+    if (t.image) side.append(el('img', { src: img(t.image), style: 'height:9vh' }));
+    const pool = el('div', { cls: 'chips drop' }); const groups = el('div', { cls: 'groups' });
+    const checked = { v: false };
+    let sel = null;
+    const gs = t.groups.map((g, gi) => { const box = el('div', { cls: 'chips' }); box.dataset.g = gi; const G = el('div', { cls: 'grp' }, el('div', { cls: 'gt' }, g), box); G.onclick = () => { if (!sel || checked.v) return; box.append(sel); sel.classList.remove('sel'); sel = null; }; groups.append(G); return G; });
+    const chips = shuffle(t.items.map((it, j) => ({ it, j }))).map(({ it, j }) => {
+      const c = el('button', { cls: 'chip' + (it.img ? ' pic' : '') }, it.img ? el('img', { src: img(it.img) }) : it.w); c.dataset.i = j;
+      c.onclick = e => { e.stopPropagation(); if (checked.v) return; if (c.parentNode !== pool) { pool.append(c); return; } if (sel) sel.classList.remove('sel'); sel = c; c.classList.add('sel'); };
+      pool.append(c); return c;
+    });
+    dragify(chips, [pool, ...gs], checked, (c, zone) => { c.classList.remove('sel'); if (sel === c) sel = null; (zone === pool ? pool : zone.querySelector('.chips')).append(c); });
+    const chk = checkBtn(() => {
+      if (pool.children.length) return false;
+      checked.v = true;
+      chips.forEach(c => { const it = t.items[c.dataset.i]; const ok = +c.parentNode.dataset.g === it.g; c.classList.add(ok ? 'ok' : 'bad'); autoMark(it.t, ok); });
+    });
+    side.append(pool, groups, chk);
+    self.onNext = done;
+  } else if (k === 'match') {
+    const body = taskShell(node, o, t, '');
+    const side = el('div', { cls: 'side' }); body.append(side);
+    const checked = { v: false };
+    if (!(t.defs || t.halves)) {
+      // слово → поле под картинкой (замечание 47)
+      const pool = el('div', { cls: 'chips mpool' }); const cards = el('div', { cls: 'mcards' });
+      let sel = null;
+      const slots = shuffle(t.items.map((_, j) => j)).map(j => {
+        const slot = el('div', { cls: 'slot' }); slot.dataset.j = j; const right = el('div', { cls: 'mright' });
+        const c = el('div', { cls: 'mcard' }, el('img', { src: img(t.items[j].img) }), slot, right); c.sl = slot; c.rt = right;
+        c.onclick = () => { if (checked.v || !sel) return; put(sel, c); };
+        cards.append(c); return c;
+      });
+      const put = (w, c) => { const old = c.sl.firstChild; if (old && old !== w) pool.append(old); c.sl.append(w); w.classList.remove('sel'); sel = null; };
+      const words = shuffle(t.items.map((_, j) => j)).map(j => {
+        const w = el('button', { cls: 'chip' }, t.items[j].w); w.dataset.j = j;
+        w.onclick = e => { e.stopPropagation(); if (checked.v) return; if (w.parentNode !== pool) { pool.append(w); return; } if (sel) sel.classList.remove('sel'); sel = w === sel ? null : w; if (sel) w.classList.add('sel'); };
+        pool.append(w); return w;
+      });
+      dragify(words, [pool, ...slots], checked, (w, z) => { if (z === pool) { pool.append(w); w.classList.remove('sel'); if (sel === w) sel = null; } else put(w, z); });
+      const chk = checkBtn(() => {
+        if (pool.children.length) return false;
+        checked.v = true;
+        slots.forEach(c => { const w = c.sl.firstChild; const ok = w.dataset.j === c.sl.dataset.j; c.sl.classList.add(ok ? 'ok' : 'bad'); autoMark(t.items[w.dataset.j].t, ok); if (!ok) c.rt.textContent = '✔ ' + t.items[c.sl.dataset.j].w; });
+      });
+      side.append(el('div', { cls: 'q', style: 'font-size:2.2vh;color:#bfb39e' }, 'Drag or tap a word, then tap the picture.'), pool, cards, chk);
+      self.onNext = done;
+      return;
+    }
+    // текст — текст: стрелки (замечание 53)
+    const wrap = el('div', { cls: 'match txt' }); side.append(wrap);
+    const L = el('div', { cls: 'col' }); const R = el('div', { cls: 'col' });
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'arr');
+    const pair = {}; // left j → right j
+    const COLORS = ['#f2b544', '#6aa8ff', '#c084fc', '#4fd1c5', '#ff8fab', '#a3e635'];
+    let sel = null, result = null;
+    const lefts = shuffle(t.items.map((_, j) => j)).map(j => { const b = el('button', { cls: 'mi' }, t.items[j].w); b.dataset.j = j; L.append(b); return b; });
+    const rights = shuffle(t.items.map((_, j) => j)).map(j => { const b = el('button', { cls: 'mi' }, t.items[j].d); b.dataset.j = j; R.append(b); return b; });
+    const colorOf = lj => COLORS[Object.keys(pair).indexOf(String(lj)) % COLORS.length];
+    const line = (lb, rb, col, dash, w) => {
+      const W = wrap.getBoundingClientRect(), a = lb.getBoundingClientRect(), b = rb.getBoundingClientRect();
+      const x1 = a.right - W.left + 2, y1 = a.top + a.height / 2 - W.top, x2 = b.left - W.left - 4, y2 = b.top + b.height / 2 - W.top;
+      const id = 'ah' + col.replace('#', '');
+      if (!svg.querySelector('#' + id)) svg.insertAdjacentHTML('afterbegin', `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker></defs>`);
+      svg.insertAdjacentHTML('beforeend', `<circle cx="${x1}" cy="${y1}" r="5" fill="${col}"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w || 4}" stroke-linecap="round" ${dash ? 'stroke-dasharray="9 7"' : ''} marker-end="url(#${id})"/>`);
+    };
+    const paint = () => {
+      svg.innerHTML = '';
+      lefts.forEach(b => { b.style.borderColor = pair[b.dataset.j] != null ? colorOf(b.dataset.j) : ''; b.classList.toggle('sel', b === sel); });
+      rights.forEach(b => { const lj = Object.keys(pair).find(x => pair[x] == b.dataset.j); b.style.borderColor = lj != null ? colorOf(lj) : ''; });
+      if (!result) Object.keys(pair).forEach(lj => line(lefts.find(b => b.dataset.j == lj), rights.find(b => b.dataset.j == pair[lj]), colorOf(lj)));
+      else result.forEach(([lb, rb, ok, good]) => { line(lb, rb, ok ? '#3fbf6a' : '#e25555', !ok); if (!ok) line(lb, good, '#3fbf6a', true, 2.5); });
+    };
+    const link = (lb, rb) => { Object.keys(pair).forEach(x => { if (pair[x] == rb.dataset.j) delete pair[x]; }); pair[lb.dataset.j] = rb.dataset.j; sel = null; paint(); };
+    lefts.forEach(b => b.onclick = () => { if (checked.v) return; if (pair[b.dataset.j] != null) { delete pair[b.dataset.j]; sel = null; paint(); return; } sel = b === sel ? null : b; paint(); });
+    rights.forEach(b => b.onclick = () => { if (checked.v || !sel) return; link(sel, b); });
+    dragify(lefts, rights, checked, (lb, rb) => link(lb, rb));
+    const chk = checkBtn(() => {
+      if (Object.keys(pair).length < t.items.length) return false;
+      checked.v = true;
+      result = lefts.map(b => { const ok = pair[b.dataset.j] == b.dataset.j; b.classList.add(ok ? 'ok' : 'bad'); autoMark(t.items[b.dataset.j].t, ok); return [b, rights.find(r => r.dataset.j == pair[b.dataset.j]), ok, rights.find(r => r.dataset.j == b.dataset.j)]; });
+      lefts.concat(rights).forEach(b => b.style.borderColor = '');
+      paint();
+    });
+    wrap.append(L, R, svg);
+    side.append(chk);
+    window.onresize = paint; setTimeout(paint, 0);
+    self.onNext = done;
+  }
+}
+// кнопка Check: верно / неверно видно только после неё; fn вернёт false, если ещё не всё разложено
+function checkBtn(fn) {
+  const b = el('button', { cls: 'btn checkb' }, '✔ Check');
+  b.onclick = () => { if (fn() === false) { b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 500); return; } b.disabled = true; b.textContent = '✔ Checked'; };
+  return b;
+}
+// перетаскивание пальцем и мышью (pointer events); на зону назначения — onDrop(элемент, зона)
+function dragify(els, zones, checked, onDrop) {
+  els.forEach(c => {
+    c.style.touchAction = 'none'; c.querySelectorAll('img').forEach(i => { i.draggable = false; });
+    c.addEventListener('dragstart', e => e.preventDefault());
+    c.addEventListener('pointerdown', ev => {
+      if (checked.v || c.dataset.fixed) return;
+      ev.preventDefault();
+      const sx = ev.clientX, sy = ev.clientY; let ghost = null;
+      const move = e => {
+        if (!ghost && Math.hypot(e.clientX - sx, e.clientY - sy) < 8) return;
+        if (!ghost) { const r = c.getBoundingClientRect(); ghost = c.cloneNode(true); ghost.classList.add('dragghost'); ghost.style.width = r.width + 'px'; document.body.append(ghost); c.style.opacity = '.35'; }
+        ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
+      };
+      const up = e => {
+        window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up);
+        if (!ghost) return; ghost.remove(); c.style.opacity = '';
+        const under = document.elementFromPoint(e.clientX, e.clientY);
+        const z = under && zones.find(z => z === under || z.contains(under));
+        if (z) onDrop(c, z);
+        c.dataset.dragged = 1; setTimeout(() => delete c.dataset.dragged, 50);
+      };
+      window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+    });
+    c.addEventListener('click', e => { if (c.dataset.dragged) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  });
+}
+function player(t) {
+  const a = new Audio(D.audio + t.audio + '.mp3'); a.preload = 'auto';
+  const bar = el('i'); const b = el('button', {}, '▶');
+  b.onclick = () => { if (a.paused) { a.play(); b.textContent = '❚❚'; } else { a.pause(); b.textContent = '▶'; } };
+  a.ontimeupdate = () => bar.style.width = (a.currentTime / a.duration * 100 || 0) + '%';
+  a.onended = () => b.textContent = '▶';
+  const p = el('div', {}, el('div', { cls: 'phone' }, '📱'), el('div', { cls: 'player' }, b, el('div', { cls: 'bar' }, bar)));
+  p.style.textAlign = 'center';
+  const old = SCREENS[cur] && SCREENS[cur].audio; if (old && old !== a) old.pause();
+  SCREENS[cur].audio = a;
+  return p;
+}
+
+/* ───────── записка и обрывки ───────── */
+const NOTE = {};
+function makeNote(part) {
+  const W = 600, H = 400, n = D.parts[part - 1].objects.length;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  // пергамент
+  const grd = g.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, W * .7); grd.addColorStop(0, '#f6e7c4'); grd.addColorStop(1, '#cfae72');
+  g.fillStyle = grd; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 2500; i++) { g.fillStyle = `rgba(110,70,20,${Math.random() * .08})`; g.fillRect(Math.random() * W, Math.random() * H, 2, 2); }
+  g.strokeStyle = 'rgba(120,80,30,.25)'; for (let y = 70; y < H; y += 46) { g.beginPath(); g.moveTo(30, y); g.lineTo(W - 30, y); g.stroke(); }
+  g.fillStyle = '#3a2410'; g.font = '700 40px Caveat, cursive'; g.textAlign = 'center'; g.fillText('The code:', W / 2, 70);
+  const ds = S.digits[part]; g.font = '700 200px Caveat, cursive'; g.fillText(ds.join(' '), W / 2, 290);
+  // обрывки: соседство к случайным центрам
+  const seeds = []; for (let i = 0; i < n; i++) seeds.push([60 + Math.random() * (W - 120), 40 + Math.random() * (H - 80)]);
+  for (let it = 0; it < 4; it++) { const acc = seeds.map(() => [0, 0, 0]); for (let y = 0; y < H; y += 8) for (let x = 0; x < W; x += 8) { let b = 0, bd = 1e9; seeds.forEach(([sx, sy], k) => { const d = (sx - x) ** 2 + (sy - y) ** 2; if (d < bd) { bd = d; b = k; } }); acc[b][0] += x; acc[b][1] += y; acc[b][2]++; } seeds.forEach((s, k) => { if (acc[k][2]) { s[0] = acc[k][0] / acc[k][2]; s[1] = acc[k][1] / acc[k][2]; } }); }
+  const src = g.getImageData(0, 0, W, H); const pieces = seeds.map(() => document.createElement('canvas'));
+  const imgs = pieces.map(p => { p.width = W; p.height = H; return p.getContext('2d').createImageData(W, H); });
+  const jit = (x, y) => Math.sin(x * .09 + y * .05) * 7 + Math.sin(y * .13) * 5;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let b = 0, bd = 1e9; const jx = x + jit(x, y), jy = y + jit(y, x); seeds.forEach(([sx, sy], k) => { const d = (sx - jx) ** 2 + (sy - jy) ** 2; if (d < bd) { bd = d; b = k; } }); const o = (y * W + x) * 4; for (let q = 0; q < 4; q++) imgs[b].data[o + q] = src.data[o + q]; }
+  pieces.forEach((p, k) => p.getContext('2d').putImageData(imgs[k], 0, 0));
+  NOTE[part] = { full: c, pieces, rot: pieces.map(() => (Math.random() - .5) * 60) };
+}
+// кусок записки, обрезанный по краям (41): в окне виден целиком
+function pieceCrop(part, k) {
+  const p = NOTE[part].pieces[k];
+  if (!p.box) { const d = p.getContext('2d').getImageData(0, 0, p.width, p.height).data; let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1; for (let y = 0; y < p.height; y += 2) for (let x = 0; x < p.width; x += 2) if (d[(y * p.width + x) * 4 + 3] > 10) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } p.box = [Math.max(0, x0 - 4), Math.max(0, y0 - 4), Math.min(p.width, x1 + 6), Math.min(p.height, y1 + 6)]; }
+  const [x0, y0, x1, y1] = p.box; const c = document.createElement('canvas'); c.width = x1 - x0; c.height = y1 - y0; c.getContext('2d').drawImage(p, -x0, -y0); return c;
+}
+const ENV = { lag: 0 };
+function envSvg(full) {
+  return `<svg viewBox="0 0 104 74"><rect x="2" y="8" width="100" height="64" rx="6" fill="#e9d3a4" stroke="#8a5a2b" stroke-width="3"/>${full ? '<rect x="14" y="0" width="76" height="40" rx="3" fill="#f6ead0" stroke="#b08850" stroke-width="2" transform="rotate(-4 52 20)"/>' : ''}<path d="M2 14 L52 46 L102 14" fill="none" stroke="#8a5a2b" stroke-width="3"/><path d="M2 70 L40 40 M102 70 L64 40" fill="none" stroke="#b08850" stroke-width="2"/><circle cx="52" cy="46" r="9" fill="#b3261e" stroke="#7a1712" stroke-width="2"/></svg>`;
+}
+function renderEnv() {
+  const s = SCREENS[cur]; const env = $('#env'); if (!s || !s.part) { env.innerHTML = ''; return; }
+  const n = D.parts[s.part - 1].objects.length, k = Math.max(0, S.scraps[s.part] - ENV.lag);
+  env.innerHTML = envSvg(k >= n) + `<div class="cnt">📜 ${k} / ${n}</div>`;
+}
+function renderTray() { renderEnv(); }
+const TOAST = { then: null };
+function giveScrap(part, then) {
+  const k = S.scraps[part]; S.scraps[part]++; save();
+  const t = $('#toast'); t.innerHTML = '';
+  const pc = pieceCrop(part, k); pc.style.transform = `rotate(${Math.max(-10, Math.min(10, NOTE[part].rot[k] / 3))}deg)`;
+  t.append(el('div', {}, '📜 You found a piece of the note!'), pc, el('button', { cls: 'btn' }, 'Continue ➜'));
+  t.style.display = 'block'; $('#tbg').style.display = 'block'; TOAST.then = then; TOAST.part = part; TOAST.k = k;
+}
+function closeToast() {
+  const st = $('#stage').getBoundingClientRect(); const tc = $('#toast canvas'); const from = tc && tc.getBoundingClientRect();
+  $('#toast').style.display = 'none'; $('#tbg').style.display = 'none'; const f = TOAST.then; TOAST.then = null;
+  if (from && from.width) ENV.lag = 1;
+  if (f) f(); else renderEnv();
+  if (!from || !from.width) return;
+  // кусок улетает в конверт
+  const env = $('#env'); const to = env.style.display !== 'none' && env.querySelector('svg') ? env.querySelector('svg').getBoundingClientRect() : null;
+  const fly = pieceCrop(TOAST.part, TOAST.k); fly.className = 'fly';
+  Object.assign(fly.style, { left: (from.left - st.left) + 'px', top: (from.top - st.top) + 'px', width: from.width + 'px' });
+  $('#stage').append(fly);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (to) Object.assign(fly.style, { left: (to.left - st.left + to.width * .25) + 'px', top: (to.top - st.top + to.height * .2) + 'px', width: (to.width * .5) + 'px', opacity: '.2' });
+    else fly.style.opacity = '0';
+  }));
+  setTimeout(() => { fly.remove(); ENV.lag = 0; renderEnv(); env.classList.add('pulse'); setTimeout(() => env.classList.remove('pulse'), 300); }, 850);
+}
+$('#toast').onclick = () => closeToast(); $('#tbg').onclick = () => closeToast();
+
+/* ───────── построение экранов ───────── */
+function buildScreens() {
+  // приветствие
+  addScreen({ id: 'welcome', title: 'Welcome', render(n) { n.append(el('img', { cls: 'bg', src: img(D.parts[0].room) }), el('div', { cls: 'shade' }), el('div', { cls: 'brand' }, 'WOWSPEAK SCHOOL', el('small', {}, 'Escape Room · 13+')), el('div', { cls: 'box' }, el('h1', {}, '🔐 Welcome to WowSpeak School!'))); } });
+  addScreen({ id: 'meet', title: 'Get to know you', cards: ['What’s your name?', 'How old are you?', 'What do you like doing in your free time?'], oral: [{ key: 'meet', label: 'Знакомство (имя, возраст, хобби)', topics: [] }], render(n) { n.append(el('img', { cls: 'bg', src: img(D.parts[0].room) }), el('div', { cls: 'shade' }), el('h2', { style: 'position:relative;z-index:2' }, '👋 Let’s get to know each other'), cardStep(SCREENS[cur], 'QUESTION')); } });
+  addScreen({ id: 'brief', title: 'Briefing', render(n) { n.append(el('img', { cls: 'bg', src: img(D.parts[0].room) }), el('div', { cls: 'shade' }), el('div', { cls: 'box' }, el('h1', {}, '🗝 The WowSpeak Escape Room'))); } });
+  D.parts.forEach((P, pi) => {
+    const part = pi + 1;
+    const roomScreen = addScreen({ id: 'room' + part, part, title: P.room_name, noNext: true, cls: 'room', render(n) {
+      S.part = part; S.maxPart = Math.max(S.maxPart, part); save();
+      n.append(el('img', { cls: 'bg', src: img(P.room) }));
+      n.append(el('div', { cls: 'roomTitle' }, P.room_name));
+      const left = P.objects.filter(o => !S.done[o.id]).length;
+      P.objects.forEach(o => {
+        const d = o.cut
+          ? el('div', { cls: 'obj cut' + (S.done[o.id] ? ' done' : ' live'), style: `left:${o.cut.x}%;top:${o.cut.y}%;width:${o.cut.w}%;height:${o.cut.h}%` }, el('img', { src: img('rooms/' + o.cut.room + '_' + o.id) }), el('div', { cls: 'tick', style: o.cut.tx != null ? `left:${o.cut.tx}%;top:${o.cut.ty}%` : 'left:90%;top:10%' }, '✓'))
+          : el('div', { cls: 'obj' + (S.done[o.id] ? ' done' : ' live'), style: `left:${o.x}%;top:${o.y}%;height:${o.h}%` }, o.wall ? null : el('div', { cls: 'shd' }), el('img', { src: img(o.img) }), el('div', { cls: 'tick' }, '✓'));
+        if (!S.done[o.id]) d.onclick = () => show(SCREEN_ID['name_' + o.id]);
+        n.append(d);
+      });
+      (P.front || []).forEach(f => n.append(el('img', { cls: 'front', src: img(f.file), style: `left:${f.x}%;top:${f.y}%;width:${f.w}%;height:${f.h}%` })));
+      n.append(el('div', { cls: 'roomTip' }, left ? `🔎 Choose a glowing object — ${left} left` : '📜 All pieces found!'));
+      if (!left) { const b = el('button', { cls: 'btn', style: 'position:absolute;z-index:6;left:50%;bottom:3vh;transform:translateX(-50%)' }, 'Put the note together ➜'); b.onclick = () => show(SCREEN_ID['note' + part]); n.append(b); }
+    } });
+    SCREEN_ID['room' + part] = roomScreen.idx;
+    if (P.intro) { const intro = addScreen({ id: 'intro' + part, part, title: P.room_name + ' — intro', next: roomScreen.idx, render(n) { n.append(el('img', { cls: 'bg', src: img(P.room) }), el('div', { cls: 'shade' }), el('div', { cls: 'box' }, el('h1', {}, P.room_name))); } }); SCREEN_ID['intro' + part] = intro.idx; }
+    P.objects.forEach(o => {
+      o.part = part;
+      const seq = [];
+      seq.push(addScreen({ id: 'name_' + o.id, part, obj: o, title: `${o.name.split(' (')[0]} — назвать`, oral: [{ key: 'name_' + o.id, label: `Назвал предмет: ${o.name}`, topics: o.name_t, expect: o.name }], render(n) {
+        n.append(el('img', { cls: 'bg', src: img(P.room) }), el('div', { cls: 'shade' }));
+        const ans = el('div', { cls: 'answer' }, S.hint ? o.name.split(' — ')[0] : '');
+        const b = el('button', { cls: 'btn ghost' }, 'Show the word');
+        b.onclick = () => ans.textContent = o.name.split(' — ')[0];
+        n.append(el('div', { cls: 'box' }, el('img', { cls: 'big', src: img(o.img) }), el('div', { cls: 'ask' }, o.ask), ans, b));
+      } }));
+      o.tasks.forEach((t, ti) => seq.push(addScreen({ id: `t_${o.id}_${ti}`, part, obj: o, task: t, title: `${o.name.split(' (')[0]} — ${t.title}`, step: {},
+        oral: t.kind === 'oral' ? t.qs.map(([q, tp, ex], k) => ({ key: `oral_${o.id}_${k}`, label: q, topics: tp, expect: ex }))
+          : (t.items || []).some(it => it.then) ? t.items.map((it, k) => it.then ? { key: `then_${o.id}_${ti}_${k}`, label: 'Устный ответ: ' + it.then.replace(/^Now answer the question: /, ''), topics: it.t, expect: it.then_exp } : null).filter(Boolean) : undefined, render(n) {
+        const self = SCREENS[cur]; self.step = self.step || {};
+        renderTask(n, o, t, self.step, () => self.finish ? self.finish() : show(self.idx + 1));
+      } })));
+      o.you.forEach(([q, topics], qi) => { const qs = q.match(/[^?]+\?/g) || [q]; seq.push(addScreen({ id: `you_${o.id}_${qi}`, part, obj: o, title: `${o.name.split(' (')[0]} — And you?`, cards: qs.map(x => x.trim()), oral: qs.map((x, k) => ({ key: `you_${o.id}_${qi}_${k}`, label: 'And you? ' + x.trim(), topics })), render(n) {
+        n.append(el('img', { cls: 'bg', src: img(P.room) }), el('div', { cls: 'shade' }), cardStep(SCREENS[cur], '💬 AND YOU?'));
+      } })); });
+      const last = seq[seq.length - 1];
+      const finish = () => { if (!S.done[o.id]) { S.done[o.id] = true; save(); giveScrap(part, () => show(roomScreen.idx)); } else show(roomScreen.idx); };
+      if (last.task) last.finish = finish; else last.onNext = finish;
+      SCREEN_ID['name_' + o.id] = seq[0].idx;
+    });
+    const note = addScreen({ id: 'note' + part, part, title: 'Записка ' + part, render(n) {
+      n.append(el('img', { cls: 'bg', src: img(P.room) }), el('div', { cls: 'shade' }));
+      const st = el('div', { id: 'noteStage' }); const box = el('div', { cls: 'box' }, el('h2', {}, '📜 The secret note'), st); n.append(box);
+      const NT = NOTE[part]; const w = st.clientWidth || 600;
+      NT.pieces.forEach((p, k) => { const c = document.createElement('canvas'); c.width = 600; c.height = 400; c.getContext('2d').drawImage(p, 0, 0); c.style.width = '100%'; c.style.transform = `translate(${(Math.random() - .5) * 40}vh,${(Math.random() - .5) * 26}vh) rotate(${NT.rot[k]}deg) scale(.7)`; st.append(c); });
+      setTimeout(() => st.querySelectorAll('canvas').forEach(c => c.style.transform = 'none'), 300);
+      S.assembled[part] = true; save();
+    } });
+    SCREEN_ID['note' + part] = note.idx;
+    note.onNext = () => show(part < 3 ? SCREEN_ID['check' + part] : SCREEN_ID.lock);
+    if (part < 3) {
+      const ck = addScreen({ id: 'check' + part, part, title: 'Чекпойнт ' + part, noNext: true, render(n) {
+        n.append(el('img', { cls: 'bg', src: img(P.room) }), el('div', { cls: 'shade' }));
+        const a = el('button', { cls: 'btn' }, '🔓 Open the lock'); a.onclick = () => show(SCREEN_ID.lock);
+        const b = el('button', { cls: 'btn ghost' }, '🔎 Keep looking'); b.onclick = () => show(SCREEN_ID['intro' + (part + 1)]);
+        n.append(el('div', { cls: 'box' }, el('h2', {}, 'You’ve got a code!'), el('div', { cls: 'lockbox' }, codeDigits().map(d => el('span', {}, d))), el('div', { style: 'display:flex;gap:1.5vw;justify-content:center' }, a, b)));
+      } });
+      SCREEN_ID['check' + part] = ck.idx;
+    }
+  });
+  const lock = addScreen({ id: 'lock', title: 'Замок', noNext: true, final: true, oral: [{ key: 'lock', label: 'Прочитал код по-английски', topics: [] }], render(n) {
+    n.append(el('img', { cls: 'bg', src: img(D.parts[Math.max(0, S.part - 1)].room) }), el('div', { cls: 'shade' }));
+    const ds = codeDigits(); const lb = el('div', { cls: 'lockbox' }, ds.map(() => el('span', {}, '•')));
+    const go = el('button', { cls: 'btn' }, 'Enter the code ➜');
+    go.onclick = () => { go.disabled = true; [...lb.children].forEach((s, i) => setTimeout(() => { s.textContent = ds[i]; s.classList.add('in'); }, 350 * i)); setTimeout(() => show(SCREEN_ID.win), 350 * ds.length + 900); };
+    n.append(el('div', { cls: 'box' }, el('h2', {}, '🔐 Read your code in English!'), lb, go));
+  } });
+  SCREEN_ID.lock = lock.idx;
+  const win = addScreen({ id: 'win', title: 'Финал', noNext: true, final: true, render(n) {
+    n.append(el('img', { cls: 'bg', src: img('door_open') }), el('div', { cls: 'shade', style: 'background:radial-gradient(ellipse at center,rgba(0,0,0,0),rgba(0,0,0,.55))' }));
+    const opened = Object.keys(S.done).length;
+    let np = 1; for (let p = 1; p <= 3; p++) if (S.assembled[p]) np = p + 1;
+    const cont = np <= 3 ? el('button', { cls: 'btn ghost', style: 'margin-top:2vh' }, `➜ Continue: Part ${np}`) : null;
+    if (cont) cont.onclick = () => show(SCREEN_ID['intro' + np] != null ? SCREEN_ID['intro' + np] : SCREEN_ID['room' + np]);
+    const rep = el('button', { cls: 'tb plan', style: 'position:absolute;z-index:6;left:1.2vw;bottom:1.6vh;font-size:2vh', title: 'Для менеджера' }, '📝 Отчёт');
+    rep.onclick = () => MW.open('report');
+    n.append(el('div', { cls: 'box' }, el('h1', {}, '🎉 You escaped!'), el('div', { cls: 'ru' }, `The door is open! Your code: ${codeDigits().join(' ')}`), el('div', { cls: 'en' }, 'Well done! See you at WowSpeak School!'), cont), rep);
+    confetti();
+  } });
+  SCREEN_ID.win = win.idx;
+  // переключатель частей
+  D.parts.forEach((P, i) => { const b = el('button', {}, 'Part ' + (i + 1)); b.onclick = () => show(SCREEN_ID['room' + (i + 1)]); $('#parts').append(b); });
+}
+function codeDigits() { let d = []; for (let p = 1; p <= 3; p++) if (S.assembled[p]) d = d.concat(S.digits[p]); return d.length ? d : S.digits[1]; }
+function confetti() { const c = $('#fx'); const g = c.getContext('2d'); c.width = c.clientWidth; c.height = c.clientHeight; const ps = [...Array(160)].map(() => ({ x: Math.random() * c.width, y: -20 - Math.random() * c.height, v: 2 + Math.random() * 3, s: 4 + Math.random() * 6, c: ['#f2b544', '#ffd889', '#3fbf6a', '#e25555', '#6aa8ff'][rnd(5)], r: Math.random() * 6 })); let f = 0; (function step() { g.clearRect(0, 0, c.width, c.height); ps.forEach(p => { p.y += p.v; p.r += .1; g.fillStyle = p.c; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6); g.restore(); }); if (++f < 300) requestAnimationFrame(step); else g.clearRect(0, 0, c.width, c.height); })(); }
+
+/* ───────── окно менеджера ───────── */
+const MW = {
+  w: null,
+  open(go) {
+    const W = Math.min(1100, screen.availWidth - 80), H = Math.min(900, screen.availHeight - 80);
+    const w = window.open('', 'wowspeak_mvu13', `popup=yes,width=${W},height=${H},left=${screen.availWidth - W - 20},top=30,resizable=yes,scrollbars=yes`);
+    if (!w) { alert('Разрешите всплывающие окна, чтобы открыть чек-лист и план.'); return; }
+    this.w = w; w.APP = { S, D, topicScore, where, img, goObj: id => { show(SCREEN_ID['name_' + id]); w.focus(); }, oralMark, setOverride: (t, v) => { if (v === null) delete S.override[t]; else S.override[t] = v; save(); MW.refresh(); }, screen: () => SCREENS[cur], save, reset: hardReset, report };
+    w.document.open(); w.document.write(D.mw_html); w.document.close();
+    setTimeout(() => { this.refresh(); if (go && w.goReport) w.goReport(); }, 150);
+  },
+  refresh() { if (this.w && !this.w.closed && this.w.render) this.w.render(); },
+};
+$('#checkBtn').onclick = () => MW.open();
+$('#planBtn').onclick = () => {
+  const W = Math.min(1100, screen.availWidth - 80), H = Math.min(900, screen.availHeight - 80);
+  const w = window.open('', 'wowspeak_mvu13_plan', `popup=yes,width=${W},height=${H},left=30,top=30,resizable=yes,scrollbars=yes`);
+  if (!w) { alert('Разрешите всплывающие окна, чтобы открыть план урока.'); return; }
+  w.document.open(); w.document.write(D.plan_html); w.document.close();
+};
+
+// отчёт по шаблону Анны (19.11): знает / знаком / пока не знает + рекомендованная программа
+function report() {
+  const RU = D.topic_ru || {};
+  const name = n => RU[n] || n;
+  const by = { 2: [], 1: [], 0: [] }, seen = new Set();
+  const blocks = [];
+  D.checklist.forEach((P, pi) => P.blocks.forEach((b, bi) => {
+    const sc = b[1].map((n, ti) => { const v = topicScore(`p${pi + 1}b${bi + 1}t${ti + 1}`).v; const c = CANON(n), r = name(c); if (v !== null && !seen.has(c) && !seen.has(r)) { seen.add(c); seen.add(r); by[v].push(r); } return v; });
+    blocks.push({ name: b[0], sum: sc.reduce((x, y) => x + (y || 0), 0), filled: sc.filter(x => x !== null).length });
+  }));
+  // программа: блоки «PR N Unit a-b» по порядку программ; рекомендуем первый, где меньше 9 из 12
+  const key = b => { const m = b.name.match(/PR\s*(\d+)\s*Unit\s*(\d+)/i); return m ? [+m[1], +m[2]] : [99, 0]; };
+  const ordered = blocks.slice().sort((x, y) => { const a = key(x), c = key(y); return a[0] - c[0] || a[1] - c[1]; });
+  const first = ordered.find(b => b.sum < 9);
+  const pretty = b => { const m = b.name.match(/PR\s*(\d+)\s*Unit\s*(\d+)\s*[-–]\s*(\d+)/i); return m ? `Prepare ${m[1]}, Units ${m[2]}–${m[3]}` : b.name; };
+  const list = a => a.length ? a.join(', ') : '—';
+  const st = S.student || {}, f = st.gender === 'f';
+  const age = String(st.age || '').trim(), yrs = n => { n = +n; const d = n % 10, h = n % 100; return d === 1 && h !== 11 ? 'год' : d >= 2 && d <= 4 && (h < 12 || h > 14) ? 'года' : 'лет'; };
+  const who = [(st.name || '').trim(), age ? (/^\d+$/.test(age) ? `${age} ${yrs(age)}` : age) : ''].filter(Boolean).join(', ');
+  const lines = [
+    ...(who ? [`${f ? 'Ученица' : 'Ученик'}: ${who}.`] : []),
+    `Уверенно знает темы: ${list(by[2])}. ${f ? 'Знакома' : 'Знаком'} с темами: ${list(by[1])}. Пока не знает: ${list(by[0])}.`,
+    `Рекомендованная программа: ${first ? pretty(first) : 'выше Prepare 7 — все блоки пройдены'}.`,
+  ];
+  if ((S.comment || '').trim()) lines.push(`Комментарий преподавателя: ${S.comment.trim()}`);
+  return lines.join('\n');
+}
+
+// какой предмет проверяет тему (для чек-листа менеджера): по общему названию темы, во всех частях
+let WHERE = null;
+function where(id) {
+  if (!WHERE) {
+    WHERE = {};
+    SCREENS.forEach(s => {
+      if (!s.obj) return;
+      const ts = [];
+      if (s.task) (s.task.items || []).forEach(i => { (i.t || []).forEach(x => ts.push(x)); (i.gaps || []).forEach(g => g.forEach(x => ts.push(x))); });
+      (s.oral || []).forEach(o => (o.topics || []).forEach(x => ts.push(x)));
+      ts.forEach(x => { const c = CANON(TNAME[x]); const L = WHERE[c] = WHERE[c] || []; if (!L.some(e => e.id === s.obj.id)) L.push({ id: s.obj.id, part: s.part, name: s.obj.name.split(' (')[0].replace(/^(a|an) /, '') }); });
+    });
+  }
+  return WHERE[CANON(TNAME[id])] || [];
+}
+
+/* ───────── загрузка ───────── */
+const IMGCACHE = [];
+function preload(urls, done) { let k = 0; if (!urls.length) return done(); urls.forEach(u => { const i = new Image(); IMGCACHE.push(i); const fin = () => { k++; $('#lbar').style.width = (k / urls.length * 100) + '%'; if (k === urls.length) done(); }; i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(fin); i.onerror = fin; i.src = u; }); }
+load();
+document.fonts && document.fonts.load('700 40px Caveat');
+preload(D.preload.map(img), async () => {
+  try { await Promise.race([document.fonts.load('700 200px Caveat'), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
+  [1, 2, 3].forEach(makeNote);
+  buildScreens(); show(0, false);
+  $('#loader').style.display = 'none';
+});
+</script>
+</body>
+</html>
