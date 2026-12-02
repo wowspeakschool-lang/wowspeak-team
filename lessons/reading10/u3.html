@@ -21,7 +21,7 @@ button:active{transform:scale(.96)}
 img{display:block;max-width:100%}
 #app{position:relative;z-index:1;display:flex;flex-direction:column;height:100vh}
 .top{display:flex;align-items:center;gap:10px;padding:12px 18px}
-.brand{display:flex;align-items:center;gap:8px;font-family:Montserrat;font-weight:900;font-size:17px}
+.brand{display:flex;align-items:center;gap:8px;font-family:Montserrat;font-weight:900;font-size:17px;background:rgba(255,255,255,.92);padding:5px 14px 5px 5px;border-radius:999px;box-shadow:0 4px 14px rgba(31,26,61,.12)}
 .brand .dot{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--pur),var(--pink));display:grid;place-items:center;color:#fff;font-size:16px}
 .pill{background:rgba(255,255,255,.8);border-radius:99px;padding:6px 12px;font-weight:700;font-size:13px;box-shadow:var(--sh)}
 .sp{flex:1}
@@ -91,6 +91,9 @@ h1{font-family:Montserrat;font-weight:900;font-size:clamp(26px,3.2vw,40px);line-
 .dots i{width:9px;height:9px;border-radius:50%;background:#E4DFF0}.dots i.on{background:var(--pur);transform:scale(1.25)}.dots i.p{background:#FFC2D4}.dots i.p.on{background:var(--pink)}
 .ph{width:100%;max-width:220px;aspect-ratio:1;margin:0 auto;border:2px dashed #D9D3EA;border-radius:18px;display:grid;place-items:center;font-size:56px}
 @media (max-width:700px){.card{padding:18px}.k{width:30px}.k img{width:22px;height:22px}.mag,.slot{width:56px;height:66px;font-size:34px}.sbtn{min-width:60px;height:72px;font-size:40px}.brand span{display:none}}
+
+/* Фон — «стол агента» (выбор Анны 02.12.2026) */
+body{background:#E9C59A url(https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/reading10/bg/desk.webp) center/cover no-repeat}body::before,body::after{display:none}
 </style>
 </head>
 <body>
@@ -136,7 +139,7 @@ function say(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisU
 const pic = (w, st = '') => `<img class="pic" style="${st}" src="${IMG}${PIC[w] || w}.webp" alt="" onerror="this.outerHTML='<div class=&quot;ph&quot;>🖼️</div>'">`;
 const lab = (t, c = '') => `<span class="lab ${c}">${t}</span>`;
 function beat(id, ms) { const el = document.getElementById(id); if (!el.dataset.w) { el.innerHTML = el.innerHTML.split('<br>').map(l => l.split(' ').map(w => `<span>${w}</span>`).join(' ')).join('<br>'); el.dataset.w = 1; } const sp = [...el.querySelectorAll('span')]; let k = 0; clearInterval(window._bt); window._bt = setInterval(() => { sp.forEach(s => s.classList.remove('hl')); if (k >= sp.length) { clearInterval(window._bt); return; } sp[k++].classList.add('hl'); }, ms); }
-const chantBtns = id => `<div class="row" style="margin-top:18px"><button class="btn soft" onclick="beat('${id}',650)">🐢 Slow</button><button class="btn or" onclick="beat('${id}',330)">⚡ Fast</button></div>`;
+const chantBtns = id => `<div class="row" style="margin-top:18px"><button class="btn soft" data-step onclick="beat('${id}',650)">🐢 Slow</button><button class="btn or" data-step onclick="beat('${id}',330)">⚡ Fast</button></div>`;
 
 const S = [], add = o => S.push(o);
 // 1
@@ -147,13 +150,13 @@ add({ t: 'Mission', html: () => `${lab('🔐 Mission 3')}<h1>New message from Ag
  </div>`, after: () => document.querySelectorAll('#brief .gl').forEach(g => { if (!OLD.includes(g.dataset.l)) { g.classList.add('dim'); g.classList.remove('nw'); } }) });
 // 2
 add({ t: 'Agent check', html: () => `${lab('⏱ Agent check')}<h1>Say the sounds!</h1>
- <div class="row" style="gap:14px">${OLD.map(l => `<button class="ac" data-l="${l}">${glyph(l, 84)}<div class="lt"></div></button>`).join('')}</div>
+ <div class="row" style="gap:14px">${OLD.map(l => `<button class="ac" data-step data-l="${l}">${glyph(l, 84)}<div class="lt"></div></button>`).join('')}</div>
  <div class="fb" id="acf"></div>`,
  after: () => { const upd = () => { const all = [...document.querySelectorAll('.ac')]; const ok = all.filter(b => b.classList.contains('ok')).length, er = all.filter(b => b.classList.contains('err')).length; document.getElementById('acf').innerHTML = ok + er ? `<span class="good">✔ ${ok}</span> &nbsp; <span class="bad">✘ ${er}</span>` : ''; };
   document.querySelectorAll('.ac').forEach(b => b.onclick = () => { const l = b.dataset.l; if (!b.classList.contains('ok') && !b.classList.contains('err')) { b.classList.add('ok'); b.querySelector('.lt').textContent = l.toUpperCase() + l; sound(l); } else if (b.classList.contains('ok')) { b.classList.replace('ok', 'err'); } else { b.classList.remove('err'); b.querySelector('.lt').textContent = ''; } upd(); }); } });
 // 3
 add({ t: 'Tricky words', html: () => `${lab('Tricky words')}<h1>Read.</h1>
- <div class="row" style="gap:20px">${['I', 'the', 'a'].map(w => `<button class="tile word" style="min-width:170px;padding:26px" onclick="say('${w}')">${w}</button>`).join('')}</div>` });
+ <div class="row" style="gap:20px">${['I', 'the', 'a'].map(w => `<button class="tile word" data-step style="min-width:170px;padding:26px" onclick="say('${w}')">${w}</button>`).join('')}</div>` });
 // 4
 add({ t: 'Chant', html: () => `${lab('Chant')}<h1>Read. Slow… then fast!</h1>
  <div class="chant" id="ch2">A dog, a pot, a map, a pan —<br>Dig it, Sam! Dig it, Dan!</div>${chantBtns('ch2')}` });
@@ -161,19 +164,19 @@ add({ t: 'Chant', html: () => `${lab('Chant')}<h1>Read. Slow… then fast!</h1>
 const SR = ['sat', 'PIN', 'dog', 'MAP', 'top', 'DIG', 'tap', 'SIT', 'mop', 'PAN', 'nod', 'PIG', 'man', 'TIN', 'dot', 'GAP', 'sad', 'POT'];
 add({ t: 'Speed run', plus: true, html: () => `${lab('+ Speed run', 'plus')}<h1>Read fast!</h1>
  <div class="tile" style="max-width:520px;margin:0 auto;padding:24px"><div class="big" id="sr" style="min-height:120px">⏱</div><div class="timer" id="srt">0.0 s</div>
- <div class="row" style="margin-top:14px"><button class="btn" id="srb">Start</button></div><div class="fb" id="srf"></div></div>`,
+ <div class="row" style="margin-top:14px"><button class="btn" id="srb" data-step="r">Start</button></div><div class="fb" id="srf"></div></div>`,
  after: () => { let n = -1, t0; const b = document.getElementById('srb'), w = document.getElementById('sr'), tt = document.getElementById('srt'), f = document.getElementById('srf');
   let best = null; try { best = +localStorage.getItem('rc10_best_u3') || null; } catch (e) {} if (best) f.textContent = '🏆 Best: ' + best.toFixed(1) + ' s';
-  b.onclick = () => { if (n < 0) { t0 = Date.now(); window._tm = setInterval(() => tt.textContent = ((Date.now() - t0) / 1000).toFixed(1) + ' s', 100); b.textContent = 'Next'; }
+  b.onclick = () => { if (n < 0) { b.dataset.step = 'r'; t0 = Date.now(); window._tm = setInterval(() => tt.textContent = ((Date.now() - t0) / 1000).toFixed(1) + ' s', 100); b.textContent = 'Next'; }
    n++; if (n < SR.length) { w.textContent = SR[n]; return; }
    clearInterval(window._tm); const sec = (Date.now() - t0) / 1000; w.textContent = '🏁';
    if (!best || sec < best) { best = sec; try { localStorage.setItem('rc10_best_u3', sec); } catch (e) {} f.innerHTML = `<span class="good">🏆 New record: ${sec.toFixed(1)} s!</span>`; } else f.textContent = `${sec.toFixed(1)} s · best ${best.toFixed(1)} s`;
-   b.textContent = 'Again'; n = -1; }; } });
+   b.textContent = 'Again'; b.removeAttribute('data-step'); n = -1; }; } });
 // 5
 add({ t: 'Homework', html: () => `${lab('Homework')}<h1>Homework check ✔</h1><div class="row"><div style="font-size:120px">📝</div></div>` });
 // 6–10 new code
 NEW.forEach((l, n) => add({ t: 'New code · ' + l, newl: l, html: () => `${lab(`New code · ${n + 1} / 5`)}<h1>Tap to unlock!</h1>
- <div class="row newcode" id="nc" style="gap:34px;cursor:pointer">
+ <div class="row newcode" id="nc" data-step style="gap:34px;cursor:pointer">
   <div class="tile" style="width:280px;padding:22px"><div class="sym" id="sym" style="width:210px;height:210px">${glyph(l, 210)}</div><div class="big reveal" style="margin-top:10px">${l.toUpperCase()} ${l}</div></div>
   <div class="reveal" style="text-align:center"><div style="font-size:22px;font-weight:700;margin-bottom:8px">Big <b>${l.toUpperCase()}</b>, small <b>${l}</b>. Sound <b>/${ANCHOR[l][2]}/</b>.</div>
    <div class="word" style="margin-top:6px;font-size:clamp(44px,6vw,72px)"><span style="color:var(--red)">${ANCHOR[l][0][0]}</span>${ANCHOR[l][0].slice(1)}</div>
@@ -182,7 +185,7 @@ NEW.forEach((l, n) => add({ t: 'New code · ' + l, newl: l, html: () => `${lab(`
 // 11
 add({ t: 'Hear it', html: () => { const W = [['pen', 1], ['pin', 0], ['ten', 1], ['tan', 0], ['net', 1], ['nut', 0]];
   return `${lab('Hear it')}<h1>Catch the sound /e/!</h1>
- <div class="row">${W.map(([w, y], k) => `<div class="tile" style="width:150px"><button class="btn soft" onclick="say('${w}')">🔊 ${k + 1}</button>
+ <div class="row">${W.map(([w, y], k) => `<div class="tile" style="width:150px"><button class="btn soft" data-step onclick="say('${w}')">🔊 ${k + 1}</button>
   <div class="row" style="margin-top:10px;gap:8px"><button class="btn ok" style="padding:10px 14px" onclick="hearAns(this,${y},1,'${w}')">✔</button><button class="btn no" style="padding:10px 14px" onclick="hearAns(this,${y},0,'${w}')">✘</button></div><div class="fb"></div></div>`).join('')}</div>`; } });
 // 12
 add({ t: 'Write it', html: () => `${lab('Write it')}<h1>Look. Write.</h1>
@@ -190,10 +193,10 @@ add({ t: 'Write it', html: () => `${lab('Write it')}<h1>Look. Write.</h1>
 // 13
 // Copy: по одному слову (решение Анны 02.12.2026): прочитал → написал → нажал → следующее.
 const copyScreen = (t, plus, words, id) => add({ t, plus, html: () => `${lab(plus ? '+ Write it' : 'Write it', plus ? 'plus' : '')}<h1>Read. Write.</h1>
- <div class="tile" id="${id}" style="max-width:420px;margin:0 auto;padding:22px;cursor:pointer"><div class="word" id="${id}w" style="font-size:clamp(56px,7vw,92px)"></div><div id="${id}p" style="min-height:170px;margin-top:8px;display:grid;place-items:center"><span class="fb">Tap to check</span></div></div>
- <div class="row"><button class="btn soft" id="${id}n">Next word →</button></div><div class="fb" id="${id}c"></div>`,
+ <div class="tile" id="${id}" data-step style="max-width:420px;margin:0 auto;padding:22px;cursor:pointer"><div class="word" id="${id}w" style="font-size:clamp(56px,7vw,92px)"></div><div id="${id}p" style="min-height:170px;margin-top:8px;display:grid;place-items:center"><span class="fb">Tap to check</span></div></div>
+ <div class="row"><button class="btn soft" id="${id}n" data-step="r">Next word →</button></div><div class="fb" id="${id}c"></div>`,
  after: () => { let n = 0; const $ = k => document.getElementById(id + k);
-  const show = () => { $('w').textContent = words[n]; $('p').innerHTML = '<span class="fb">Tap to check</span>'; $('c').textContent = `${n + 1} / ${words.length}`; if (n === words.length - 1) $('n').textContent = '✔ Done →'; };
+  const show = () => { $('w').textContent = words[n]; $('p').innerHTML = '<span class="fb">Tap to check</span>'; document.getElementById(id).classList.remove('stepped'); $('c').textContent = `${n + 1} / ${words.length}`; if (n === words.length - 1) $('n').textContent = '✔ Done →'; };
   document.getElementById(id).onclick = () => { $('p').innerHTML = pic(words[n].toLowerCase(), 'max-width:170px'); say(words[n].toLowerCase()); };
   $('n').onclick = () => { if (n === words.length - 1) { go(i + 1); return; } n++; show(); }; show(); } });
 copyScreen('Copy', false, ['cat', 'red'], 'cp');
@@ -201,14 +204,14 @@ copyScreen('Copy more', true, ['sun', 'kid', 'pen'], 'cm');
 const BW = ['cat', 'KID', 'pen', 'TEN', 'sun', 'CUP', 'red', 'RUN'];
 add({ t: 'Blending', html: () => `${lab('Blending')}<h1>Tap. Blend. Read.</h1>
  <div class="tile" style="max-width:620px;margin:0 auto;padding:22px"><div class="row" id="bl"></div><div id="blp" style="min-height:190px;margin-top:10px;display:grid;place-items:center"></div>
- <div class="row"><button class="btn ok" id="blr">✔ I can read it!</button><button class="btn soft" id="bln">Next word →</button></div><div class="fb" id="blc"></div></div>`,
- after: () => { let n = 0; const show = () => { document.getElementById('bl').innerHTML = [...BW[n]].map(l => `<button class="sbtn" onclick="this.classList.add('hit');sound('${l.toLowerCase()}')">${l}</button>`).join(''); document.getElementById('blp').innerHTML = ''; document.getElementById('blc').textContent = `${n + 1} / ${BW.length}`; };
+ <div class="row"><button class="btn ok" id="blr" data-step>✔ I can read it!</button><button class="btn soft" id="bln" data-step="r">Next word →</button></div><div class="fb" id="blc"></div></div>`,
+ after: () => { let n = 0; const show = () => { document.getElementById('bl').innerHTML = [...BW[n]].map(l => `<button class="sbtn" data-step onclick="this.classList.add('hit');sound('${l.toLowerCase()}')">${l}</button>`).join(''); document.getElementById('blp').innerHTML = ''; document.getElementById('blr').classList.remove('stepped'); document.getElementById('blc').textContent = `${n + 1} / ${BW.length}`; };
   document.getElementById('blr').onclick = () => { document.getElementById('blp').innerHTML = pic(BW[n].toLowerCase(), 'max-width:180px'); say(BW[n].toLowerCase()); };
   document.getElementById('bln').onclick = () => { if (n === BW.length - 1) { go(i + 1); return; } n++; show(); if (n === BW.length - 1) document.getElementById('bln').textContent = '✔ Done →'; }; show(); } });
 const CH = ['rat', 'cat', 'cut', 'cup', 'pup', 'pop', 'pot', 'pet', 'pen', 'ten'];
 add({ t: 'Word chain', html: () => `${lab('Word chain')}<h1>Change one letter. Read!</h1>
  <div class="tile" style="max-width:620px;margin:0 auto;padding:26px"><div class="big" id="wc" style="letter-spacing:.06em"></div><div class="fb" id="wcf"></div>
- <div class="row" style="margin-top:8px"><button class="btn" id="wcn">Next →</button></div></div>`,
+ <div class="row" style="margin-top:8px"><button class="btn" id="wcn" data-step="r">Next →</button></div></div>`,
  after: () => { let n = 0; const show = () => { const w = CH[n], pr = CH[n - 1]; document.getElementById('wc').innerHTML = [...w].map((c, k) => `<span style="color:${pr && pr[k] !== c ? 'var(--pink)' : 'var(--ink)'}">${c}</span>`).join(''); document.getElementById('wcf').textContent = `${n + 1} / ${CH.length}`; };
   document.getElementById('wcn').onclick = () => { if (n === CH.length - 1) { go(i + 1); return; } n++; show(); if (n === CH.length - 1) document.getElementById('wcn').textContent = '✔ Done →'; }; show(); } });
 add({ t: 'Real or fake?', plus: true, html: () => `${lab('+ Real or fake?', 'plus')}<h1>Read. Real or fake?</h1>
@@ -218,7 +221,7 @@ add({ t: 'Real or fake?', plus: true, html: () => `${lab('+ Real or fake?', 'plu
 // 15
 add({ t: 'Word building', html: () => `${lab('Word building')}<h1>Make the word.</h1>
  <div class="row" style="gap:30px"><div id="wbp" style="width:220px"></div><div><div class="row" id="wbs"></div><div class="row" id="wbt" style="margin-top:16px"></div><div class="fb" id="wbf"></div>
- <div class="row"><button class="btn soft" id="wbn">Next →</button></div></div></div>`,
+ <div class="row"><button class="btn soft" id="wbn" data-step="r">Next →</button></div></div></div>`,
  after: () => { const W = ['cat', 'sun', 'red', 'kid'], C = ['#F7628C', '#6A4DF4', '#E8862A', '#2FB57C', '#3BA4E8']; let n = 0, got = [];
   const draw = () => { const w = W[n]; document.getElementById('wbp').innerHTML = pic(w); got = [];
    const pool = [...w, ...'mpo'.split('').filter(x => !w.includes(x)).slice(0, 2)].sort(() => Math.random() - .5);
@@ -230,21 +233,21 @@ add({ t: 'Word building', html: () => `${lab('Word building')}<h1>Make the word.
   document.getElementById('wbn').onclick = () => { if (n === W.length - 1) { go(i + 1); return; } n++; draw(); if (n === W.length - 1) document.getElementById('wbn').textContent = '✔ Done →'; }; draw(); } });
 // 16–17
 add({ t: 'Tricky words', html: () => `${lab('New tricky words')}<h1>Remember!</h1>
- <div class="row" style="gap:20px">${['said', 'are', 'you'].map(w => `<button class="tile word" style="min-width:190px;padding:26px;color:var(--pur-d)" onclick="say('${w}')">${w}</button>`).join('')}</div>` });
+ <div class="row" style="gap:20px">${['said', 'are', 'you'].map(w => `<button class="tile word" data-step style="min-width:190px;padding:26px;color:var(--pur-d)" onclick="say('${w}')">${w}</button>`).join('')}</div>` });
 add({ t: 'Read', html: () => `${lab('New tricky words')}<h1>Read.</h1>
  <div class="row" style="gap:26px"><img src="${IMG}sam_surprised.webp" alt="" style="height:300px"><div class="story" style="font-size:clamp(28px,3.6vw,44px)">“<b style="color:var(--pur-d)">You</b> <b style="color:var(--pur-d)">are</b> a cat!”<br><b style="color:var(--pur-d)">said</b> Sam.</div></div>` });
 // 18
 add({ t: 'Dictation', html: () => `${lab('Dictation')}<h1>Listen and write.</h1>
- <div class="row">${['pen', 'cup', 'rat', 'kit'].map((w, k) => `<div class="tile" style="width:210px"><button class="btn soft" onclick="say('${w}')">🔊 ${k + 1}</button><div class="dw" style="min-height:220px;margin-top:10px"></div><button class="btn" onclick="this.previousElementSibling.innerHTML=pic('${w}')+'<div class=&quot;word&quot;>${w}</div>'">Check</button></div>`).join('')}</div>` });
+ <div class="row">${['pen', 'cup', 'rat', 'kit'].map((w, k) => `<div class="tile" style="width:210px"><button class="btn soft" data-step="1" onclick="say('${w}')">🔊 ${k + 1}</button><div class="dw" style="min-height:220px;margin-top:10px"></div><button class="btn" data-step="2" onclick="this.previousElementSibling.innerHTML=pic('${w}')+'<div class=&quot;word&quot;>${w}</div>'">Check</button></div>`).join('')}</div>` });
 add({ t: 'Dictation +', plus: true, html: () => `${lab('+ Dictation', 'plus')}<h1>Listen and write.</h1>
- <div class="tile" style="max-width:520px;margin:0 auto;padding:24px"><button class="btn soft" onclick="say('a red cup')">🔊</button><div id="phr" style="min-height:90px;display:grid;place-items:center"></div><button class="btn" onclick="document.getElementById('phr').innerHTML='<div class=&quot;word&quot;>a red cup</div>'">Check</button></div>` });
+ <div class="tile" style="max-width:520px;margin:0 auto;padding:24px"><button class="btn soft" data-step="1" onclick="say('a red cup')">🔊</button><div id="phr" style="min-height:90px;display:grid;place-items:center"></div><button class="btn" data-step="2" onclick="document.getElementById('phr').innerHTML='<div class=&quot;word&quot;>a red cup</div>'">Check</button></div>` });
 // 19–22
 add({ t: 'Phrases', html: () => `${lab('Reading')}<h1>Read.</h1>
  <div class="row" style="gap:18px">${[['a red cup', 'cup'], ['A PET RAT', 'rat'], ['Sam and Dan', null]].map(([p, im]) => `<div class="tile" style="width:290px">${im ? pic(im, 'max-width:170px') : `<div style="display:flex;justify-content:center;gap:4px"><img src="${IMG}sam_stand.webp" alt="" style="height:170px"><img src="${IMG}dan_stand.webp" alt="" style="height:170px"></div>`}<div class="word" style="font-size:36px">${p}</div></div>`).join('')}</div>` });
 add({ t: 'Decode', html: () => `${lab('🔐 Decode')}<h1>Tap the new code. Read!</h1>
  <div class="tile" style="padding:30px;background:var(--pur-s);border-color:#DCD3FF">${coded('Run! Get the red cup.', 'msg', 58, OLD)}</div><div class="fb" id="msgf"></div>`,
  after: () => { const left = () => document.querySelectorAll('#msg .gl.nw:not(.done)').length;
-  document.querySelectorAll('#msg .gl.nw').forEach(g => g.onclick = () => { g.querySelector('.lt').textContent = g.dataset.c; g.classList.add('done'); sound(g.dataset.l); if (!left()) document.getElementById('msgf').innerHTML = '<span class="good" style="font-size:26px">🔓 Read the message!</span>'; }); } });
+  document.querySelectorAll('#msg .gl.nw').forEach(g => g.dataset.step = ''); document.querySelectorAll('#msg .gl.nw').forEach(g => g.onclick = () => { g.querySelector('.lt').textContent = g.dataset.c; g.classList.add('done'); sound(g.dataset.l); if (!left()) document.getElementById('msgf').innerHTML = '<span class="good" style="font-size:26px">🔓 Read the message!</span>'; }); } });
 add({ t: 'Story', html: () => `${lab('Story')}<h1>Read the story.</h1>
  <div class="row" style="gap:28px;align-items:center"><img src="${IMG}scene_cup.webp" alt="" style="width:min(420px,100%);border-radius:22px;box-shadow:var(--sh)">
  <div class="story" style="flex:1;min-width:280px">“Run! Get the red cup!” said Sam.<br>The red cup sits on a mat.<br>Dan gets it. In the cup — a map!<br>Sam and Dan run.</div></div>` });
@@ -254,7 +257,7 @@ add({ t: 'True or false?', html: () => `${lab('Story')}<h1>True or false?</h1><d
 add({ t: 'Chant', html: () => `${lab('Chant')}<h1>Read. Slow… then fast!</h1><div class="chant" id="ch3">Run, run, run in the sun!<br>Get a cup, get a nut!</div>${chantBtns('ch3')}` });
 add({ t: 'Now I can', html: () => `${lab('✔ Mission complete', 'ok')}<h1>Now I can…</h1>
  <div class="row" style="gap:26px;align-items:center">
-  <div style="max-width:560px;width:100%">${['read c, k, e, u, r', 'read cat, sun, red, cup…', 'write new letters and words', 'decode a secret message'].map(t => `<button class="tile" style="display:flex;align-items:center;gap:14px;width:100%;margin:8px 0;text-align:left;font-size:24px;font-weight:700" onclick="this.querySelector('.ck').textContent='✅'"><span class="ck" style="font-size:30px">⬜</span>I can ${t}</button>`).join('')}</div>
+  <div style="max-width:560px;width:100%">${['read c, k, e, u, r', 'read cat, sun, red, cup…', 'write new letters and words', 'decode a secret message'].map(t => `<button class="tile" data-step style="display:flex;align-items:center;gap:14px;width:100%;margin:8px 0;text-align:left;font-size:24px;font-weight:700" onclick="this.querySelector('.ck').textContent='✅'"><span class="ck" style="font-size:30px">⬜</span>I can ${t}</button>`).join('')}</div>
   <div class="tile" style="padding:22px 30px;text-align:center"><div style="font-weight:700;color:var(--mute)">Now you can read</div><div class="big" style="color:var(--pur)">70+</div><div style="font-weight:700;color:var(--mute)">words</div><div class="row" style="margin-top:12px;gap:6px">${NEW.map(l => glyph(l, 40)).join('')}</div></div>
  </div>` });
 add({ t: 'Homework', html: () => `${lab('Homework')}<h1>Your homework</h1>
@@ -311,7 +314,16 @@ function go(n) {
  renderKey(); sc.scrollTop = 0;
 }
 document.getElementById('prev').onclick = () => go(i - 1);
-document.getElementById('next').onclick = () => { const L = list(); if (i === L.length - 1) { if (extra) { extra = false; document.getElementById('extra').classList.remove('on'); go(0); } } else go(i + 1); };
+// Next сначала делает то, что на экране ждёт нажатия преподавателя (решение Анны 02.12.2026):
+// шаги — элементы с data-step по порядку (число — очередь, «r» — кнопка «следующее слово»,
+// жмётся сколько угодно). Нажатое вручную помечается .stepped, и Next его уже не повторит.
+document.addEventListener('click', e => { const b = e.target.closest('button,[data-step]'); if (b && b.hasAttribute('data-step') && b.dataset.step !== 'r') b.classList.add('stepped'); }, true);
+function nextStep() {
+ const pr = e => e.dataset.step === 'r' ? 99 : (+e.dataset.step || 1);
+ const els = [...document.querySelectorAll('#scr [data-step]')].filter(e => !e.classList.contains('stepped') && !e.disabled && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').sort((a, b) => pr(a) - pr(b));
+ if (!els.length) return false; els[0].click(); return true;
+}
+document.getElementById('next').onclick = () => { if (nextStep()) return; const L = list(); if (i === L.length - 1) { if (extra) { extra = false; document.getElementById('extra').classList.remove('on'); go(0); } } else go(i + 1); };
 document.getElementById('extra').onclick = e => { extra = !extra; e.currentTarget.classList.toggle('on', extra); go(0); };
 document.querySelectorAll('#mode button').forEach(b => { b.classList.toggle('on', +b.dataset.m === mode); b.onclick = () => { const c = list()[i]; mode = +b.dataset.m; try { localStorage.setItem('rc10_mode', mode); } catch (e) {} document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x === b)); go(Math.max(0, list().indexOf(c))); }; });
 document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight') document.getElementById('next').click(); if (e.key === 'ArrowLeft' && i) go(i - 1); });
