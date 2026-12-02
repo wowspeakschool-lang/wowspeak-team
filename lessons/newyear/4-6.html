@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year Lesson ⭐ — A Star for the Dragon (4–6)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#7b4bd6;--purple2:#5a2ea8;--orange:#ff8a1e;--orange2:#e8631a;--gold:#ffc63a;--green:#4fc04f;--pink:#ff6fae;--ink:#2a1550;
+  --disp:'Fredoka','Baloo 2',sans-serif;--round:'Baloo 2','Segoe UI',sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+body{font-family:var(--round);overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;user-select:none;background:#1a0b2e;touch-action:manipulation}
+#game{position:relative;width:100vw;height:100vh;overflow:hidden}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center}
+.screen.active{display:flex}
+.bg-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+
+/* top bar */
+.topbar{position:absolute;top:0;left:0;right:0;z-index:40;display:none;justify-content:space-between;align-items:center;padding:12px 16px;pointer-events:none}
+.progress-pips{display:flex;gap:5px;background:rgba(20,8,40,.55);padding:7px 12px;border-radius:16px;backdrop-filter:blur(4px);pointer-events:auto;flex-wrap:wrap;max-width:50vw}
+.pip{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3);transition:.3s}
+.pip.done{background:var(--gold)}.pip.cur{background:var(--orange);transform:scale(1.3);box-shadow:0 0 8px var(--orange)}
+.topbtns{display:flex;gap:8px;pointer-events:auto}
+.tb{font-family:var(--disp);font-weight:700;font-size:14px;color:#fff;border:none;border-radius:12px;padding:9px 14px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.tb.plan{background:linear-gradient(180deg,#ffd36a,var(--gold));color:var(--ink)}.tb.music{background:linear-gradient(180deg,#9d84ff,var(--purple))}
+.tb:active{transform:translateY(2px)}
+
+/* nav bar (back / page / next) */
+.navbar{position:absolute;bottom:0;left:0;right:0;z-index:40;display:none;justify-content:space-between;align-items:center;padding:12px 18px;pointer-events:none}
+.navbar{justify-content:center;gap:16px}
+.nav-arrow{font-family:var(--disp);font-weight:700;font-size:22px;color:#fff;border:none;border-radius:50%;width:48px;height:48px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.3);pointer-events:auto;background:rgba(123,75,214,.6);display:flex;align-items:center;justify-content:center;opacity:.7}
+.nav-arrow:hover{opacity:1}.nav-arrow:active{transform:translateY(2px)}
+.nav-main{font-family:var(--disp);font-weight:700;font-size:20px;color:#fff;border:none;border-radius:16px;padding:12px 40px;cursor:pointer;box-shadow:0 5px 0 #c44f12;pointer-events:auto;background:linear-gradient(180deg,#ff9f3e,var(--orange2));transition:transform .1s,box-shadow .15s}
+.nav-main:active{transform:translateY(3px);box-shadow:0 2px 0 #c44f12}
+.nav-main.ready{animation:nextpulse 1.1s ease-in-out infinite}
+@keyframes nextpulse{0%,100%{transform:scale(1);box-shadow:0 5px 0 #c44f12,0 0 0 rgba(255,159,62,.6)}50%{transform:scale(1.05);box-shadow:0 5px 0 #c44f12,0 0 24px rgba(255,159,62,.9)}}
+.page-num{position:absolute;right:16px;font-family:var(--round);font-weight:700;font-size:12px;color:rgba(255,255,255,.55);background:rgba(20,8,40,.5);padding:5px 10px;border-radius:10px;pointer-events:auto}
+
+.big-title{font-family:var(--disp);font-weight:700;font-size:clamp(26px,5vw,50px);color:#fff;text-shadow:0 4px 0 var(--purple2),0 0 22px rgba(123,75,214,.6);text-align:center;z-index:10}
+.sub{font-family:var(--round);font-weight:700;font-size:clamp(15px,2.5vw,21px);color:var(--ink);margin-top:10px;line-height:1.45}
+.sub.light{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.panel{background:rgba(255,253,246,.96);border:5px solid #fff;border-radius:28px;padding:22px 32px;box-shadow:0 14px 40px rgba(0,0,0,.3);text-align:center;z-index:10;max-width:92vw}
+
+.btn{font-family:var(--disp);font-weight:700;font-size:clamp(20px,3.2vw,28px);color:#fff;border:none;border-radius:18px;padding:15px 44px;cursor:pointer;
+  background:linear-gradient(180deg,#ff9f3e,var(--orange2));box-shadow:0 6px 0 #c44f12;transition:transform .1s,box-shadow .1s;margin-top:8px}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #c44f12}.btn:active{transform:translateY(6px);box-shadow:0 0 0 #c44f12}
+.btn.purple{background:linear-gradient(180deg,#9d6cff,var(--purple2));box-shadow:0 6px 0 #3f1f78}.btn.purple:active{box-shadow:0 0 0 #3f1f78}
+.btn.green{background:linear-gradient(180deg,#6fe06f,#3a9c3a);box-shadow:0 6px 0 #2a7a2a}.btn.green:active{box-shadow:0 0 0 #2a7a2a}
+/* pulsing start */
+.btn.pulse{animation:btnpulse 1.3s ease-in-out infinite}
+@keyframes btnpulse{0%,100%{transform:scale(1);box-shadow:0 6px 0 #c44f12,0 0 0 rgba(255,159,62,.6)}50%{transform:scale(1.06);box-shadow:0 6px 0 #c44f12,0 0 30px rgba(255,159,62,.9)}}
+
+#start .dragon-hero{width:min(220px,30vw);filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));animation:bob 2.4s ease-in-out infinite;margin-bottom:8px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+.choices{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:20px;z-index:10}
+.choice{background:rgba(255,255,255,.92);border:4px solid #fff;border-radius:22px;padding:14px;cursor:pointer;transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.choice:hover{transform:translateY(-6px) scale(1.03)}
+.choice img{width:clamp(120px,16vw,180px);height:clamp(120px,16vw,180px);object-fit:contain}
+.choice .lbl{font-family:var(--disp);font-weight:700;font-size:16px;color:var(--ink)}
+.choice.sel{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold),0 10px 24px rgba(255,198,58,.5)}
+
+/* fog present */
+.fog-card{position:relative;width:min(400px,50vw);z-index:10}
+.fog-card .word-img{width:100%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.fog-card{cursor:pointer}
+.fog-card .word-img{transition:filter .8s ease}
+.fog-card .fog{position:absolute;inset:-22%;border-radius:45%;filter:blur(22px);opacity:1;
+  background:radial-gradient(circle at 30% 35%,#f4efff 0,rgba(244,239,255,0) 42%),radial-gradient(circle at 70% 65%,#e7defa 0,rgba(231,222,250,0) 45%),
+  radial-gradient(circle at 50% 50%,#d8cdee 0 62%,rgba(216,205,238,.85) 74%,rgba(216,205,238,0) 92%);
+  animation:fogdrift 6s ease-in-out infinite alternate}
+@keyframes fogdrift{0%{transform:translate(-2%,0) scale(1)}100%{transform:translate(2%,-2%) scale(1.04)}}
+.fog.clear{opacity:0}
+.word-label{font-family:var(--disp);font-weight:700;font-size:clamp(34px,6vw,64px);color:#fff;text-shadow:0 4px 0 var(--orange2),0 0 20px rgba(255,138,30,.6);margin-top:14px;text-transform:lowercase;opacity:0;transition:opacity .5s}
+.word-label.show{opacity:1}
+
+.pic-grid{display:flex;gap:clamp(14px,3vw,36px);flex-wrap:wrap;justify-content:center;z-index:10}
+.pic-item{background:rgba(255,255,255,.9);border:5px solid #fff;border-radius:22px;padding:14px;cursor:pointer;transition:transform .12s;box-shadow:0 8px 20px rgba(0,0,0,.25);position:relative}
+.pic-item:hover{transform:translateY(-5px)}
+.pic-item img{width:clamp(110px,14vw,170px);height:clamp(110px,14vw,170px);object-fit:contain}
+.pic-item.right{border-color:var(--green);box-shadow:0 0 0 5px var(--green),0 0 26px rgba(79,192,79,.6);animation:rpop .5s ease}
+@keyframes rpop{0%,100%{transform:scale(1)}40%{transform:scale(1.12)}}
+.pic-item.wrong{animation:wshake .4s ease}@keyframes wshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.pic-item .circle-mark{position:absolute;inset:-6px;border:7px solid var(--pink);border-radius:50%;opacity:0;pointer-events:none}
+.pic-item.right .circle-mark{opacity:1;animation:drawcircle .5s ease}
+@keyframes drawcircle{0%{transform:scale(.5) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+#spotlight-screen{background:radial-gradient(ellipse at 50% 30%,#3a1a66,#1a0b2e)}
+.spot-field{position:absolute;inset:0;z-index:6}
+.spot-item{position:absolute;width:clamp(110px,11vw,170px);transform:translate(-50%,-50%);cursor:pointer;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.spot-item.right{filter:drop-shadow(0 0 18px #6fe06f) drop-shadow(0 0 8px #6fe06f);animation:rpop .5s ease}
+.spot-item.wrong{animation:wshake2 .4s ease}
+@keyframes wshake2{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(calc(-50% - 10px),-50%)}75%{transform:translate(calc(-50% + 10px),-50%)}}
+/* flashlight: dark layer with a hole of light + glowing ring */
+.spot-dark{position:absolute;inset:0;z-index:8;pointer-events:none;
+  background:radial-gradient(circle var(--r,120px) at var(--x,50%) var(--y,50%),rgba(255,236,170,.10) 0%,rgba(255,236,170,.05) 70%,#05010d 100%)}
+.spot-ring{position:absolute;z-index:9;pointer-events:none;border-radius:50%;border:4px solid rgba(255,222,130,.75);
+  box-shadow:0 0 28px 6px rgba(255,200,80,.45),inset 0 0 30px rgba(255,220,130,.25);transform:translate(-50%,-50%);transition:border-color .2s,box-shadow .2s}
+.spot-ring.ok{border-color:#6fe06f;box-shadow:0 0 34px 10px rgba(79,192,79,.6),inset 0 0 30px rgba(79,192,79,.3)}
+.spot-ring.bad{border-color:#ff6fae;box-shadow:0 0 34px 10px rgba(255,111,174,.5)}
+#spotlight-screen .big-title,#spotlight-screen .sub{z-index:10}
+.spot-stop{position:absolute;bottom:92px;z-index:10;font-size:clamp(24px,3.6vw,34px);padding:14px 54px;
+  background:linear-gradient(180deg,#ff6b6b,#d63031);box-shadow:0 6px 0 #9b1c1c}
+.spot-stop:hover{box-shadow:0 4px 0 #9b1c1c}.spot-stop:active{box-shadow:0 0 0 #9b1c1c}
+
+
+/* room */
+#room-screen,#finish-screen{overflow:hidden}
+.room-wrap{position:absolute;inset:0;z-index:1}
+.room-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.room-bg.top{opacity:0;transition:opacity 1.4s ease}
+.room-bg.top.show{opacity:1}
+.room-dragon{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(2px 8px 10px rgba(0,0,0,.35))}
+.room-cap{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(20,8,40,.72);backdrop-filter:blur(4px);
+  border:3px solid var(--gold);border-radius:20px;padding:10px 30px;font-family:var(--disp);font-weight:700;font-size:clamp(24px,4vw,44px);color:#fff;
+  text-shadow:0 3px 0 var(--purple2);white-space:nowrap}
+.room-cap.pop{animation:cappop .6s ease}
+@keyframes cappop{0%{transform:translateX(-50%) scale(.6);opacity:0}60%{transform:translateX(-50%) scale(1.08);opacity:1}100%{transform:translateX(-50%) scale(1)}}
+
+/* round dots (several rounds inside one page) */
+.round-dots{position:absolute;top:104px;left:50%;transform:translateX(-50%);z-index:41;display:none;gap:12px;background:rgba(20,8,40,.55);padding:7px 14px;border-radius:16px;pointer-events:none}
+.round-dots span{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.75);transition:.3s}
+.round-dots span.done{background:var(--gold);border-color:var(--gold)}
+.round-dots span.cur{border-color:var(--orange);box-shadow:0 0 10px var(--orange);transform:scale(1.2)}
+
+/* presentation */
+.present-card{background:rgba(255,253,246,.96);border:6px solid #fff;border-radius:30px;padding:20px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:10;cursor:pointer}
+.present-card img{width:min(380px,44vh);height:min(320px,38vh);object-fit:contain;display:block}
+.present-card.pop{animation:cardpop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cardpop{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+
+/* new item highlight in the room */
+.hl-dim{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .6s}
+.hl-dim.on{opacity:1}
+.hl-ring{position:absolute;z-index:5;pointer-events:none;border-radius:50%;border:6px solid var(--gold);box-shadow:0 0 30px 8px rgba(255,198,58,.7),inset 0 0 26px rgba(255,198,58,.5);opacity:0;transition:opacity .5s}
+.hl-ring.on{opacity:1;animation:hlpulse 1s ease-in-out infinite}
+@keyframes hlpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+
+/* cloud for What's missing */
+.cloud{position:absolute;left:-22%;right:-22%;top:-18%;bottom:-18%;z-index:4;pointer-events:none;
+  background:radial-gradient(circle at 28% 58%,#fff 0 27%,transparent 28%),radial-gradient(circle at 52% 38%,#fff 0 33%,transparent 34%),
+  radial-gradient(circle at 76% 56%,#fff 0 27%,transparent 28%),radial-gradient(ellipse 46% 32% at 50% 64%,#fff 0 99%,transparent 100%);
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,.3))}
+
+/* freeze/act practice cards */
+.fz-prac{display:flex;gap:clamp(12px,2.4vw,28px);flex-wrap:wrap;justify-content:center}
+.fz-prac .pic-item .lbl{font-family:var(--disp);font-weight:700;color:var(--ink);text-align:center;font-size:18px}
+.wiggle{animation:wiggle .5s ease-in-out 3}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg) scale(1.06)}75%{transform:rotate(8deg) scale(1.06)}}
+
+/* 16:9 stage that covers the screen like object-fit:cover — overlays use % of the picture */
+.stage{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(56.25vw,100vh);transform:translate(-50%,-50%)}
+.stage>.room-bg{position:absolute;inset:0;width:100%;height:100%}
+
+/* KNOCK KNOCK doors */
+#knock{background:radial-gradient(ellipse at 50% 0%,#4a2a86 0%,#1d0e3a 55%,#0c0518 100%)}
+.doors{display:flex;gap:clamp(34px,5vw,84px);align-items:flex-end;z-index:10;margin-top:50px;flex-wrap:wrap;justify-content:center}
+.door{position:relative;width:clamp(100px,12.5vw,190px);aspect-ratio:276/420;cursor:pointer;perspective:900px}
+.door .frame{position:absolute;inset:0;border-radius:50% 50% 6px 6px/33% 33% 6px 6px;background:var(--c2);box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.door .inside{position:absolute;inset:7% 9% 0 9%;border-radius:50% 50% 3px 3px/33% 33% 3px 3px;background:radial-gradient(circle at 50% 62%,#ffd27a 0,#c4651c 35%,#3a1608 72%,#140606 100%);overflow:hidden}
+.door .who{position:absolute;left:50%;bottom:10%;width:88%;transform:translateX(-50%) translateY(30%) scale(0);transition:transform .5s cubic-bezier(.3,1.7,.5,1);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.door.open .who{transform:translateX(-50%) translateY(0) scale(1)}
+.door .leaf{position:absolute;inset:0;transform-origin:left center;transition:transform 1s cubic-bezier(.5,0,.3,1);
+  background:var(--img) center/100% 100% no-repeat;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));z-index:2}
+.door .leaf .num{position:absolute;top:66%;left:50%;transform:translateX(-50%);background:#ffe6a6;color:#5a2ea8;font-family:var(--disp);font-weight:700;
+  font-size:clamp(20px,2.4vw,32px);width:1.6em;height:1.6em;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.door:not(.open):hover .leaf{filter:brightness(1.12) drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.door.knocking .leaf{animation:knockshake .22s 3}
+@keyframes knockshake{0%,100%{transform:rotate(0)}30%{transform:rotate(-1.6deg)}70%{transform:rotate(1.6deg)}}
+.door.open .leaf{transform:rotateY(-100deg);filter:brightness(.7) drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.door .lbl{position:absolute;z-index:3;left:50%;bottom:-46px;transform:translateX(-50%);font-family:var(--disp);font-weight:700;font-size:clamp(18px,2.2vw,28px);color:#fff;
+  text-shadow:0 3px 0 var(--purple2);opacity:0;transition:opacity .4s;white-space:nowrap}
+.door .lbl.show{opacity:1}
+
+/* PEEKABOO */
+#peek{background:#1a0b2e;overflow:hidden}
+.peek-clip{position:absolute;inset:0}
+.peek-sprite,.peek-out{position:absolute;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));cursor:pointer}
+.peek-out{display:none;z-index:4;pointer-events:none}
+#peekCap{z-index:6}
+#peekShow{position:absolute;bottom:92px;z-index:6}
+
+/* CAULDRON */
+#cauldron{background:radial-gradient(ellipse at 50% 35%,#3a1a66,#14072a)}
+#cauldTitle img{height:1.15em;vertical-align:-0.25em;margin:0 .1em;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.cauld-row{display:flex;align-items:center;gap:clamp(14px,3vw,40px);z-index:10;margin-top:40px}
+.cauld-wrap{position:relative;width:min(440px,46vh);aspect-ratio:480/393}
+.cauld-fire{position:absolute;left:36%;width:28%;bottom:-6%;z-index:0;overflow:visible}
+.cauld-pot{position:absolute;inset:0;width:100%;height:100%;z-index:1;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+.cauld-pot.potion{filter:none;transition:filter .6s}
+#cauldBubbles{position:absolute;inset:0;z-index:2;pointer-events:none}
+.cauld-wrap.hit{animation:wobble .4s ease}
+@keyframes wobble{0%,100%{transform:rotate(0)}30%{transform:rotate(-3deg)}70%{transform:rotate(3deg)}}
+.bubble{position:absolute;border-radius:50%;background:var(--potion-l,#b6ffb0);opacity:.85;pointer-events:none;animation:bub 1.6s ease-in infinite}
+@keyframes bub{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:.9}100%{transform:translateY(-70px) scale(1);opacity:0}}
+.flame{transform-origin:50% 100%;animation:flick .35s ease-in-out infinite alternate}
+@keyframes flick{0%{transform:scaleY(1) scaleX(1)}100%{transform:scaleY(1.18) scaleX(.92)}}
+.cauld-count{font-family:var(--disp);font-weight:700;font-size:clamp(70px,10vw,130px);color:var(--gold);text-shadow:0 6px 0 #a8661a,0 0 30px rgba(255,198,58,.6);min-width:1.2em;text-align:center}
+.cauld-count.pop{animation:rpop .4s ease}
+.cauld-dots{display:flex;gap:8px;justify-content:center;margin-top:4px}
+.cauld-dots span{width:20px;height:20px;border-radius:50%;border:3px solid var(--gold)}
+.cauld-dots span.on{background:var(--gold)}
+.cauld-shelf{display:flex;gap:clamp(12px,2.4vw,28px);z-index:10;margin-top:34px;margin-bottom:70px}
+.cauld-item{background:rgba(255,255,255,.92);border:4px solid #fff;border-radius:20px;padding:10px;cursor:grab;touch-action:none;box-shadow:0 8px 18px rgba(0,0,0,.3);transition:transform .12s}
+.cauld-item:hover{transform:translateY(-5px)}
+.cauld-item img{width:clamp(80px,9vw,120px);height:clamp(70px,8vw,100px);object-fit:contain;pointer-events:none}
+.flyer{position:fixed;z-index:70;pointer-events:none;width:clamp(80px,9vw,120px);filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.smoke{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(220,190,255,.7) 60%,rgba(220,190,255,0) 72%);pointer-events:none;z-index:5}
+.cauld-popclip{position:absolute;inset:0;z-index:3;pointer-events:none;clip-path:polygon(-50% -150%,150% -150%,150% 21%,-50% 21%)}
+.cauld-pop{position:absolute;left:50%;top:4%;width:38%;transform:translateX(-50%);z-index:3;pointer-events:none}
+
+/* FREEZE DANCE */
+.fz-dragon{width:min(240px,30vh);filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}
+.fz-dragon.dance{animation:dance .5s ease-in-out infinite alternate}
+@keyframes dance{0%{transform:rotate(-10deg) translateY(0)}50%{transform:rotate(0) translateY(-22px)}100%{transform:rotate(10deg) translateY(0)}}
+.fz-notes{font-size:34px;height:44px;letter-spacing:18px;opacity:0;transition:opacity .3s}
+.fz-notes.on{opacity:1;animation:bob .6s ease-in-out infinite}
+.fz-card{display:none;flex-direction:column;align-items:center;background:rgba(255,253,246,.97);border:6px solid var(--gold);border-radius:28px;padding:20px 34px;box-shadow:0 0 40px rgba(255,198,58,.6)}
+.fz-card.show{display:flex;animation:rpop .45s ease}
+.fz-card .fz-big{font-family:var(--disp);font-weight:700;font-size:clamp(34px,5vw,58px);color:#1b8fd6}
+.fz-card img{width:min(280px,34vh);height:min(240px,30vh);object-fit:contain}
+.fz-card .fz-do{font-family:var(--disp);font-weight:700;font-size:clamp(20px,2.8vw,30px);color:var(--ink)}
+
+/* emotions big row */
+.emo-big-row{display:flex;gap:clamp(16px,4vw,50px);justify-content:center;z-index:10;flex-wrap:wrap;margin-top:10px}
+
+/* I like */
+.like-stage{display:flex;flex-direction:column;align-items:center;gap:18px;z-index:10}
+.like-card{background:rgba(255,255,255,.95);border:5px solid #fff;border-radius:26px;padding:20px;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.like-card img{width:min(210px,28vw);height:min(210px,28vw);object-fit:contain}
+.like-thumbs{display:flex;gap:40px}
+.thumb{font-size:58px;cursor:pointer;transition:transform .12s;background:none;border:none}
+.thumb:hover{transform:scale(1.2)}
+
+/* bonus screen */
+#bonus-screen{background:radial-gradient(ellipse at 50% 30%,#3a1a66,#1a0b2e)}
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;z-index:10}
+.mem-card{width:clamp(90px,11vw,130px);height:clamp(90px,11vw,130px);perspective:600px;cursor:pointer}
+.mem-face{position:absolute;inset:0;border-radius:16px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;transition:transform .4s;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.mem-back{background:linear-gradient(180deg,#9d6cff,var(--purple2));font-size:44px}
+.mem-front{background:#fff;transform:rotateY(180deg)}
+.mem-front img{width:80%;height:80%;object-fit:contain}
+.mem-card.flip .mem-back{transform:rotateY(180deg)}
+.mem-card.flip .mem-front{transform:rotateY(360deg)}
+.mem-card.done{opacity:.45}
+
+/* confetti/toast */
+.confetti{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}.conf{position:absolute;width:12px;height:12px;opacity:0}
+.done-check{position:absolute;bottom:62px;right:18px;transform:translateY(20px);z-index:45;background:linear-gradient(180deg,#6fe06f,#3a9c3a);color:#fff;font-family:var(--disp);font-weight:700;font-size:20px;padding:8px 24px;border-radius:16px;box-shadow:0 6px 18px rgba(58,156,58,.5);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
+.done-check.show{opacity:1;transform:translateY(0)}
+.toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);z-index:50;font-family:var(--disp);font-weight:700;font-size:clamp(28px,5vw,54px);color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.3);opacity:0;pointer-events:none;text-align:center}
+.toast.show{animation:tpop 1.2s ease-out}@keyframes tpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}75%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-56%) scale(1)}}
+
+/* finish */
+#finish-screen{background:radial-gradient(ellipse at 50% 30%,#3a1266,#10061f)}
+.photo-frame{position:relative;z-index:10;background:#fff;border-radius:18px;padding:14px 14px 50px;box-shadow:0 20px 60px rgba(0,0,0,.5);transform:rotate(-2deg);max-width:88vw}
+.photo-frame img{width:min(720px,80vw);height:auto;border-radius:8px;display:block}
+.photo-frame .cap{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:'Fredoka',cursive;font-weight:700;font-size:22px;color:#5a2ea8}
+.finish-actions{display:flex;gap:14px;margin-top:22px;z-index:10;flex-wrap:wrap;justify-content:center}
+@media(max-width:820px){.mem-grid{grid-template-columns:repeat(4,1fr)}.choice img{width:120px;height:120px}}
+
+/* ===== New Year additions ===== */
+body{background:#0e1a3a}
+.stage{overflow:hidden}
+.stage.fit{z-index:1;height:max(100vh,42.84vw);width:max(233.4vh,100vw);top:auto;bottom:0;left:calc((100vw - max(233.4vh,100vw))*0.3);transform:none}
+.stage.fit .room-bg{border-radius:0}
+/* the progress dots live bottom-left, so the star on the tree top is never covered */
+#pips{position:fixed;left:18px;bottom:24px;max-width:28vw;z-index:41}
+.topbar .topbtns{margin-left:auto}
+.star-q{position:absolute;transform:translate(-50%,-100%);animation:qglow 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes qglow{0%,100%{filter:drop-shadow(0 0 6px rgba(255,255,255,.7))}50%{filter:drop-shadow(0 0 18px #fff6a8) drop-shadow(0 0 30px #ffd84d)}}
+.st-abs{position:absolute;pointer-events:none}
+.hero-r{position:absolute;filter:drop-shadow(2px 8px 10px rgba(0,0,0,.35))}
+.shiver{animation:shiver .22s infinite}
+@keyframes shiver{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(calc(-50% + 5px),-100%)}}
+.qmark{position:absolute;font-family:var(--disp);font-weight:700;color:#fff;text-shadow:0 4px 0 #5a2ea8,0 0 24px rgba(255,255,255,.8);animation:bob 1.6s ease-in-out infinite;transform:translate(-50%,-100%)}
+.target-chip{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:42;background:rgba(255,253,246,.96);border:4px solid #fff;border-radius:22px;padding:6px 14px;box-shadow:0 8px 20px rgba(0,0,0,.3);display:none}
+.target-chip img{height:clamp(60px,9vh,90px);display:block}
+.say-btn{position:absolute;top:42%;left:2vw;z-index:42;font-size:clamp(34px,5vh,48px);background:rgba(255,253,246,.96);border:4px solid #fff;border-radius:50%;width:clamp(70px,10vh,96px);height:clamp(70px,10vh,96px);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3);display:none;align-items:center;justify-content:center}
+.say-btn.ping{animation:sayping .5s ease}@keyframes sayping{0%,100%{transform:scale(1)}40%{transform:scale(1.18)}}
+/* wind */
+.wind-row{position:absolute;left:4%;top:50%;transform:translateY(-50%);display:flex;gap:clamp(14px,2.4vw,30px);z-index:10}
+/* snow wipe */
+.wipe-card{position:relative;width:min(56vh,460px);height:min(56vh,460px);background:#fff;border:6px solid #fff;border-radius:30px;box-shadow:0 14px 40px rgba(0,0,0,.3);z-index:10;overflow:hidden}
+.wipe-card img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain}
+.wipe-card canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.present-card.pop{animation:cardpop2 .45s cubic-bezier(.3,1.5,.5,1)!important}
+@keyframes cardpop2{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.present-card.pop.cx{animation-name:cardpopx!important}
+@keyframes cardpopx{0%{transform:translateX(-50%) scale(.4);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
+.present-card.pop.cc{animation-name:cardpopc!important}
+@keyframes cardpopc{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.spot-item.right{animation:spotok .5s ease!important}
+@keyframes spotok{0%,100%{transform:translate(-50%,-50%) scale(1)}40%{transform:translate(-50%,-50%) scale(1.12)}}
+.splat{position:fixed;z-index:61;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#e6f0ff 70%);box-shadow:0 0 6px rgba(150,180,230,.8);pointer-events:none}
+/* builder */
+.bld-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4vw;z-index:10;padding-bottom:60px}
+.bld-box{position:relative}
+.bld-tray{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;background:rgba(255,255,255,.82);border:4px solid #fff;border-radius:26px;padding:14px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.bld-slot{width:clamp(62px,8.4vh,96px);height:clamp(62px,8.4vh,96px);display:flex;align-items:center;justify-content:center;border-radius:16px;background:#fff;cursor:grab;touch-action:none;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.bld-slot img{max-width:88%;max-height:88%;pointer-events:none}
+.bld-slot.used{opacity:.35}
+.bld-part{position:absolute;cursor:pointer}
+.drag-ghost{position:fixed;z-index:80;pointer-events:none;will-change:transform;left:0;top:0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+/* catch */
+.gift-bar{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:42;display:flex;gap:10px;background:rgba(20,8,40,.55);padding:8px 16px;border-radius:20px}
+.gift-bar img{height:clamp(40px,6vh,58px);filter:grayscale(1) brightness(1.6) opacity(.45);transition:filter .3s,transform .3s}
+.gift-bar img.on{filter:none;transform:scale(1.1)}
+.catch-item{position:absolute;pointer-events:none;will-change:transform;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));z-index:6}
+.catch-elf{position:absolute;bottom:2vh;z-index:5;pointer-events:none;will-change:transform}
+/* draw */
+.draw-wrap{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);width:min(80vw,120vh);aspect-ratio:4/3;z-index:10}
+.draw-wrap .paper{position:absolute;left:8%;top:10%;width:84%;height:80%;background:#fff;border-radius:10px}
+.draw-wrap canvas{position:absolute;left:8%;top:10%;width:84%;height:80%;touch-action:none;cursor:crosshair}
+.draw-wrap .frm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.draw-pal{position:absolute;right:2vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:12}
+.draw-pal button{width:clamp(44px,6.5vh,62px);height:clamp(44px,6.5vh,62px);border-radius:50%;border:5px solid #fff;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25);font-size:26px;background:#fff}
+.draw-pal button.sel{outline:4px solid var(--gold)}
+.draw-side{position:absolute;left:2vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:12}
+.secret-card{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:30;display:none}
+/* sleigh */
+.sl-item{position:absolute;will-change:left;transition:left 1s cubic-bezier(.4,0,.3,1)}
+.sl-card{position:absolute;top:21%;left:50%;transform:translateX(-50%);z-index:20}
+/* pairs */
+.pair-grid{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.6vw,18px);z-index:10}
+.pair-row{display:flex;gap:clamp(10px,1.6vw,18px)}
+.pair-grid .mem-card.done{opacity:1}
+.pair-grid .mem-card.done .mem-front{box-shadow:0 0 0 5px #4fc04f,0 6px 16px rgba(0,0,0,.3)}
+/* differences */
+.diff-row{display:flex;gap:1.2vw;z-index:10;margin-top:2vh}
+.diff-pic{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.35);cursor:pointer}
+.diff-pic img{display:block;width:100%;height:100%}
+.diff-mark{position:absolute;border:6px solid #ff3b6b;border-radius:50%;pointer-events:none;box-shadow:0 0 12px rgba(255,59,107,.6)}
+/* snowballs */
+.sb-hole{position:absolute;overflow:hidden;cursor:pointer}
+.sb-hole img.who{position:absolute;left:50%;transform:translate(-50%,0);transition:top .35s ease;object-fit:contain}
+.sb-drift{position:absolute;pointer-events:none;z-index:4}
+/* magic balls */
+.mb-ball{position:absolute;cursor:pointer;transform:translate(-50%,-50%);filter:drop-shadow(0 0 10px rgba(255,255,255,.7));will-change:left,top}
+.mb-ball.hung{cursor:default;filter:drop-shadow(0 0 8px rgba(255,230,140,.9))}
+.mb-box{position:absolute;pointer-events:none}
+/* finale lights */
+.tlight{position:absolute;width:.85%;aspect-ratio:1;border-radius:50%;animation:tw 1.1s infinite alternate;pointer-events:none;transform:translate(-50%,-50%)}
+@keyframes tw{from{opacity:.25;transform:translate(-50%,-50%) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) scale(1.25)}}
+.gift-room{position:absolute;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.gift-room.new{animation:giftglow 1s ease-in-out 1.1s 4 alternate}
+@keyframes giftglow{from{filter:drop-shadow(0 0 4px #fff6a8) drop-shadow(0 0 10px #ffd84d)}to{filter:drop-shadow(0 0 18px #fff6a8) drop-shadow(0 0 40px #ffd84d) brightness(1.15)}}
+.spark{position:absolute;pointer-events:none;z-index:8;font-size:clamp(18px,2.6vw,36px);transform:translate(-50%,-50%)}
+.star-top{position:absolute;filter:drop-shadow(0 0 14px #fff6a8) drop-shadow(0 0 28px #ffd84d)}
+/* certificate */
+.fog-card{width:min(340px,40vh)!important}
+.fog-card .word-img{width:100%;height:min(340px,40vh);object-fit:contain;display:block}
+.cert-name{font-family:var(--disp);font-weight:700;font-size:clamp(20px,3vh,30px);text-align:center;border-radius:16px;border:4px solid var(--gold);padding:6px 14px;width:min(420px,70vw);outline:none;color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="hwPre" style="position:fixed;inset:0;z-index:99999;background:#0e1a3a;color:#e9f1ff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 22px Arial,sans-serif;gap:14px"><div>Loading…</div><div style="width:260px;height:10px;border-radius:6px;background:#263a6e;overflow:hidden"><div id="hwPreBar" style="height:100%;width:0;background:#ffc63a"></div></div></div><script>(function(){var U=["https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/halloween/4-6/dragon.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/bauble.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/bauble_blue.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/bauble_gold.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/bauble_green.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/bauble_pink.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/bauble_purple.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/carrot.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/diff_a.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/diff_b.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/dragon_frozen.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/dragon_sleigh.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/dragon_winter2.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/elf.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/emo_sm_angry.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/emo_sm_happy.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/emo_sm_sad.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/forest_day.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/forest_night.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/frame.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/present.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/present_blue.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/present_green.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/road.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/room.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/room_bare.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/room_bare_wide.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/room_wide.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/santa.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_arm_left.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_arm_left_mitten.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_arm_left_up.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_arm_right.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_arm_right_mitten.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_arm_right_up.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_beanie.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_bucket.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_buttons_black.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_buttons_red.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_elfhat.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_eyes_big.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_eyes_coal.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_eyes_happy.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_mouth_dots.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_mouth_open.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_mouth_small.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_nose.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_scarf_blue.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_scarf_green.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_scarf_red.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_tophat.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/snowdrift.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/snowman.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/snowman_base.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/snowman_noface.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/star.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/star_blue.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/star_face.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/star_green.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/star_pink.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/star_purple.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/star_silver.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/wu_basket.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/wu_hat.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/wu_pan.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/wu_pot.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/wu_scarf.webp", "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/wu_umbrella.webp"],n=0,done=false,K=window.__hwImgs=[];function fin(){if(done)return;done=true;var e=document.getElementById("hwPre");if(e)e.remove();}function one(){n++;var b=document.getElementById("hwPreBar");if(b)b.style.width=Math.round(100*n/U.length)+"%";if(n>=U.length)fin();}U.forEach(function(u){var i=Object.assign(new Image(),{crossOrigin:'anonymous'});i.onload=function(){(i.decode?i.decode():Promise.resolve()).then(one,one)};i.onerror=one;i.src=u;K.push(i);});if(!U.length)fin();setTimeout(fin,20000);})();</script>
+<div id="game">
+  <div class="topbar" id="topbar">
+    <div class="progress-pips" id="pips"></div>
+    <div class="topbtns">
+      <button class="tb plan" id="planBtn" title="План урока">📋</button>
+      <button class="tb music" id="musicBtn">🎵 ON</button><input type="range" id="musicVol" min="0" max="100" value="18" title="volume" style="width:70px;pointer-events:auto;vertical-align:middle">
+    </div>
+  </div>
+  <div class="round-dots" id="roundDots"></div>
+  <div class="target-chip" id="targetChip"><img id="targetImg" alt=""></div>
+  <button class="say-btn" id="sayBtn">🔊</button>
+  <div class="navbar" id="navbar">
+    <button class="nav-arrow" id="navBack" title="back">&#8592;</button>
+    <button class="nav-main" id="navNextMain">Next 👉</button>
+    <button class="nav-arrow" id="navFwd" title="skip">&#8594;</button>
+    <span class="page-num" id="pageNum">1 / 17</span>
+  </div>
+
+  <!-- START -->
+  <div class="screen active" id="start">
+    <button class="tb plan" id="planBtnStart" title="План урока" style="position:absolute;top:12px;right:16px;z-index:41">📋</button>
+    <img class="dragon-hero" id="startDragon" alt="dragon">
+    <div class="big-title">A Star for the Dragon ⭐🐉</div>
+    <button class="btn pulse" id="startBtn" style="margin-top:22px">Start! ⭐</button>
+  </div>
+
+  <!-- 1 how are you -->
+  <div class="screen" id="emo"><div class="emo-big-row" id="emoRow"></div></div>
+
+  <!-- 2 story -->
+  <div class="screen" id="story"><div class="stage" id="storyStage"></div></div>
+
+  <!-- 3 wind -->
+  <div class="screen" id="wind"><div class="stage" id="windStage"></div><div class="wind-row" id="windRow"></div></div>
+
+  <!-- 4 presentation -->
+  <div class="screen" id="present">
+    <div class="present-card" id="presentCard"><img id="presentImg" alt=""></div>
+  </div>
+
+  <!-- 5 snow wipe -->
+  <div class="screen" id="wipe"><div class="wipe-card" id="wipeCard"><img id="wipeImg" alt=""><canvas id="wipeCan" width="600" height="600"></canvas></div></div>
+
+  <!-- 6 meet snowman -->
+  <div class="screen" id="meetsm"><div class="stage" id="meetsmStage"></div></div>
+
+  <!-- 7 torch -->
+  <div class="screen" id="spotlight-screen">
+    <div class="spot-field" id="spotField"></div>
+    <div class="spot-dark" id="spotDark"></div>
+    <div class="spot-ring" id="spotRing"></div>
+  </div>
+
+  <!-- 8 builder -->
+  <div class="screen" id="builder"><div class="bld-wrap"><div class="bld-box" id="bldBox"></div><div class="bld-tray" id="bldTray"></div></div></div>
+
+  <!-- gifts under the tree -->
+  <div class="screen" id="gift-screen"><div class="stage" id="giftStage"></div></div>
+
+  <!-- 10 meet elf -->
+  <div class="screen" id="meetelf"><div class="stage" id="meetelfStage"></div></div>
+
+  <!-- 11 catch -->
+  <div class="screen" id="catch"><div class="gift-bar" id="giftBar"></div><div id="catchField" style="position:absolute;inset:0"></div><img class="catch-elf" id="catchElf" alt=""></div>
+
+  <!-- 13 meet santa -->
+  <div class="screen" id="meetsanta"><div class="stage" id="meetsantaStage"></div></div>
+
+  <!-- 14 draw -->
+  <div class="screen" id="draw">
+    <div class="draw-side"><button class="btn purple" id="drawWho" style="font-size:22px;padding:10px 20px">✏️👩‍🏫</button><button class="btn" id="drawSecret" style="font-size:22px;padding:10px 20px">👁</button></div>
+    <div class="draw-wrap"><div class="paper"></div><canvas id="drawCan" width="1000" height="714"></canvas><img class="frm" id="drawFrame" alt=""></div>
+    <div class="draw-pal" id="drawPal"></div>
+    <div class="secret-card present-card cc" id="secretCard"><img id="secretImg" alt=""></div>
+  </div>
+
+  <!-- 15 sleigh -->
+  <div class="screen" id="sleigh"><div class="stage" id="sleighStage" style="width:max(100vw,232.8vh);height:max(42.95vw,100vh)"></div>
+     <div class="sl-card present-card cx" id="slCard" style="padding:10px"><img id="slImg" alt="" style="width:min(200px,22vh);height:min(200px,22vh)"></div>
+    <button class="btn green" id="slPush" style="position:absolute;right:5vw;top:9vh;z-index:20">✓</button>
+  </div>
+
+  <!-- 17 pairs -->
+  <div class="screen" id="pairs"><div class="pair-grid" id="pairGrid"></div><img id="pairHero" alt="" style="position:absolute;width:min(300px,36vh);display:none;z-index:20;filter:drop-shadow(0 0 20px #fff6a8) drop-shadow(0 0 40px #ffd84d)"></div>
+
+  <!-- 18 finale -->
+  <div class="screen" id="finale"><div class="stage" id="finaleStage"></div><div class="big-title" id="finaleTitle" style="position:absolute;top:6vh;opacity:0;transition:opacity 1s">Happy New Year! 🎄</div></div>
+
+  <!-- IF-TIME -->
+  <div class="screen" id="iftime">
+    <div class="big-title" style="position:absolute;top:44px">Bonus games! 🎁</div>
+    <div class="choices" id="iftimeMenu"></div>
+    <button class="btn green" id="toFinish" style="margin-top:34px">Finish 🏁</button>
+  </div>
+
+  <!-- BONUS game screen -->
+  <div class="screen" id="bonus-screen">
+    <div class="stage" id="bonusStage" style="display:none"></div>
+    <div id="bonusBody" style="display:flex;flex-direction:column;align-items:center;z-index:10;position:relative"></div>
+    <div style="position:absolute;bottom:84px;right:20px;display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:30">
+      <button class="btn purple" id="bonusBack" style="font-size:20px;padding:10px 26px">🎮 ←</button>
+    </div>
+  </div>
+
+  <!-- FINISH -->
+  <div class="screen" id="finish">
+    <input class="cert-name" id="certName" placeholder="✏️" maxlength="24">
+    <div class="photo-frame" style="margin-top:14px"><img id="finishPhoto" alt="certificate" style="width:min(760px,80vw,110vh)"></div>
+    <div class="finish-actions">
+      <button class="btn purple" id="finishBack">←</button>
+      <button class="btn green" id="saveBtn">💾 Save</button>
+    </div>
+  </div>
+
+  <div class="done-check" id="doneCheck">✓ Well done!</div>
+  <div class="toast" id="toast"></div>
+  <div class="confetti" id="confetti"></div>
+  <canvas id="photoCanvas" style="display:none"></canvas>
+  <audio id="bgMusic" loop></audio>
+</div>
+<script>
+const ASSETS={"room": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/room.webp", "room_bare": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/room_bare.webp", "forest_day": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/forest_day.webp", "forest_night": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/forest_night.webp", "road": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/road.webp", "frame": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/frame.webp", "santa": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/santa.webp", "elf": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/elf.webp", "star_face": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/star_face.webp", "snowman_base": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/snowman_base.webp", "present": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/present.webp", "present_blue": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/present_blue.webp", "present_green": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/present_green.webp", "carrot": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/carrot.webp", "star": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/star.webp", "snowman": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/snowman.webp", "snowdrift": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/snowdrift.webp", "bauble": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/bauble.webp", "dragon_sleigh": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/dragon_sleigh.webp", "emo_sm_happy": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/emo_sm_happy.webp", "emo_sm_sad": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/emo_sm_sad.webp", "emo_sm_angry": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/emo_sm_angry.webp", "wu_umbrella": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/wu_umbrella.webp", "wu_scarf": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/wu_scarf.webp", "wu_pan": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/wu_pan.webp", "wu_hat": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/wu_hat.webp", "wu_pot": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/wu_pot.webp", "wu_basket": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/wu_basket.webp", "diff_a": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/diff_a.webp", "diff_b": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/diff_b.webp", "dragon_frozen": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/dragon_frozen.webp", "snowman_noface": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/snowman_noface.webp", "room_wide": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/room_wide.webp", "room_bare_wide": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/room_bare_wide.webp", "star_pink": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/star_pink.webp", "star_blue": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/star_blue.webp", "star_green": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/star_green.webp", "star_purple": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/star_purple.webp", "star_silver": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/star_silver.webp", "bauble_blue": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/bauble_blue.webp", "bauble_green": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/bauble_green.webp", "bauble_purple": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/bauble_purple.webp", "bauble_gold": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/bauble_gold.webp", "bauble_pink": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/bauble_pink.webp", "sm_nose": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_nose.webp", "sm_tophat": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_tophat.webp", "sm_beanie": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_beanie.webp", "sm_elfhat": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_elfhat.webp", "sm_bucket": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_bucket.webp", "sm_scarf_red": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_scarf_red.webp", "sm_scarf_blue": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_scarf_blue.webp", "sm_scarf_green": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_scarf_green.webp", "sm_buttons_black": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_buttons_black.webp", "sm_buttons_red": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_buttons_red.webp", "sm_arm_left": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_arm_left.webp", "sm_arm_right": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_arm_right.webp", "sm_arm_left_mitten": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_arm_left_mitten.webp", "sm_arm_right_mitten": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_arm_right_mitten.webp", "sm_arm_left_up": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_arm_left_up.webp", "sm_arm_right_up": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_arm_right_up.webp", "sm_eyes_coal": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_eyes_coal.webp", "sm_eyes_big": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_eyes_big.webp", "sm_eyes_happy": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_eyes_happy.webp", "sm_mouth_dots": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_mouth_dots.webp", "sm_mouth_open": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_mouth_open.webp", "sm_mouth_small": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/sm_mouth_small.webp", "dragon_winter": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/newyear/4-6/dragon_winter2.webp", "dragon": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/halloween/4-6/dragon.webp"};
+const MUSIC="https://api.wowteach.ru/storage/v1/object/public/classroom-media/newyear/music_4-6_7-9.mp3";
+const SFX={"bells": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/newyear/sleigh_bells.mp3", "snowball": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/newyear/snowball.mp3"};
+const WORD_AUDIO={"star": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/newyear/words/star.mp3", "snowman": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/newyear/words/snowman.mp3", "present": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/newyear/words/present.mp3", "santa": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/newyear/words/santa.mp3", "elf": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/newyear/words/elf.mp3", "carrot": "https://api.wowteach.ru/storage/v1/object/public/classroom-media/newyear/words/carrot.mp3"};
+const $=id=>document.getElementById(id);
+function img(k){return ASSETS[k]||"";}
+$("bgMusic").src=MUSIC;
+const PLAN_HTML="<!DOCTYPE html><html lang=\"ru\"><head><meta charset=\"UTF-8\"><title>\u041f\u043b\u0430\u043d \u0443\u0440\u043e\u043a\u0430 \u2014 New Year 4-6<\/title>\n<style>\nbody{font-family:'Segoe UI',Arial,sans-serif;background:#eef3fb;color:#1d2a50;padding:24px;max-width:1000px;margin:0 auto;line-height:1.5}\nh1{color:#2c4fa8;font-size:26px}\n.meta{background:#fff;border-radius:12px;padding:14px 18px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}\n.meta b{color:#2c4fa8}\ntable{width:100%;border-collapse:collapse;margin:14px 0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.1)}\nth{background:#2c6bed;color:#fff;padding:10px 12px;text-align:left;font-size:14px}\ntd{padding:10px 12px;border-bottom:1px solid #eee;vertical-align:top;font-size:14px}\ntr:nth-child(even){background:#f6f9ff}\n.pg{font-weight:700;color:#e8403b;font-size:18px;text-align:center;width:50px}\n.tl{color:#1a7a3a;font-style:italic}\n.voc{background:#fff;border-radius:12px;padding:14px 18px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}\n@media print{body{background:#fff}}\n<\/style><\/head><body>\n<h1>\u2b50 \u041f\u043b\u0430\u043d \u0443\u0440\u043e\u043a\u0430: New Year \u2014 \u0417\u0432\u0451\u0437\u0434\u043e\u0447\u043a\u0430 \u0434\u043b\u044f \u0451\u043b\u043a\u0438 \u0434\u0440\u0430\u043a\u043e\u043d\u0430 (4\u20136 \u043b\u0435\u0442)<\/h1><p class=\"dl\" style=\"margin:0 0 14px\"><a href=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/lessons/newyear/plans/newyear_4-6_v2.docx\" download style=\"display:inline-block;margin:0 8px 0 0;padding:8px 16px;border-radius:10px;background:#e8403b;color:#fff;font-weight:700;text-decoration:none\">\u2b07 \u0421\u043a\u0430\u0447\u0430\u0442\u044c \u043f\u043b\u0430\u043d (Word)<\/a><a href=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/lessons/newyear/plans/newyear_4-6_v2.pdf\" download style=\"display:inline-block;margin:0 8px 0 0;padding:8px 16px;border-radius:10px;color:#fff;font-weight:700;text-decoration:none;background:#2c6bed\">\u2b07 \u0421\u043a\u0430\u0447\u0430\u0442\u044c \u043f\u043b\u0430\u043d (PDF)<\/a><\/p>\n<div class=\"meta\"><b>\u0426\u0435\u043b\u044c:<\/b> \u0432\u0432\u0435\u0441\u0442\u0438 6 \u0441\u043b\u043e\u0432 (star, snowman, present, Santa, elf, carrot), \u043f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u044c \u044d\u043c\u043e\u0446\u0438\u0438 \u0438 \u0446\u0432\u0435\u0442\u0430. &nbsp; <b>\u0414\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c:<\/b> 25\u201335 \u043c\u0438\u043d. &nbsp; <b>\u0423\u0440\u043e\u0432\u0435\u043d\u044c:<\/b> 4\u20136, \u043d\u0443\u043b\u0435\u0432\u043e\u0439 \u2014 \u0443\u0447\u0435\u043d\u0438\u043a \u043d\u0435 \u0447\u0438\u0442\u0430\u0435\u0442, \u043d\u0430 \u044d\u043a\u0440\u0430\u043d\u0435 \u0441\u043b\u043e\u0432-\u0438\u043d\u0441\u0442\u0440\u0443\u043a\u0446\u0438\u0439 \u043d\u0435\u0442, \u0432\u0441\u0451 \u0433\u043e\u0432\u043e\u0440\u0438\u0442 \u0443\u0447\u0438\u0442\u0435\u043b\u044c. &nbsp; <b>\u041c\u043e\u0442\u0438\u0432\u0430\u0446\u0438\u044f:<\/b> \u043d\u0430\u0439\u0442\u0438 \u0437\u0432\u0451\u0437\u0434\u043e\u0447\u043a\u0443 \u0434\u043b\u044f \u0451\u043b\u043a\u0438 \u0434\u0440\u0430\u043a\u043e\u043d\u0430, \u0441\u043e\u0431\u0440\u0430\u0442\u044c \u0442\u0440\u0438 \u043f\u043e\u0434\u0430\u0440\u043a\u0430, \u0432 \u043a\u043e\u043d\u0446\u0435 \u2014 \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043a\u0430\u0442 \u0441\u043e \u0441\u0432\u043e\u0438\u043c \u0441\u043d\u0435\u0433\u043e\u0432\u0438\u043a\u043e\u043c.<\/div>\n\n<table>\n<tr><th>\u0421\u0442\u0440.<\/th><th>\u0417\u0430\u0434\u0430\u043d\u0438\u0435 \u0438 \u0438\u043d\u0441\u0442\u0440\u0443\u043a\u0446\u0438\u044f<\/th><th>Teacher's language (\u0430\u043d\u0433\u043b.)<\/th><\/tr>\n<tr><td class=\"pg\">1<\/td><td><b>How are you?<\/b> \u0422\u0440\u0438 \u0441\u043d\u0435\u0433\u043e\u0432\u0438\u043a\u0430: \u0432\u0435\u0441\u0451\u043b\u044b\u0439, \u0433\u0440\u0443\u0441\u0442\u043d\u044b\u0439, \u0441\u0435\u0440\u0434\u0438\u0442\u044b\u0439. \u0423\u0447\u0435\u043d\u0438\u043a \u0432\u044b\u0431\u0438\u0440\u0430\u0435\u0442 \u00ab\u0441\u0432\u043e\u0435\u0433\u043e\u00bb \u0438 \u0433\u043e\u0432\u043e\u0440\u0438\u0442. \u0423\u0447\u0438\u0442\u0435\u043b\u044c \u043d\u0430\u0436\u0438\u043c\u0430\u0435\u0442 \u043d\u0430 \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u043e\u0433\u043e.<\/td><td class=\"tl\">\"Hello! How are you?\" \"Are you happy?\" \"I'm happy too!\"<\/td><\/tr>\n<tr><td class=\"pg\">2<\/td><td><b>\u0418\u0441\u0442\u043e\u0440\u0438\u044f (\u043f\u043e-\u0440\u0443\u0441\u0441\u043a\u0438).<\/b> \u041a\u043e\u043c\u043d\u0430\u0442\u0430 \u0434\u0440\u0430\u043a\u043e\u043d\u0430, \u043d\u0430 \u043c\u0430\u043a\u0443\u0448\u043a\u0435 \u0451\u043b\u043a\u0438 \u2014 \u0437\u043d\u0430\u043a \u0432\u043e\u043f\u0440\u043e\u0441\u0430. \u0423\u0447\u0438\u0442\u0435\u043b\u044c \u0440\u0430\u0441\u0441\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442: <i>\u00ab\u041a\u0430\u0436\u0434\u044b\u0439 \u041d\u043e\u0432\u044b\u0439 \u0433\u043e\u0434 \u0441 \u043d\u0435\u0431\u0430 \u043f\u0440\u0438\u043b\u0435\u0442\u0430\u0435\u0442 \u0437\u0432\u0451\u0437\u0434\u043e\u0447\u043a\u0430 \u0438 \u0441\u0430\u0434\u0438\u0442\u0441\u044f \u043d\u0430 \u0451\u043b\u043a\u0443 \u0434\u0440\u0430\u043a\u043e\u043d\u0430. \u0410 \u0432 \u044d\u0442\u043e\u0442 \u0440\u0430\u0437 \u043e\u043d\u0430 \u0443\u043f\u0430\u043b\u0430 \u0432 \u043b\u0435\u0441! \u041f\u043e\u043c\u043e\u0436\u0435\u043c \u0434\u0440\u0430\u043a\u043e\u043d\u0443 \u0435\u0451 \u043d\u0430\u0439\u0442\u0438?\u00bb<\/i><\/td><td class=\"tl\">\"Look! This is the dragon's tree.\" \"Where is the star?\" \"Let's help the dragon!\"<\/td><\/tr>\n<tr><td class=\"pg\">3<\/td><td><b>\u0420\u0430\u0437\u043c\u0438\u043d\u043a\u0430: \u0432\u0435\u0442\u0435\u0440.<\/b> \u0414\u0440\u0430\u043a\u043e\u043d \u0438\u0434\u0451\u0442 \u0432 \u043b\u0435\u0441, \u0435\u043c\u0443 \u0445\u043e\u043b\u043e\u0434\u043d\u043e. \u0423\u0447\u0438\u0442\u0435\u043b\u044c \u0441\u043f\u0440\u0430\u0448\u0438\u0432\u0430\u0435\u0442, \u0447\u0442\u043e \u043f\u043e\u043c\u043e\u0436\u0435\u0442: \u0437\u043e\u043d\u0442\u0438\u043a, \u0448\u0430\u0440\u0444 \u0438\u043b\u0438 \u0441\u043a\u043e\u0432\u043e\u0440\u043e\u0434\u043a\u0430? \u041f\u043e\u0442\u043e\u043c \u2014 \u043a\u0430\u0441\u0442\u0440\u044e\u043b\u044f, \u043a\u043e\u0440\u0437\u0438\u043d\u043a\u0430 \u0438\u043b\u0438 \u0448\u0430\u043f\u043a\u0430? \u0423\u0447\u0435\u043d\u0438\u043a \u0432\u044b\u0431\u0438\u0440\u0430\u0435\u0442, \u0443\u0447\u0438\u0442\u0435\u043b\u044c \u043d\u0430\u0436\u0438\u043c\u0430\u0435\u0442. \u0412\u0435\u0440\u043d\u043e \u2014 \u0434\u0440\u0430\u043a\u043e\u043d \u043e\u0434\u0435\u0432\u0430\u0435\u0442\u0441\u044f. \u041a\u0440\u0443\u0436\u043e\u0447\u043a\u0438 \u0432\u0432\u0435\u0440\u0445\u0443 \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u044e\u0442 \u0440\u0430\u0443\u043d\u0434\u044b.<\/td><td class=\"tl\">\"Brrr! It's cold! What helps?\" \"An umbrella? No!\" \"A scarf! Yes!\" \"A hat! Now he is warm!\"<\/td><\/tr>\n<tr><td class=\"pg\">4<\/td><td><b>\u041d\u043e\u0432\u044b\u0435 \u0441\u043b\u043e\u0432\u0430.<\/b> star, snowman, present, Santa, elf, carrot. \u041f\u043e\u044f\u0432\u043b\u044f\u0435\u0442\u0441\u044f \u043a\u0430\u0440\u0442\u0438\u043d\u043a\u0430, \u0443\u0440\u043e\u043a \u0441\u0430\u043c \u043f\u0440\u043e\u0438\u0437\u043d\u043e\u0441\u0438\u0442 \u0441\u043b\u043e\u0432\u043e; \u0443\u0447\u0438\u0442\u0435\u043b\u044c \u043f\u043e\u0432\u0442\u043e\u0440\u044f\u0435\u0442 \u0435\u0433\u043e \u0438 \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u0436\u0435\u0441\u0442, \u0443\u0447\u0435\u043d\u0438\u043a \u043f\u043e\u0432\u0442\u043e\u0440\u044f\u0435\u0442 \u0437\u0430 \u043d\u0438\u043c. \u0421\u043b\u0435\u0434\u0443\u044e\u0449\u0435\u0435 \u0441\u043b\u043e\u0432\u043e \u2014 \u043a\u043d\u043e\u043f\u043a\u0430 Next (\u0438\u043b\u0438 \u043d\u0430\u0436\u0430\u0442\u044c \u043d\u0430 \u043a\u0430\u0440\u0442\u0438\u043d\u043a\u0443). <i>\u0416\u0435\u0441\u0442\u044b:<\/i> star \u2014 \u00ab\u043c\u0438\u0433\u0430\u0435\u043c\u00bb \u043f\u0430\u043b\u044c\u0446\u0430\u043c\u0438; snowman \u2014 \u0440\u0438\u0441\u0443\u0435\u043c \u0442\u0440\u0438 \u043a\u0440\u0443\u0433\u0430; present \u2014 \u0440\u0443\u043a\u0430\u043c\u0438 \u043a\u043e\u0440\u043e\u0431\u043a\u0443; Santa \u2014 \u00abHo-ho-ho!\u00bb, \u0440\u0443\u043a\u0438 \u043d\u0430 \u0436\u0438\u0432\u043e\u0442\u0435; elf \u2014 \u043e\u0441\u0442\u0440\u044b\u0435 \u0443\u0448\u043a\u0438; carrot \u2014 \u043a\u0443\u043b\u0430\u043a \u043a \u043d\u043e\u0441\u0443. \u041a\u0440\u0443\u0436\u043e\u0447\u043a\u0438 \u0432\u0432\u0435\u0440\u0445\u0443 \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u044e\u0442 \u0440\u0430\u0443\u043d\u0434\u044b.<\/td><td class=\"tl\">\"Look! It's a star!\" \"Say: star!\" \"Show me a snowman!\"<\/td><\/tr>\n<tr><td class=\"pg\">5<\/td><td><b>\u0427\u0442\u043e \u043f\u043e\u0434 \u0441\u043d\u0435\u0433\u043e\u043c? (4 \u0440\u0430\u0443\u043d\u0434\u0430).<\/b> \u041a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 \u0437\u0430\u0441\u044b\u043f\u0430\u043d\u0430 \u0441\u043d\u0435\u0433\u043e\u043c. \u0423\u0447\u0435\u043d\u0438\u043a (\u0438\u043b\u0438 \u0443\u0447\u0438\u0442\u0435\u043b\u044c \u043f\u043e \u043f\u0440\u043e\u0441\u044c\u0431\u0435 \u0443\u0447\u0435\u043d\u0438\u043a\u0430) \u0441\u0442\u0438\u0440\u0430\u0435\u0442 \u0441\u043d\u0435\u0433 \u043c\u044b\u0448\u043a\u043e\u0439/\u043f\u0430\u043b\u044c\u0446\u0435\u043c \u2014 \u043e\u0442\u043a\u0440\u044b\u0432\u0430\u0435\u0442\u0441\u044f \u043a\u0430\u0440\u0442\u0438\u043d\u043a\u0430. \u0423\u0447\u0435\u043d\u0438\u043a \u043d\u0430\u0437\u044b\u0432\u0430\u0435\u0442. \u041a\u0440\u0443\u0436\u043e\u0447\u043a\u0438 \u0432\u0432\u0435\u0440\u0445\u0443 \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u044e\u0442 \u0440\u0430\u0443\u043d\u0434\u044b.<\/td><td class=\"tl\">\"What's under the snow?\" \"Wipe it!\" \"What is it?\" \"Yes! It's a carrot!\"<\/td><\/tr>\n<tr><td class=\"pg\">6<\/td><td><b>\u0418\u0441\u0442\u043e\u0440\u0438\u044f: \u0441\u043d\u0435\u0433\u043e\u0432\u0438\u043a.<\/b> \u0412 \u043d\u043e\u0447\u043d\u043e\u043c \u043b\u0435\u0441\u0443 \u0434\u0440\u0430\u043a\u043e\u043d \u0432\u0441\u0442\u0440\u0435\u0447\u0430\u0435\u0442 \u0441\u043d\u0435\u0433\u043e\u0432\u0438\u043a\u0430 \u2014 \u0443 \u043d\u0435\u0433\u043e \u043d\u0435\u0442 \u043d\u043e\u0441\u0430. \u0423\u0447\u0438\u0442\u0435\u043b\u044c: <i>\u00ab\u0421\u043d\u0435\u0433\u043e\u0432\u0438\u043a \u043f\u043e\u0442\u0435\u0440\u044f\u043b \u0441\u0432\u043e\u0439 \u043d\u043e\u0441. \u041f\u043e\u043c\u043e\u0436\u0435\u043c \u043d\u0430\u0439\u0442\u0438?\u00bb<\/i><\/td><td class=\"tl\">\"Look! A snowman!\" \"Where is his nose?\" \"Let's find it!\"<\/td><\/tr>\n<tr><td class=\"pg\">7<\/td><td><b>\u0424\u043e\u043d\u0430\u0440\u0438\u043a (4 \u0440\u0430\u0443\u043d\u0434\u0430).<\/b> \u041b\u0435\u0441 \u0442\u0451\u043c\u043d\u044b\u0439, \u043a\u0430\u0440\u0442\u0438\u043d\u043a\u0438 \u0441\u043f\u0440\u044f\u0442\u0430\u043d\u044b \u2014 \u0431\u0435\u0437 \u0444\u043e\u043d\u0430\u0440\u0438\u043a\u0430 \u0438\u0445 \u043d\u0435 \u0432\u0438\u0434\u043d\u043e. \u0423\u0440\u043e\u043a \u043f\u0440\u043e\u0438\u0437\u043d\u043e\u0441\u0438\u0442 \u0441\u043b\u043e\u0432\u043e, \u043a\u043e\u0442\u043e\u0440\u043e\u0435 \u0438\u0449\u0435\u043c (\u043a\u043d\u043e\u043f\u043a\u0430 \ud83d\udd0a \u0441\u043b\u0435\u0432\u0430 \u043f\u043e\u0432\u0442\u043e\u0440\u044f\u0435\u0442). \u0423\u0447\u0438\u0442\u0435\u043b\u044c \u0433\u043e\u0432\u043e\u0440\u0438\u0442 \u00abFind the \u2026!\u00bb, \u0432\u043e\u0434\u0438\u0442 \u0444\u043e\u043d\u0430\u0440\u0438\u043a \u043c\u044b\u0448\u043a\u043e\u0439, \u0443\u0447\u0435\u043d\u0438\u043a \u043f\u043e\u0434\u0441\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442, \u043a\u0443\u0434\u0430 \u0441\u0432\u0435\u0442\u0438\u0442\u044c. \u041d\u0430\u0448\u043b\u0438 \u2014 \u0443\u0447\u0438\u0442\u0435\u043b\u044c \u043d\u0430\u0436\u0438\u043c\u0430\u0435\u0442 \u043d\u0430 \u043a\u0430\u0440\u0442\u0438\u043d\u043a\u0443 \u043f\u043e\u0434 \u0444\u043e\u043d\u0430\u0440\u0438\u043a\u043e\u043c. \u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0435\u0439 \u0438\u0449\u0435\u043c \u043c\u043e\u0440\u043a\u043e\u0432\u043a\u0443. \u041a\u0440\u0443\u0436\u043e\u0447\u043a\u0438 \u0432\u0432\u0435\u0440\u0445\u0443 \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u044e\u0442 \u0440\u0430\u0443\u043d\u0434\u044b.<\/td><td class=\"tl\">\"Find the star!\" \"Is it here?\" \"No, it's an elf!\" \"Yes! A carrot! A nose for the snowman!\"<\/td><\/tr>\n<tr><td class=\"pg\">8<\/td><td><b>\u0421\u043e\u0431\u0435\u0440\u0438 \u0441\u043d\u0435\u0433\u043e\u0432\u0438\u043a\u0430.<\/b> \u0423\u0447\u0435\u043d\u0438\u043a \u0432\u044b\u0431\u0438\u0440\u0430\u0435\u0442 \u043d\u043e\u0441, \u0433\u043b\u0430\u0437\u0430, \u0443\u043b\u044b\u0431\u043a\u0443, \u0448\u0430\u043f\u043a\u0443, \u0448\u0430\u0440\u0444, \u043f\u0443\u0433\u043e\u0432\u0438\u0446\u044b \u0438 \u0440\u0443\u043a\u0438 (\u0432\u0435\u0442\u043e\u0447\u043a\u0438, \u0432 \u0432\u0430\u0440\u0435\u0436\u043a\u0430\u0445 \u0438\u043b\u0438 \u043c\u0430\u0448\u0443\u0449\u0438\u0435) \u0438 \u0433\u043e\u0432\u043e\u0440\u0438\u0442, \u0447\u0442\u043e \u0431\u0435\u0440\u0451\u0442 (red scarf, black buttons\u2026). \u041d\u0435 \u043f\u043e\u043d\u0440\u0430\u0432\u0438\u043b\u0430\u0441\u044c \u0434\u0435\u0442\u0430\u043b\u044c \u2014 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 \u043d\u0430 \u043d\u0435\u0451 \u043d\u0430 \u0441\u043d\u0435\u0433\u043e\u0432\u0438\u043a\u0435, \u043e\u043d\u0430 \u0441\u043d\u0438\u043c\u0435\u0442\u0441\u044f. \u0423\u0447\u0438\u0442\u0435\u043b\u044c \u043f\u0435\u0440\u0435\u0442\u0430\u0441\u043a\u0438\u0432\u0430\u0435\u0442 \u0434\u0435\u0442\u0430\u043b\u0438 (\u0438\u043b\u0438 \u043f\u0440\u043e\u0441\u0442\u043e \u043d\u0430\u0436\u0438\u043c\u0430\u0435\u0442) \u2014 \u043a\u0430\u0436\u0434\u0430\u044f \u0441\u0430\u043c\u0430 \u0432\u0441\u0442\u0430\u0451\u0442 \u043d\u0430 \u043c\u0435\u0441\u0442\u043e. \u0421\u043d\u0435\u0433\u043e\u0432\u0438\u043a \u043f\u043e\u0439\u0434\u0451\u0442 \u0432 \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043a\u0430\u0442. \u0421\u043d\u0435\u0433\u043e\u0432\u0438\u043a \u0434\u0430\u0440\u0438\u0442 \u0434\u0440\u0430\u043a\u043e\u043d\u0443 \u043f\u043e\u0434\u0430\u0440\u043e\u043a. \u041f\u043e\u0441\u043b\u0435 \u0438\u0433\u0440\u044b \u0437\u0430\u0433\u043e\u0440\u0430\u0435\u0442\u0441\u044f \u043a\u043d\u043e\u043f\u043a\u0430 Next \u2014 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 \u0435\u0451: \u043e\u0442\u043a\u0440\u043e\u0435\u0442\u0441\u044f \u043a\u043e\u043c\u043d\u0430\u0442\u0430 \u0434\u0440\u0430\u043a\u043e\u043d\u0430, \u043f\u043e\u0434 \u0451\u043b\u043a\u043e\u0439 \u043f\u043e\u044f\u0432\u0438\u0442\u0441\u044f \u043d\u043e\u0432\u044b\u0439 \u043f\u043e\u0434\u0430\u0440\u043e\u043a. \u0415\u0449\u0451 \u0440\u0430\u0437 Next \u2014 \u0434\u0430\u043b\u044c\u0448\u0435.<\/td><td class=\"tl\">\"Give him a nose!\" \"Which hat? This one?\" \"A red scarf or a blue scarf?\" \"Thank you! A present!\"<\/td><\/tr>\n<tr><td class=\"pg\">9<\/td><td><b>\u0418\u0441\u0442\u043e\u0440\u0438\u044f: \u044d\u043b\u044c\u0444.<\/b> \u042d\u043b\u044c\u0444 \u0443\u0440\u043e\u043d\u0438\u043b \u043f\u043e\u0434\u0430\u0440\u043a\u0438, \u043e\u043d\u0438 \u043f\u0430\u0434\u0430\u044e\u0442 \u0441 \u043d\u0435\u0431\u0430. \u0423\u0447\u0438\u0442\u0435\u043b\u044c: <i>\u00ab\u041f\u043e\u043c\u043e\u0436\u0435\u043c \u044d\u043b\u044c\u0444\u0443 \u0438\u0445 \u043f\u043e\u0439\u043c\u0430\u0442\u044c?\u00bb<\/i><\/td><td class=\"tl\">\"Oh no! The presents!\" \"Let's help the elf!\"<\/td><\/tr>\n<tr><td class=\"pg\">10<\/td><td><b>\u041f\u043e\u0439\u043c\u0430\u0439!<\/b> \u0423\u0440\u043e\u043a \u043f\u0440\u043e\u0438\u0437\u043d\u043e\u0441\u0438\u0442 \u0441\u043b\u043e\u0432\u043e (\u043a\u043d\u043e\u043f\u043a\u0430 \ud83d\udd0a \u043f\u043e\u0432\u0442\u043e\u0440\u044f\u0435\u0442). \u0421\u0432\u0435\u0440\u0445\u0443 \u043f\u0430\u0434\u0430\u044e\u0442 \u043a\u0430\u0440\u0442\u0438\u043d\u043a\u0438, \u044d\u043b\u044c\u0444 \u0441 \u043c\u0435\u0448\u043a\u043e\u043c \u0435\u0437\u0434\u0438\u0442 \u0437\u0430 \u043c\u044b\u0448\u043a\u043e\u0439/\u043f\u0430\u043b\u044c\u0446\u0435\u043c. \u041d\u0443\u0436\u043d\u043e\u0435 \u0432 \u043c\u0435\u0448\u043e\u043a \u2014 \u043f\u043e\u0434\u0430\u0440\u043e\u043a \u043d\u0430 \u0448\u043a\u0430\u043b\u0435 \u0432\u0432\u0435\u0440\u0445\u0443 \u0437\u0430\u0433\u043e\u0440\u0430\u0435\u0442\u0441\u044f; \u0435\u0441\u043b\u0438 \u0434\u0432\u0430 \u0440\u0430\u0437\u0430 \u043f\u043e\u0434\u0440\u044f\u0434 \u0432 \u043c\u0435\u0448\u043e\u043a \u043f\u043e\u043f\u0430\u043b\u043e \u043d\u0435 \u0442\u043e \u2014 \u043e\u0434\u0438\u043d \u043f\u043e\u0434\u0430\u0440\u043e\u043a \u0433\u0430\u0441\u043d\u0435\u0442. \u0418\u0433\u0440\u0430 \u0438\u0434\u0451\u0442, \u043f\u043e\u043a\u0430 \u0448\u043a\u0430\u043b\u0430 \u043d\u0435 \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u0442\u0441\u044f. \u0423\u0447\u0435\u043d\u0438\u043a \u0433\u043e\u0432\u043e\u0440\u0438\u0442, \u043a\u0443\u0434\u0430 \u0434\u0432\u0438\u0433\u0430\u0442\u044c \u044d\u043b\u044c\u0444\u0430, \u0438 \u043d\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u043f\u043e\u0439\u043c\u0430\u043d\u043d\u043e\u0435. \u041f\u043e\u0441\u043b\u0435 \u0438\u0433\u0440\u044b \u0437\u0430\u0433\u043e\u0440\u0430\u0435\u0442\u0441\u044f \u043a\u043d\u043e\u043f\u043a\u0430 Next \u2014 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 \u0435\u0451: \u043e\u0442\u043a\u0440\u043e\u0435\u0442\u0441\u044f \u043a\u043e\u043c\u043d\u0430\u0442\u0430 \u0434\u0440\u0430\u043a\u043e\u043d\u0430, \u043f\u043e\u0434 \u0451\u043b\u043a\u043e\u0439 \u043f\u043e\u044f\u0432\u0438\u0442\u0441\u044f \u043d\u043e\u0432\u044b\u0439 \u043f\u043e\u0434\u0430\u0440\u043e\u043a. \u0415\u0449\u0451 \u0440\u0430\u0437 Next \u2014 \u0434\u0430\u043b\u044c\u0448\u0435.<\/td><td class=\"tl\">\"Listen! Catch the snowman!\" \"Left! Right!\" \"Got it!\" \"Oops, it's a carrot!\"<\/td><\/tr>\n<tr><td class=\"pg\">11<\/td><td><b>\u0418\u0441\u0442\u043e\u0440\u0438\u044f: \u0421\u0430\u043d\u0442\u0430.<\/b> \u0421\u0430\u043d\u0442\u0430 \u0432 \u0433\u043e\u0441\u0442\u044f\u0445 \u0443 \u0434\u0440\u0430\u043a\u043e\u043d\u0430. \u0423\u0447\u0438\u0442\u0435\u043b\u044c: <i>\u00ab\u0421\u0430\u043d\u0442\u0430 \u0445\u043e\u0447\u0435\u0442 \u043f\u043e\u0438\u0433\u0440\u0430\u0442\u044c. \u0414\u0430\u0432\u0430\u0439 \u0440\u0438\u0441\u043e\u0432\u0430\u0442\u044c \u043f\u043e \u043e\u0447\u0435\u0440\u0435\u0434\u0438!\u00bb<\/i><\/td><td class=\"tl\">\"Look! Who is it?\" \"It's Santa!\" \"Let's draw!\"<\/td><\/tr>\n<tr><td class=\"pg\">12<\/td><td><b>\u0420\u0438\u0441\u0443\u0435\u043c \u043f\u043e \u043e\u0447\u0435\u0440\u0435\u0434\u0438.<\/b> \u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u0438 \u0434\u0435\u0440\u0436\u0438\u0442\u0435 \ud83d\udc41 \u2014 \u0443\u0432\u0438\u0434\u0438\u0442\u0435 \u0441\u0435\u043a\u0440\u0435\u0442\u043d\u0443\u044e \u043a\u0430\u0440\u0442\u0438\u043d\u043a\u0443 (\u0443\u0447\u0435\u043d\u0438\u043a \u043d\u0435 \u0432\u0438\u0434\u0438\u0442). \u0423\u0447\u0438\u0442\u0435\u043b\u044c \u0440\u0438\u0441\u0443\u0435\u0442, \u0443\u0447\u0435\u043d\u0438\u043a \u0443\u0433\u0430\u0434\u044b\u0432\u0430\u0435\u0442. \u041a\u043d\u043e\u043f\u043a\u0430 \u270f\ufe0f \u043c\u0435\u043d\u044f\u0435\u0442 \u0445\u0443\u0434\u043e\u0436\u043d\u0438\u043a\u0430 \u2014 \u0442\u0435\u043f\u0435\u0440\u044c \u0440\u0438\u0441\u0443\u0435\u0442 \u0443\u0447\u0435\u043d\u0438\u043a, \u0443\u0447\u0438\u0442\u0435\u043b\u044c \u0443\u0433\u0430\u0434\u044b\u0432\u0430\u0435\u0442. \u0426\u0432\u0435\u0442\u0430, \u043b\u0430\u0441\u0442\u0438\u043a \ud83e\uddfd, \u043e\u0447\u0438\u0441\u0442\u0438\u0442\u044c \ud83d\uddd1\ufe0f \u2014 \u0441\u043f\u0440\u0430\u0432\u0430.<\/td><td class=\"tl\">\"What is it?\" \"Is it a star?\" \"Your turn! Draw!\" \"Wow! A snowman!\"<\/td><\/tr>\n<tr><td class=\"pg\">13<\/td><td><b>\u0422\u043e\u043b\u043a\u0430\u0435\u043c \u0441\u0430\u043d\u0438.<\/b> \u0414\u0440\u0430\u043a\u043e\u043d \u0435\u0434\u0435\u0442 \u043a \u0434\u043e\u043c\u0438\u043a\u0443 \u0421\u0430\u043d\u0442\u044b. \u041d\u0430 \u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0435 \u2014 \u043a\u0430\u0440\u0442\u0438\u043d\u043a\u0430, \u0443\u0447\u0435\u043d\u0438\u043a \u043d\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u0435\u0451, \u0443\u0447\u0438\u0442\u0435\u043b\u044c \u043d\u0430\u0436\u0438\u043c\u0430\u0435\u0442 \u2713: \u0437\u0432\u0435\u043d\u044f\u0442 \u043a\u043e\u043b\u043e\u043a\u043e\u043b\u044c\u0447\u0438\u043a\u0438, \u0441\u0430\u043d\u0438 \u0435\u0434\u0443\u0442 \u0434\u0430\u043b\u044c\u0448\u0435. \u0428\u0435\u0441\u0442\u044c \u0441\u043b\u043e\u0432 \u2014 \u0441\u0430\u043d\u0438 \u0443 \u0434\u043e\u043c\u0438\u043a\u0430, \u0421\u0430\u043d\u0442\u0430 \u0432\u044b\u0445\u043e\u0434\u0438\u0442 \u0438 \u0434\u0430\u0440\u0438\u0442 \u043f\u043e\u0434\u0430\u0440\u043e\u043a. \u041f\u043e\u0441\u043b\u0435 \u0438\u0433\u0440\u044b \u0437\u0430\u0433\u043e\u0440\u0430\u0435\u0442\u0441\u044f \u043a\u043d\u043e\u043f\u043a\u0430 Next \u2014 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 \u0435\u0451: \u043e\u0442\u043a\u0440\u043e\u0435\u0442\u0441\u044f \u043a\u043e\u043c\u043d\u0430\u0442\u0430 \u0434\u0440\u0430\u043a\u043e\u043d\u0430, \u043f\u043e\u0434 \u0451\u043b\u043a\u043e\u0439 \u043f\u043e\u044f\u0432\u0438\u0442\u0441\u044f \u043d\u043e\u0432\u044b\u0439 \u043f\u043e\u0434\u0430\u0440\u043e\u043a. \u0415\u0449\u0451 \u0440\u0430\u0437 Next \u2014 \u0434\u0430\u043b\u044c\u0448\u0435.<\/td><td class=\"tl\">\"What is it?\" \"A present! Push!\" \"Jingle bells!\" \"Ho-ho-ho! A present for you!\"<\/td><\/tr>\n<tr><td class=\"pg\">14<\/td><td><b>\u041d\u0430\u0439\u0434\u0438 \u043f\u0430\u0440\u044b \u2014 \u043d\u0430\u0439\u0434\u0438 \u043d\u0430\u0448\u0443 \u0437\u0432\u0451\u0437\u0434\u043e\u0447\u043a\u0443.<\/b> \u041f\u043e\u0434 \u0441\u043d\u0435\u0436\u0438\u043d\u043a\u0430\u043c\u0438 \u0437\u0432\u0451\u0437\u0434\u043e\u0447\u043a\u0438 \u0440\u0430\u0437\u043d\u044b\u0445 \u0446\u0432\u0435\u0442\u043e\u0432, \u0443 \u043a\u0430\u0436\u0434\u043e\u0439 \u0435\u0441\u0442\u044c \u043f\u0430\u0440\u0430. \u0423\u0447\u0435\u043d\u0438\u043a \u043e\u0442\u043a\u0440\u044b\u0432\u0430\u0435\u0442 \u043f\u043e \u0434\u0432\u0435 \u0438 \u043d\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u0446\u0432\u0435\u0442. \u0423 \u043e\u0434\u043d\u043e\u0439 \u0437\u0432\u0451\u0437\u0434\u043e\u0447\u043a\u0438 \u043f\u0430\u0440\u044b \u043d\u0435\u0442 \u2014 \u044d\u0442\u043e \u0438 \u0435\u0441\u0442\u044c \u043d\u0430\u0448\u0430 \u0437\u0432\u0435\u0437\u0434\u0430! \u041e\u043d\u0430 \u043e\u0442\u043a\u0440\u043e\u0435\u0442\u0441\u044f, \u043a\u043e\u0433\u0434\u0430 \u0432\u0441\u0435 \u043f\u0430\u0440\u044b \u043d\u0430\u0439\u0434\u0435\u043d\u044b. \u041a\u0440\u0443\u0436\u043e\u0447\u043a\u0438 \u0432\u0432\u0435\u0440\u0445\u0443 \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u044e\u0442 \u0440\u0430\u0443\u043d\u0434\u044b.<\/td><td class=\"tl\">\"A pink star and\u2026 a blue star. No!\" \"Two green stars! Yes!\" \"Look! Our star!\"<\/td><\/tr>\n<tr><td class=\"pg\">15<\/td><td><b>\u0424\u0438\u043d\u0430\u043b.<\/b> \u0417\u0432\u0451\u0437\u0434\u043e\u0447\u043a\u0430 \u043b\u0435\u0442\u0438\u0442 \u043d\u0430 \u043c\u0430\u043a\u0443\u0448\u043a\u0443 \u0451\u043b\u043a\u0438, \u0437\u0430\u0433\u043e\u0440\u0430\u044e\u0442\u0441\u044f \u043e\u0433\u043e\u043d\u044c\u043a\u0438. \u041f\u043e\u0434 \u0451\u043b\u043a\u043e\u0439 \u2014 \u0442\u0440\u0438 \u043f\u043e\u0434\u0430\u0440\u043a\u0430: \u043e\u0442 \u0441\u043d\u0435\u0433\u043e\u0432\u0438\u043a\u0430, \u044d\u043b\u044c\u0444\u0430 \u0438 \u0421\u0430\u043d\u0442\u044b (\u043a\u0430\u0436\u0434\u044b\u0439 \u043f\u043e\u0434\u0430\u0440\u043e\u043a, \u043b\u043e\u0436\u0430\u0441\u044c \u043f\u043e\u0434 \u0451\u043b\u043a\u0443, \u0432\u0441\u043f\u044b\u0445\u0438\u0432\u0430\u0435\u0442).<\/td><td class=\"tl\">\"Look! The star is on the tree!\" \"Happy New Year!\" \"How many presents? One, two, three!\"<\/td><\/tr>\n<tr><td class=\"pg\">16<\/td><td><b>\u0411\u043e\u043d\u0443\u0441\u043d\u044b\u0435 \u0438\u0433\u0440\u044b (\u0435\u0441\u043b\u0438 \u0435\u0441\u0442\u044c \u0432\u0440\u0435\u043c\u044f).<\/b> \u041b\u044e\u0431\u044b\u0435, \u0432 \u043b\u044e\u0431\u043e\u043c \u043f\u043e\u0440\u044f\u0434\u043a\u0435, \u0438\u043b\u0438 \u0441\u0440\u0430\u0437\u0443 <b>Finish \ud83c\udfc1<\/b>. \u041a\u043d\u043e\u043f\u043a\u0430 \u00ab\ud83c\udfae \u2190\u00bb \u0432\u043e\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442 \u043a \u0441\u043f\u0438\u0441\u043a\u0443. \u041a\u0440\u0443\u0436\u043e\u0447\u043a\u0438 \u0432\u043d\u0438\u0437\u0443 \u0441\u043b\u0435\u0432\u0430 \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u044e\u0442, \u043d\u0430 \u043a\u0430\u043a\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435 \u0443\u0440\u043e\u043a\u0430 \u0432\u044b \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0435\u0441\u044c.<br>\u2022 <b>\ud83d\udd0d \u041d\u0430\u0439\u0434\u0438 4 \u043e\u0442\u043b\u0438\u0447\u0438\u044f<\/b> \u2014 \u0437\u0432\u0435\u0437\u0434\u0430, \u043f\u043e\u0434\u0430\u0440\u043e\u043a, \u043c\u043e\u0440\u043a\u043e\u0432\u043a\u0430, \u044d\u043b\u044c\u0444; \u0443\u0447\u0435\u043d\u0438\u043a \u0433\u043e\u0432\u043e\u0440\u0438\u0442, \u0447\u0442\u043e \u043f\u0440\u043e\u043f\u0430\u043b\u043e.<br>\u2022 <b>\u2744\ufe0f \u0421\u043d\u0435\u0436\u043a\u0438<\/b> \u2014 \u0443\u0440\u043e\u043a \u043f\u0440\u043e\u0438\u0437\u043d\u043e\u0441\u0438\u0442 \u0441\u043b\u043e\u0432\u043e, \u0443\u0447\u0435\u043d\u0438\u043a \u0433\u043e\u0432\u043e\u0440\u0438\u0442, \u0432 \u043a\u043e\u0433\u043e \u0431\u0440\u043e\u0441\u0438\u0442\u044c, \u0443\u0447\u0438\u0442\u0435\u043b\u044c \u043d\u0430\u0436\u0438\u043c\u0430\u0435\u0442. \u041f\u043e\u0441\u043b\u0435 \u043f\u043e\u043f\u0430\u0434\u0430\u043d\u0438\u044f \u2014 \u043d\u043e\u0432\u043e\u0435 \u0441\u043b\u043e\u0432\u043e.<br>\u2022 <b>\ud83c\udf84 \u0412\u043e\u043b\u0448\u0435\u0431\u043d\u044b\u0435 \u0448\u0430\u0440\u044b<\/b> \u2014 \u0443\u0447\u0435\u043d\u0438\u043a \u0432\u044b\u0431\u0438\u0440\u0430\u0435\u0442 \u0448\u0430\u0440, \u0432\u043d\u0443\u0442\u0440\u0438 \u0441\u043b\u043e\u0432\u043e \u2014 \u043d\u0430\u0437\u044b\u0432\u0430\u0435\u0442, \u0448\u0430\u0440 \u0443\u043b\u0435\u0442\u0430\u0435\u0442 \u043d\u0430 \u0451\u043b\u043a\u0443.<br>\u2022 <b>\ud83c\udf2b\ufe0f \u0427\u0442\u043e \u0432 \u0442\u0443\u043c\u0430\u043d\u0435?<\/b> \u2014 \u0443\u0433\u0430\u0434\u0430\u0442\u044c \u043a\u0430\u043a \u043c\u043e\u0436\u043d\u043e \u0440\u0430\u043d\u044c\u0448\u0435; \ud83d\udc40 \u2014 \u043e\u0442\u043a\u0440\u044b\u0442\u044c, \u0443\u0440\u043e\u043a \u043d\u0430\u0437\u043e\u0432\u0451\u0442 \u0441\u043b\u043e\u0432\u043e.<\/td><td class=\"tl\">\"What's different?\" \"The star!\" \"Throw at the elf!\" \"Open a ball! What is it?\"<\/td><\/tr>\n<tr><td class=\"pg\">17<\/td><td><b>\u0421\u0435\u0440\u0442\u0438\u0444\u0438\u043a\u0430\u0442.<\/b> \u0412\u043f\u0438\u0448\u0438\u0442\u0435 \u0438\u043c\u044f \u0443\u0447\u0435\u043d\u0438\u043a\u0430 \u2014 \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043a\u0430\u0442 \u0441 \u0435\u0433\u043e \u0441\u043d\u0435\u0433\u043e\u0432\u0438\u043a\u043e\u043c, \u0434\u0440\u0430\u043a\u043e\u043d\u043e\u043c \u0438 \u0451\u043b\u043a\u043e\u0439. \u00abSave\u00bb \u2014 \u0441\u043a\u0430\u0447\u0430\u0442\u044c \u0438 \u043e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c \u0443\u0447\u0435\u043d\u0438\u043a\u0443/\u0440\u043e\u0434\u0438\u0442\u0435\u043b\u044f\u043c. \u0421\u0442\u0440\u0435\u043b\u043a\u0430 \u2190 \u0432\u043e\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442 \u043a \u0431\u043e\u043d\u0443\u0441\u043d\u044b\u043c \u0438\u0433\u0440\u0430\u043c.<\/td><td class=\"tl\">\"Happy New Year!\" \"Well done!\" \"Goodbye!\"<\/td><\/tr>\n<\/table>\n\n<div class=\"voc\"><b>\ud83d\uddc2\ufe0f \u041b\u0435\u043a\u0441\u0438\u043a\u0430 \u0443\u0440\u043e\u043a\u0430:<\/b> star, snowman, present, Santa, elf, carrot \u2022 happy, sad, angry \u2022 scarf, hat \u2022 colours: red, blue, green, pink, purple \u2022 \"Happy New Year!\", \"Ho-ho-ho!\", \"Find the\u2026!\", \"Catch the\u2026!\"<\/div>\n<div class=\"voc\" style=\"font-size:13px;color:#777\"><b>\u041d\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u044f:<\/b> \u0441\u0442\u0440\u0435\u043b\u043a\u0438 \u2190 \u2192 \u0432\u043d\u0438\u0437\u0443 \u044d\u043a\u0440\u0430\u043d\u0430 \u2014 \u0432\u0435\u0440\u043d\u0443\u0442\u044c\u0441\u044f \u0438\u043b\u0438 \u043f\u0440\u043e\u043f\u0443\u0441\u0442\u0438\u0442\u044c \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0443 (\u043b\u044e\u0431\u0443\u044e \u0438\u0433\u0440\u0443 \u043c\u043e\u0436\u043d\u043e \u043f\u0440\u043e\u043f\u0443\u0441\u0442\u0438\u0442\u044c); \u0446\u0435\u043d\u0442\u0440\u0430\u043b\u044c\u043d\u0430\u044f \u043a\u043d\u043e\u043f\u043a\u0430 Next \u0437\u0430\u0433\u043e\u0440\u0430\u0435\u0442\u0441\u044f, \u043a\u043e\u0433\u0434\u0430 \u0437\u0430\u0434\u0430\u043d\u0438\u0435 \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u043e, \u0430 \u0434\u043e \u044d\u0442\u043e\u0433\u043e \u043e\u0442\u043a\u0440\u044b\u0432\u0430\u0435\u0442 \u0441\u043b\u0435\u0434\u0443\u044e\u0449\u0438\u0439 \u0440\u0430\u0443\u043d\u0434. \u041d\u043e\u043c\u0435\u0440\u0430 \u0441\u0442\u0440\u0430\u043d\u0438\u0446 \u0432\u043d\u0438\u0437\u0443 \u0441\u043f\u0440\u0430\u0432\u0430 \u0441\u043e\u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0443\u044e\u0442 \u044d\u0442\u043e\u0439 \u0442\u0430\u0431\u043b\u0438\u0446\u0435. \ud83d\udccb \u2014 \u044d\u0442\u043e\u0442 \u043f\u043b\u0430\u043d, \ud83c\udfb5 \u2014 \u0444\u043e\u043d\u043e\u0432\u0430\u044f \u043c\u0443\u0437\u044b\u043a\u0430 (\u0432\u043a\u043b/\u0432\u044b\u043a\u043b \u0438 \u0433\u0440\u043e\u043c\u043a\u043e\u0441\u0442\u044c).<\/div>\n<\/body><\/html>\n";
+</script>
+<script>"use strict";
+/* ===== New Year Lesson Engine (ages 4-6) — Halloween engine ===== */
+const WORDS=[{key:"star",word:"star"},{key:"snowman",word:"snowman"},{key:"present",word:"present"},
+  {key:"santa",word:"Santa"},{key:"elf",word:"elf"},{key:"carrot",word:"carrot"}];
+
+/* ---- sound fx ---- */
+let ac=null,sfxOn=true;
+function audio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}return ac;}
+function tone(f,d,t,v,sl){if(!sfxOn)return;const c=audio();if(!c)return;const o=c.createOscillator(),g=c.createGain();
+  o.type=t||"sine";o.frequency.setValueAtTime(f,c.currentTime);if(sl)o.frequency.exponentialRampToValueAtTime(sl,c.currentTime+d);
+  g.gain.setValueAtTime(v||.1,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);
+  o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d+.02);}
+/* several different "right!" jingles — never the same twice in a row */
+const RIGHT_FX=[
+  ()=>{tone(660,.08,"square",.09);setTimeout(()=>tone(990,.14,"square",.09),80);},
+  ()=>[784,988,1175,1568].forEach((f,i)=>setTimeout(()=>tone(f,.16,"sine",.11),i*70)),
+  ()=>[1318,1568,2093].forEach((f,i)=>setTimeout(()=>tone(f,.25,"triangle",.08),i*90)),
+  ()=>{tone(523,.1,"triangle",.11);setTimeout(()=>tone(659,.1,"triangle",.11),90);setTimeout(()=>tone(784,.22,"triangle",.11),180);},
+  ()=>{tone(400,.12,"sine",.12,900);setTimeout(()=>tone(1200,.18,"sine",.08),120);},
+  ()=>{for(let i=0;i<6;i++)setTimeout(()=>tone(1800+Math.random()*900,.07,"sine",.05),i*45);setTimeout(()=>tone(880,.2,"triangle",.1),120);}];
+let lastRight=-1;
+const sRight=()=>{let i;do{i=Math.floor(Math.random()*RIGHT_FX.length);}while(i===lastRight);lastRight=i;RIGHT_FX[i]();};
+const sWrong=()=>tone(200,.22,"sawtooth",.1,150);
+const sPick=()=>tone(700,.08,"triangle",.1);
+const sPop=()=>{tone(500,.08,"sine",.1,760);setTimeout(()=>tone(300,.08,"sine",.1),80);};
+const sReveal=()=>{tone(523,.1,"sine",.1);setTimeout(()=>tone(784,.14,"sine",.1),100);};
+function sCheer(){[523,659,784,1046,1319].forEach((f,i)=>setTimeout(()=>tone(f,.18,"triangle",.11),i*100));}
+function playFile(url,vol){try{const a=new Audio(url);a.volume=vol||1;a.play().catch(()=>{});return a;}catch(e){}}
+const sBells=()=>playFile(SFX.bells,.8);
+const sSnowball=()=>playFile(SFX.snowball,.9);
+let sayCur=null;
+function say(key){sayCur=key;const b=$("sayBtn");b.classList.remove("ping");void b.offsetWidth;b.classList.add("ping");playFile(WORD_AUDIO[key],1);}
+$("sayBtn").onclick=()=>{if(sayCur)say(sayCur);};
+function showSay(on){$("sayBtn").style.display=on?"flex":"none";}
+function showTarget(key){const c=$("targetChip");if(!key){c.style.display="none";return;}$("targetImg").src=img(key);c.style.display="block";c.classList.remove("pop");}
+
+/* ---- music ---- */
+let musicOn=true,musicVol=0.18;
+function playMusic(){const a=$("bgMusic");if(!musicOn)return;try{a.volume=musicVol;a.play().catch(()=>{});}catch(e){}}
+function setMusicVol(v){musicVol=v;const a=$("bgMusic");if(a)a.volume=v;}
+function stopMusic(){try{$("bgMusic").pause();}catch(e){}}
+
+/* ---- confetti / toast ---- */
+function confetti(){const wrap=$("confetti");const colors=["#ffc63a","#ff8a1e","#7b4bd6","#4fc04f","#ff6fae","#ffffff"];
+  for(let i=0;i<40;i++){const c=document.createElement("div");c.className="conf";c.style.left=Math.random()*100+"vw";c.style.background=colors[i%colors.length];c.style.borderRadius=Math.random()<.5?"50%":"2px";
+    c.animate([{transform:"translateY(-10vh) rotate(0)",opacity:1},{transform:"translateY(110vh) rotate("+(360+Math.random()*360)+"deg)",opacity:.9}],{duration:2000+Math.random()*1300,delay:Math.random()*300,easing:"linear"});
+    wrap.appendChild(c);setTimeout(()=>c.remove(),3500);}}
+function toast(t,c){const el=$("toast");el.textContent=t;el.style.color=c||"#fff";el.classList.remove("show");void el.offsetWidth;el.classList.add("show");}
+
+/* timers — cleared on every page change */
+let gameTimers=[],rafs=[];
+function later(fn,ms){const t=setTimeout(fn,ms);gameTimers.push(t);return t;}
+function clearGameTimers(){gameTimers.forEach(clearTimeout);gameTimers=[];rafs.forEach(cancelAnimationFrame);rafs=[];}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function el(tag,cls,css){const e=document.createElement(tag);if(cls)e.className=cls;if(css)e.style.cssText=css;return e;}
+function pic(key,cls,css){const e=el("img",cls,css);e.src=img(key);e.alt="";e.draggable=false;return e;}
+/* place a picture on a 16:9 stage: x,y = % of the stage; anchor: bottom-centre by default */
+function put(stage,key,x,y,w,opt){opt=opt||{};const e=pic(key,opt.cls||"st-abs");
+  e.style.left=x+"%";e.style.top=y+"%";e.style.width=w+"%";e.style.transform=opt.tf||"translate(-50%,-100%)";if(opt.z)e.style.zIndex=opt.z;stage.appendChild(e);return e;}
+
+/* ================= STEP SYSTEM ================= */
+let steps=[],stepIdx=0;
+function buildSteps(){
+  steps=[
+    {page:1,id:"emo"},
+    {page:2,id:"story"},
+    {page:3,id:"wind"},
+    {page:4,id:"present"},
+    {page:5,id:"wipe",rounds:4},
+    {page:6,id:"meetsm"},
+    {page:7,id:"spotlight",rounds:4},
+    {page:8,id:"builder",gift:1},
+    {page:9,id:"meetelf"},
+    {page:10,id:"catch",gift:2},
+    {page:11,id:"meetsanta"},
+    {page:12,id:"draw"},
+    {page:13,id:"sleigh",gift:3},
+    {page:14,id:"pairs"},
+    {page:15,id:"finale"},
+    {page:16,id:"iftime"},
+    {page:17,id:"finish"}
+  ];
+}
+let stepComplete=false,roundNext=null,giftCtx=null;
+function markStepDone(){if(stepComplete)return;stepComplete=true;const nb=$("navNextMain");nb.classList.add("ready");sReveal();$("doneCheck").classList.add("show");}
+/* a screen without a task: Next lights up, no "Well done" */
+function markReady(){if(stepComplete)return;stepComplete=true;$("navNextMain").classList.add("ready");}
+function resetStepDone(){stepComplete=false;$("navNextMain").classList.remove("ready");$("doneCheck").classList.remove("show");}
+function updatePips(){const p=$("pips");p.innerHTML="";for(let i=0;i<steps.length;i++){const d=el("div","pip"+(i<stepIdx?" done":(i===stepIdx?" cur":"")));p.appendChild(d);}}
+function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));($(id+"-screen")||$(id)).classList.add("active");}
+function setPageNum(p){$("pageNum").textContent=p+" / "+steps.length;}
+function setDots(total,done){const e=$("roundDots");if(!total){e.style.display="none";e.innerHTML="";return;}
+  e.style.display="flex";e.innerHTML="";for(let i=0;i<total;i++){const d=el("span",i<done?"done":(i===done?"cur":""));e.appendChild(d);}}
+function goStep(i){
+  if(i<0)i=0;if(i>=steps.length)i=steps.length-1;stepIdx=i;updatePips();resetStepDone();
+  const st=steps[i];st._giftShown=false;giftCtx=null;roundNext=null;stopSpot();clearGameTimers();setDots(0);showTarget(null);showSay(false);catchStop();$("confetti").innerHTML="";
+  $("topbar").style.display="flex";$("navbar").style.display="flex";
+  $("navNextMain").style.display=(st.id==="iftime")?"none":"";
+  setPageNum(st.page);
+  ({emo:setupEmo,story:setupStory,wind:setupWind,present:setupPresent,wipe:setupWipe,meetsm:setupMeetSm,spotlight:setupSpotlight,
+    builder:setupBuilder,meetelf:setupMeetElf,catch:setupCatch,meetsanta:setupMeetSanta,draw:setupDraw,sleigh:setupSleigh,
+    pairs:setupPairs,finale:setupFinale,iftime:setupIfTime,finish:setupFinish}[st.id]||(()=>{}))(st);
+}
+function nextStep(){goStep(stepIdx+1);}function prevStep(){goStep(stepIdx-1);}
+
+/* ---- backgrounds ---- */
+/* the room scenes use the wide (21:9) pictures: full height, the sides may be cropped */
+const WIDE_BG={room:"room_wide",room_bare:"room_bare_wide"};
+function stageBg(stage,key){stage.innerHTML="";const wide=WIDE_BG[key];const b=pic(wide||key,"room-bg");stage.appendChild(b);
+  stage.classList.toggle("fit",!!wide);return stage;}
+const GIFT_POS=[{k:"present",x:17.4,y:76,w:5.3},{k:"present_blue",x:26.4,y:76,w:5.3},{k:"present_green",x:21.9,y:74.5,w:6.9}];
+const TREE_TOP={x:21.9,y:5.4},STAR_W=5.6,STAR_DY=8.2;
+/* the certificate is drawn on the old 16:9 room picture */
+const CERT_TREE={x:15.2,y:4.2},CERT_GIFTS=[{k:"present",x:9.8,y:73.5,w:7},{k:"present_blue",x:20.6,y:73.5,w:7},{k:"present_green",x:15.2,y:72,w:9}];
+let giftsGot=0;  /* presents under the tree */
+function drawGifts(stage,n){for(let i=0;i<n;i++){const g=GIFT_POS[i];put(stage,g.k,g.x,g.y,g.w,{cls:"gift-room",z:Math.round(g.y)-60});}}
+
+/* 1 HOW ARE YOU — three snowmen */
+function setupEmo(){const box=$("emoRow");box.innerHTML="";
+  [["emo_sm_happy","happy"],["emo_sm_sad","sad"],["emo_sm_angry","angry"]].forEach(([k,en])=>{
+    const d=el("div","choice");d.innerHTML='<img src="'+img(k)+'">';
+    d.onclick=()=>{sPick();box.querySelectorAll(".choice").forEach(c=>c.classList.remove("sel"));d.classList.add("sel");};box.appendChild(d);});
+  showScreen("emo");}
+
+/* an empty dashed star with "?" — exactly where the star will stand */
+function starQ(){const d=el("div","star-q");d.style.left=TREE_TOP.x+"%";d.style.top=(TREE_TOP.y+STAR_DY)+"%";d.style.width=STAR_W+"%";d.style.zIndex=5;
+  const pts=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?19:44;pts.push((50+r*Math.cos(a)).toFixed(1)+","+(52+r*Math.sin(a)).toFixed(1));}
+  d.innerHTML='<svg viewBox="0 0 100 100" style="display:block;width:100%"><polygon points="'+pts.join(" ")+'" fill="rgba(255,255,255,.28)" stroke="#fff" stroke-width="4" stroke-dasharray="7 5" stroke-linejoin="round"/><text x="50" y="66" text-anchor="middle" font-family="Fredoka,Baloo 2,sans-serif" font-weight="700" font-size="40" fill="#fff" stroke="#5a2ea8" stroke-width="5" paint-order="stroke">?</text></svg>';
+  return d;}
+/* 2 STORY — the dragon's tree has no star */
+function setupStory(){const s=stageBg($("storyStage"),"room");
+  s.appendChild(starQ());
+  put(s,"dragon",60,98,15,{cls:"hero-r"});
+  showScreen("story");markReady();}
+
+/* 3 WIND — what helps? (scarf, then hat). The teacher asks, the child chooses */
+function setupWind(){const s=stageBg($("windStage"),"forest_day");
+  const d=put(s,"dragon_frozen",80,95,20,{cls:"hero-r shiver"});
+  const rounds=[[["wu_umbrella",0],["wu_scarf",1],["wu_pan",0]],[["wu_pot",0],["wu_basket",0],["wu_hat",1]]];let r=0;
+  setDots(2,0);
+  const draw=()=>{const row=$("windRow");row.innerHTML="";
+    shuffle(rounds[r]).forEach(([k,ok])=>{const c=el("div","pic-item");c.innerHTML='<img src="'+img(k)+'"><div class="circle-mark"></div>';
+      c.onclick=()=>{if(c.dataset.done)return;
+        if(!ok){sWrong();c.classList.add("wrong");later(()=>c.classList.remove("wrong"),400);return;}
+        c.dataset.done=1;sRight();c.classList.add("right");r++;setDots(2,r);
+        if(r<2)later(draw,1100);
+        else{markStepDone();later(()=>{row.innerHTML="";d.classList.remove("shiver");d.src=img("dragon_winter");d.animate([{transform:"translate(-50%,-100%) scale(.85)"},{transform:"translate(-50%,-100%) scale(1)"}],{duration:500,easing:"cubic-bezier(.3,1.6,.5,1)"});sCheer();},900);}};
+      row.appendChild(c);});};
+  draw();roundNext=()=>{const c=[...$("windRow").children].find(x=>{const k=x.querySelector("img").src;return rounds[r]&&rounds[r].some(([kk,ok])=>ok&&k===img(kk));});if(c)c.click();};
+  showScreen("wind");}
+
+/* 4 PRESENTATION — 6 words */
+let presentIdx=0;
+function setupPresent(){presentIdx=0;showScreen("present");showPresentWord();}
+function showPresentWord(){const wd=WORDS[presentIdx];$("presentImg").src=img(wd.key);
+  const c=$("presentCard");c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");sReveal();later(()=>say(wd.key),350);setDots(WORDS.length,presentIdx);
+  if(presentIdx===WORDS.length-1)markStepDone();}
+function presentNext(){if(presentIdx<WORDS.length-1){presentIdx++;showPresentWord();return true;}return false;}
+$("presentCard").onclick=presentNext;
+
+/* 5 SNOW WIPE — wipe the snow away, a word is under it */
+let wipe=null;
+function setupWipe(st){wipe={done:0,total:st.rounds||4,order:shuffle(WORDS),busy:false};showScreen("wipe");document.getElementById("wipe").style.background="url("+img("forest_day")+") center/cover";nextWipe();
+  roundNext=()=>{if(!wipe.busy)wipeClear();};}
+function nextWipe(){const w=wipe.order[wipe.done];wipe.busy=false;$("wipeImg").src=img(w.key);setDots(wipe.total,wipe.done);
+  const c=$("wipeCan"),x=c.getContext("2d");x.globalCompositeOperation="source-over";
+  const g=x.createLinearGradient(0,0,0,600);g.addColorStop(0,"#ffffff");g.addColorStop(1,"#dfe9ff");x.fillStyle=g;x.fillRect(0,0,600,600);
+  x.fillStyle="rgba(170,200,255,.55)";for(let i=0;i<70;i++){x.beginPath();x.arc(Math.random()*600,Math.random()*600,4+Math.random()*10,0,7);x.fill();}
+  c.style.transition="none";c.style.opacity=1;}
+function wipeClear(){if(wipe.busy)return;wipe.busy=true;const c=$("wipeCan");c.style.transition="opacity .6s";c.style.opacity=0;sRight();
+  wipe.done++;setDots(wipe.total,wipe.done);if(wipe.done>=wipe.total)markStepDone();else later(nextWipe,2200);}
+(function(){const c=$("wipeCan"),x=c.getContext("2d");let on=false,n=0;
+  const rub=e=>{const r=c.getBoundingClientRect();const px=(e.clientX-r.left)/r.width*600,py=(e.clientY-r.top)/r.height*600;
+    x.globalCompositeOperation="destination-out";x.beginPath();x.arc(px,py,52,0,7);x.fill();if(++n%6===0)tone(1200+Math.random()*400,.04,"sine",.03);};
+  c.addEventListener("pointerdown",e=>{if(wipe&&!wipe.busy){on=true;c.setPointerCapture(e.pointerId);rub(e);}});
+  c.addEventListener("pointermove",e=>{if(on)rub(e);});
+  const up=()=>{if(!on)return;on=false;const d=x.getImageData(0,0,600,600).data;let clr=0,tot=0;for(let i=3;i<d.length;i+=64){tot++;if(d[i]<20)clr++;}
+    if(clr/tot>0.55)wipeClear();};
+  c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);})();
+
+/* 6 MEET THE SNOWMAN — he lost his nose */
+function setupMeetSm(){const s=stageBg($("meetsmStage"),"forest_night");
+  put(s,"snowman_base",52,94,22,{cls:"hero-r"});put(s,"dragon_winter",80,95,17,{cls:"hero-r"});
+  showScreen("meetsm");markReady();}
+
+/* 7 FLASHLIGHT — find the words in the dark forest; the carrot is last */
+const spot={raf:0,x:0,y:0,tx:0,ty:0,r:120,manualUntil:0,paused:false,target:null,last:0,done:0,total:4,order:[]};
+function setupSpotlight(st){
+  $("spotlight-screen").style.background="url("+img("forest_night")+") center/cover no-repeat";
+  spot.done=0;spot.total=st.rounds||4;const others=shuffle(WORDS.filter(w=>w.key!=="carrot")).slice(0,spot.total-1);spot.order=others.concat([WORDS.find(w=>w.key==="carrot")]);
+  showScreen("spotlight");const o=$("spotlight-screen").getBoundingClientRect();
+  spot.x=spot.tx=o.width*0.5;spot.y=spot.ty=o.height*0.5;spot.paused=false;spot.manualUntil=0;spot.last=0;
+  nextSpotRound();
+  roundNext=()=>{if(spot.paused)return;const it=[...$("spotField").children].find(c=>c.dataset.key===spot.target.key);if(it){spot.tx=parseFloat(it.style.left);spot.ty=parseFloat(it.style.top);spotCheck(it);}};
+  cancelAnimationFrame(spot.raf);spot.raf=requestAnimationFrame(spotLoop);}
+function stopSpot(){cancelAnimationFrame(spot.raf);spot.raf=0;}
+function nextSpotRound(){const target=spot.order[spot.done];spot.target=target;showSay(true);later(()=>say(target.key),400);setDots(spot.total,spot.done);
+  const field=$("spotField"),o=field.getBoundingClientRect();field.innerHTML="";
+  const keys=shuffle(WORDS.map(w=>w.key));const iw=Math.min(170,Math.max(110,o.width*0.1)),pts=[];
+  keys.forEach(k=>{let best=null;
+    for(let t=0;t<200;t++){const x=o.width*(0.08+Math.random()*0.84),y=o.height*(0.3+Math.random()*0.48);
+      const dmin=Math.min(...pts.map(p=>Math.hypot(p[0]-x,p[1]-y)),1e9);if(!best||dmin>best[2])best=[x,y,dmin];if(dmin>iw*1.6)break;}
+    pts.push(best);const im=pic(k,"spot-item");im.dataset.key=k;im.style.left=best[0]+"px";im.style.top=best[1]+"px";im.style.width=iw+"px";
+    im.onclick=()=>{spot.tx=best[0];spot.ty=best[1];spotCheck(im);};field.appendChild(im);});
+  spot.paused=false;$("spotRing").className="spot-ring";}
+function spotLoop(ts){if(!$("spotlight-screen").classList.contains("active")){spot.raf=0;return;}
+  const dt=spot.last?Math.min(50,ts-spot.last):16;spot.last=ts;const o=$("spotlight-screen").getBoundingClientRect();
+  spot.r=Math.max(95,Math.min(150,o.width*0.085));const k=1-Math.pow(performance.now()<spot.manualUntil?0.8:0.965,dt/16);
+  spot.x+=(spot.tx-spot.x)*k;spot.y+=(spot.ty-spot.y)*k;const dark=$("spotDark");dark.style.setProperty("--x",spot.x+"px");dark.style.setProperty("--y",spot.y+"px");dark.style.setProperty("--r",spot.r+"px");
+  const ring=$("spotRing");ring.style.left=spot.x+"px";ring.style.top=spot.y+"px";ring.style.width=ring.style.height=(spot.r*2)+"px";spot.raf=requestAnimationFrame(spotLoop);}
+function spotCheck(item){if(spot.paused||spot.done>=spot.total)return;const ring=$("spotRing");
+  if(item.dataset.key===spot.target.key){spot.paused=true;spot.manualUntil=performance.now()+1e6;sRight();item.classList.add("right");ring.className="spot-ring ok";spot.done++;setDots(spot.total,spot.done);
+    if(spot.done>=spot.total){showSay(false);markStepDone();}else later(()=>{spot.manualUntil=0;nextSpotRound();},1600);}
+  else{sWrong();ring.className="spot-ring bad";item.classList.add("wrong");later(()=>{item.classList.remove("wrong");ring.className="spot-ring";},500);}}
+$("spotlight-screen").addEventListener("pointermove",e=>{if(e.pointerType==="touch"||spot.paused)return;const o=$("spotlight-screen").getBoundingClientRect();spot.tx=e.clientX-o.left;spot.ty=e.clientY-o.top;spot.manualUntil=performance.now()+2500;});
+
+/* 8 SNOWMAN BUILDER — parts snap to their place (coordinates in base-picture pixels 975×1508) */
+const SM_W=975,SM_H=1508;
+const PARTS={nose:{k:['sm_nose'],w:195,x:476,cy:365,ax:0,z:6},
+ eyes:{k:['sm_eyes_coal','sm_eyes_big','sm_eyes_happy'],box:{sm_eyes_coal:{l:369,t:254,w:247},sm_eyes_big:{l:352,t:239,w:281},sm_eyes_happy:{l:352,t:263,w:281}},z:5},
+ mouth:{k:['sm_mouth_dots','sm_mouth_open','sm_mouth_small'],box:{sm_mouth_dots:{l:366,t:374,w:252},sm_mouth_open:{l:417,t:427,w:151},sm_mouth_small:{l:419,t:405,w:147}},z:5},
+ hat:{k:['sm_tophat','sm_beanie','sm_elfhat','sm_bucket'],w:{sm_tophat:600,sm_beanie:600,sm_elfhat:680,sm_bucket:590},apex:{sm_tophat:.73,sm_beanie:.79,sm_elfhat:.776,sm_bucket:.655},cx:{sm_tophat:.501,sm_beanie:.485,sm_elfhat:.424,sm_bucket:.501},apexY:{sm_tophat:98,sm_beanie:110,sm_elfhat:104,sm_bucket:100},z:7},
+ scarf:{k:['sm_scarf_red','sm_scarf_blue','sm_scarf_green'],w:530,top:460,cx:.477,z:6},
+ buttons:{k:['sm_buttons_black','sm_buttons_red'],h:270,cx:486,top:930,z:6},
+ arms:{k:['sm_arm_left','sm_arm_left_mitten','sm_arm_left_up'],mate:{sm_arm_left:'sm_arm_right',sm_arm_left_mitten:'sm_arm_right_mitten',sm_arm_left_up:'sm_arm_right_up'},
+   w:{sm_arm_left:330,sm_arm_left_mitten:424.3,sm_arm_left_up:330},top:{sm_arm_left:600,sm_arm_left_mitten:552.9,sm_arm_left_up:421.9},right:262,left:713,z:0}};
+const SM={};      /* chosen parts: type -> key (for the certificate) */
+const NAT={};
+function typeOf(k){return Object.keys(PARTS).find(t=>PARTS[t].k.includes(k));}
+function slotRect(type,k){const P=PARTS[type],n=NAT[k];const ar=n.h/n.w;let w,h,l,t;
+  if(type==="nose"){w=P.w;h=w*ar;l=P.x;t=P.cy-h/2;}
+  else if(type==="eyes"||type==="mouth"){const b=P.box[k];w=b.w;h=w*ar;l=b.l;t=b.t;}
+  else if(type==="hat"){w=P.w[k];h=w*ar;l=486-P.cx[k]*w;t=P.apexY[k]-P.apex[k]*h;}
+  else if(type==="scarf"){w=P.w;h=w*ar;l=486-P.cx*w;t=P.top;}
+  else if(type==="buttons"){h=P.h;w=h/ar;l=P.cx-w/2;t=P.top;}
+  else{w=P.w[k];h=w*ar;l=P.right-w;t=P.top[k];}
+  return{l,t,w,h};}
+/* every picture a chosen part needs: [key, rect] — the arms are a pair */
+function partRects(type,k){const r=slotRect(type,k);if(type!=="arms")return[[k,r]];
+  const m=PARTS.arms.mate[k];return[[k,r],[m,{l:PARTS.arms.left,t:r.t,w:r.w,h:r.h}]];}
+const ALL_PARTS=["sm_nose","sm_eyes_coal","sm_eyes_big","sm_eyes_happy","sm_mouth_dots","sm_mouth_open","sm_mouth_small",
+  "sm_tophat","sm_beanie","sm_elfhat","sm_bucket","sm_scarf_red","sm_scarf_blue","sm_scarf_green","sm_buttons_black","sm_buttons_red",
+  "sm_arm_left","sm_arm_left_mitten","sm_arm_left_up"];
+const NAT_KEYS=ALL_PARTS.concat(Object.values(PARTS.arms.mate));
+function loadNat(){return Promise.all(NAT_KEYS.map(k=>NAT[k]?0:new Promise(r=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>{NAT[k]={w:i.naturalWidth,h:i.naturalHeight};r();};i.onerror=r;i.src=img(k);})));}
+function bldScale(){return $("bldBox").getBoundingClientRect().height/SM_H;}
+function renderSnowman(){const box=$("bldBox");box.querySelectorAll(".bld-part").forEach(e=>e.remove());const s=bldScale();
+  Object.keys(SM).forEach(type=>{const k=SM[type];if(!NAT[k])return;
+    partRects(type,k).forEach(([kk,r])=>{if(!NAT[kk])return;
+      const e=pic(kk,"bld-part");e.style.left=r.l*s+"px";e.style.top=r.t*s+"px";e.style.width=r.w*s+"px";e.style.height=r.h*s+"px";e.style.zIndex=PARTS[type].z===0?1:PARTS[type].z;e.dataset.type=type;
+      /* tap a part on the snowman to take it off */
+      e.addEventListener("pointerdown",ev=>{ev.stopPropagation();delete SM[type];sPick();renderSnowman();});
+      box.appendChild(e);});});
+  [...$("bldTray").children].forEach(c=>c.classList.toggle("used",Object.values(SM).includes(c.dataset.k)));}
+function setupBuilder(){Object.keys(SM).forEach(k=>delete SM[k]);
+  document.getElementById("builder").style.background="url("+img("forest_day")+") center/cover";
+  const box=$("bldBox");box.innerHTML="";const H=Math.min(window.innerHeight*0.6,window.innerWidth*0.36*SM_H/SM_W);box.style.height=H+"px";box.style.width=H*SM_W/SM_H+"px";box.style.marginTop=(H*0.16)+"px";
+  const base=pic("snowman_noface","bld-part","left:0;top:0;width:100%;height:100%;z-index:2");base.classList.remove("bld-part");base.style.position="absolute";box.appendChild(base);
+  const tray=$("bldTray");tray.innerHTML="";
+  ALL_PARTS.forEach(k=>{const c=el("div","bld-slot");c.dataset.k=k;c.appendChild(pic(k));c.addEventListener("pointerdown",e=>bldDrag(e,k));tray.appendChild(c);});
+  loadNat().then(renderSnowman);showScreen("builder");
+  roundNext=()=>{["sm_nose","sm_eyes_coal","sm_mouth_dots","sm_tophat","sm_scarf_red","sm_buttons_black","sm_arm_left"].forEach(k=>{if(!SM[typeOf(k)])SM[typeOf(k)]=k;});renderSnowman();bldCheck();};}
+function bldDrag(e,k){e.preventDefault();const g=pic(k,"drag-ghost");const sz=Math.max(90,window.innerHeight*0.14);g.style.width=sz+"px";document.body.appendChild(g);
+  let x=e.clientX,y=e.clientY,moved=false,raf=0;const sx=x,sy=y;
+  const draw=()=>{raf=0;g.style.transform="translate("+(x-sz/2)+"px,"+(y-sz/2)+"px)";};draw();sPick();
+  const mv=ev=>{x=ev.clientX;y=ev.clientY;if(Math.hypot(x-sx,y-sy)>6)moved=true;if(!raf)raf=requestAnimationFrame(draw);};
+  const up=ev=>{document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);
+    const b=$("bldBox").getBoundingClientRect();const inBox=ev.clientX>b.left-80&&ev.clientX<b.right+80&&ev.clientY>b.top-40&&ev.clientY<b.bottom;
+    g.remove();if(!moved||inBox){SM[typeOf(k)]=k;sPop();renderSnowman();const p=$("bldBox").querySelector('.bld-part[data-type="'+typeOf(k)+'"]');if(p)p.animate([{transform:"scale(1.15)"},{transform:"scale(1)"}],{duration:300});bldCheck();}};
+  document.addEventListener("pointermove",mv,{passive:true});document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);}
+function bldCheck(){if(SM.nose&&Object.keys(SM).length>=4&&!stepComplete){sCheer();confetti();markStepDone();}}
+window.addEventListener("resize",()=>{if($("builder").classList.contains("active")){const box=$("bldBox");const H=Math.min(window.innerHeight*0.6,window.innerWidth*0.36*SM_H/SM_W);box.style.height=H+"px";box.style.width=H*SM_W/SM_H+"px";renderSnowman();}});
+
+/* GIFT under the tree — shown after a story game (centre Next) */
+function revealGift(n,onContinue){giftsGot=Math.max(giftsGot,n);giftCtx={onContinue};setDots(0);showTarget(null);showSay(false);
+  const s=stageBg($("giftStage"),"room");drawGifts(s,n-1);put(s,"dragon_winter",60,98,13.7,{cls:"hero-r"});
+  const g=GIFT_POS[n-1];showScreen("gift");$("navNextMain").classList.remove("ready");$("doneCheck").classList.remove("show");
+  const e=put(s,g.k,g.x,g.y,g.w,{cls:"gift-room new",z:Math.round(g.y)-60});
+  later(()=>{for(let i=0;i<12;i++){const sp=el("div","spark");sp.textContent=i%3?"✨":"⭐";sp.style.left=g.x+"%";sp.style.top=(g.y-6)+"%";s.appendChild(sp);
+    const a=Math.PI*2*i/12,dx=Math.cos(a)*(7+Math.random()*4),dy=Math.sin(a)*(12+Math.random()*6);
+    sp.animate([{transform:"translate(-50%,-50%) scale(.3)",opacity:1},{transform:"translate(calc(-50% + "+dx+"vw),calc(-50% + "+dy+"vh)) scale(1)",opacity:0}],{duration:1300,easing:"ease-out",fill:"forwards"}).onfinish=()=>sp.remove();}},900);
+  e.animate([{transform:"translate(-50%,-260%) scale(.6)",opacity:0},{transform:"translate(-50%,-100%) scale(1.1)",opacity:1,offset:.75},{transform:"translate(-50%,-100%) scale(1)"}],{duration:1100,easing:"cubic-bezier(.3,1.3,.5,1)"});
+  later(()=>{sPop();sCheer();confetti();$("navNextMain").classList.add("ready");},900);}
+
+/* 9 MEET THE ELF */
+function setupMeetElf(){const s=stageBg($("meetelfStage"),"forest_day");put(s,"elf",50,96,19,{cls:"hero-r"});put(s,"dragon_winter",82,95,17,{cls:"hero-r"});
+  showScreen("meetelf");markReady();}
+
+/* 10 CATCH — the word sounds; catch it into the elf's sack. A gift bar on top: right +1, wrong −1 */
+const CATCH_N=6,CATCH_POOL=["star","snowman","present","santa","elf","carrot"];
+let ct=null;
+function catchStop(){if(ct){ct.on=false;cancelAnimationFrame(ct.raf);ct=null;}}
+function setupCatch(){catchStop();showScreen("catch");document.getElementById("catch").style.background="url("+img("forest_day")+") center/cover";
+  const bar=$("giftBar");bar.innerHTML="";for(let i=0;i<CATCH_N;i++)bar.appendChild(pic(["present","present_blue","present_green"][i%3]));
+  const elf=$("catchElf");elf.src=img("elf");elf.style.height="34vh";
+  $("catchField").innerHTML="";
+  ct={on:true,raf:0,items:[],got:0,miss:0,target:null,x:window.innerWidth/2,ex:window.innerWidth/2,last:0,spawn:0,prev:null};
+  showSay(true);catchNewTarget();ct.raf=requestAnimationFrame(catchLoop);
+  roundNext=()=>{catchScore(1);};}
+function catchNewTarget(){let k;do{k=CATCH_POOL[Math.floor(Math.random()*CATCH_POOL.length)];}while(k===ct.prev);ct.prev=k;ct.target=k;later(()=>say(k),300);}
+$("catch").addEventListener("pointermove",e=>{if(ct)ct.x=e.clientX;});
+$("catch").addEventListener("pointerdown",e=>{if(ct)ct.x=e.clientX;});
+function catchScore(d){if(!ct)return;
+  /* a present is taken away only after two wrong catches in a row */
+  if(d<0){ct.miss++;if(ct.miss<2){sWrong();const e=$("catchElf");e.animate([{transform:"translateX(-50%) rotate(0)"},{transform:"translateX(-50%) rotate(-6deg)"},{transform:"translateX(-50%) rotate(6deg)"},{transform:"translateX(-50%) rotate(0)"}],{duration:400});return;}ct.miss=0;}
+  ct.got=Math.max(0,Math.min(CATCH_N,ct.got+d));[...$("giftBar").children].forEach((g,i)=>g.classList.toggle("on",i<ct.got));
+  if(d>0){ct.miss=0;sRight();if(ct.got>=CATCH_N){ct.on=false;ct.items.forEach(it=>it.e.remove());ct.items=[];showSay(false);sCheer();confetti();markStepDone();return;}catchNewTarget();}
+  else{sWrong();const e=$("catchElf");e.animate([{transform:"translateX(-50%) rotate(0)"},{transform:"translateX(-50%) rotate(-6deg)"},{transform:"translateX(-50%) rotate(6deg)"},{transform:"translateX(-50%) rotate(0)"}],{duration:400});}}
+function catchLoop(ts){if(!ct||!ct.on)return;const W=window.innerWidth,H=window.innerHeight;const dt=ct.last?Math.min(50,ts-ct.last):16;ct.last=ts;
+  const elf=$("catchElf"),ew=elf.getBoundingClientRect().width||H*0.34*1057/1581;
+  ct.ex+=(Math.max(ew*0.3,Math.min(W-ew*0.3,ct.x))-ct.ex)*(1-Math.pow(0.85,dt/16));elf.style.left=ct.ex+"px";elf.style.transform="translateX(-50%)";
+  const eh=H*0.34,etop=H-H*0.02-eh;const mouthY=etop+eh*0.47,mL=ct.ex-ew/2+ew*0.36,mR=ct.ex-ew/2+ew*0.86;
+  ct.spawn-=dt;if(ct.spawn<=0){ct.spawn=1250;const k=Math.random()<0.45?ct.target:CATCH_POOL[Math.floor(Math.random()*CATCH_POOL.length)];
+    /* people are tall, things are small */
+    const sz=H*({santa:0.19,elf:0.18,snowman:0.16}[k]||0.11);const e=pic(k,"catch-item");e.style.width=sz+"px";e.style.height=sz+"px";e.style.objectFit="contain";$("catchField").appendChild(e);
+    /* start just under the presents bar, fading in */
+    const top=$("giftBar").getBoundingClientRect().bottom+sz*0.5;e.animate([{opacity:0},{opacity:1}],{duration:400});
+    ct.items.push({e,k,x:sz/2+Math.random()*(W-sz),y:top,sz,caught:false});}
+  ct.items=ct.items.filter(it=>{if(it.caught)return true;it.y+=H*0.0019*dt/16;
+    it.e.style.transform="translate("+(it.x-it.sz/2)+"px,"+(it.y-it.sz/2)+"px)";
+    if(it.y+it.sz*0.3>mouthY&&it.y<mouthY+it.sz*0.4&&it.x>mL&&it.x<mR){it.caught=true;
+      it.e.animate([{transform:"translate("+(it.x-it.sz/2)+"px,"+(it.y-it.sz/2)+"px) scale(1)",opacity:1},{transform:"translate("+(it.x-it.sz/2)+"px,"+(mouthY-it.sz*0.2)+"px) scale(.2)",opacity:0}],{duration:280,fill:"forwards"}).onfinish=()=>it.e.remove();
+      catchScore(it.k===ct.target?1:-1);return false;}
+    if(it.y>H+it.sz){it.e.remove();return false;}return true;});
+  if(ct&&ct.on)ct.raf=requestAnimationFrame(catchLoop);}
+
+/* 11 MEET SANTA */
+function setupMeetSanta(){const s=stageBg($("meetsantaStage"),"room");drawGifts(s,giftsGot);put(s,"santa",45,98,18.3,{cls:"hero-r"});put(s,"dragon_winter",62,98,13,{cls:"hero-r"});
+  showScreen("meetsanta");markReady();}
+
+/* 12 DRAW IN TURNS — teacher draws, child guesses; then the child draws */
+let drawWho=0;
+function setupDraw(){document.getElementById("draw").style.background="url("+img("room")+") center/cover";$("drawFrame").src=img("frame");
+  const c=$("drawCan");c.getContext("2d").clearRect(0,0,1000,714);drawWho=0;$("drawWho").textContent="✏️👩‍🏫";showScreen("draw");markReady();}
+(function(){const c=$("drawCan"),x=c.getContext("2d");let col="#e8403b",er=false,dn=false,lp=null;
+  /* the cursor is a dot of the brush colour (a dashed ring for the eraser) — visible on white paper */
+  const setCur=()=>{const r=er?20:9,sz=r*2+8;const sv=er?'<circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="white" fill-opacity=".5" stroke="#333" stroke-width="2" stroke-dasharray="4 3"/>'
+      :'<circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="'+col+'" stroke="#222" stroke-width="2"/><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+(r+2)+'" fill="none" stroke="white" stroke-width="1.5"/>';
+    c.style.cursor='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+sz+'" height="'+sz+'">'+sv+'</svg>')+'") '+sz/2+' '+sz/2+', crosshair';};
+  const pal=$("drawPal");const sel=b=>{pal.querySelectorAll("button").forEach(q=>q.classList.remove("sel"));b.classList.add("sel");setCur();};
+  ["#e8403b","#2f9e57","#2c6bed","#ffc83d","#8a4fd8","#222222"].forEach((cl,i)=>{const b=el("button");b.style.background=cl;b.onclick=()=>{col=cl;er=false;sel(b);};if(!i)b.classList.add("sel");pal.appendChild(b);});setCur();
+  const e1=el("button");e1.textContent="🧽";e1.onclick=()=>{er=true;sel(e1);};pal.appendChild(e1);
+  const e2=el("button");e2.textContent="🗑️";e2.onclick=()=>x.clearRect(0,0,1000,714);pal.appendChild(e2);
+  const p=e=>{const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*1000,y:(e.clientY-r.top)/r.height*714};};
+  c.addEventListener("pointerdown",e=>{dn=true;lp=p(e);c.setPointerCapture(e.pointerId);});
+  c.addEventListener("pointermove",e=>{if(!dn)return;const q=p(e);x.globalCompositeOperation=er?"destination-out":"source-over";x.strokeStyle=col;x.lineWidth=er?44:12;x.lineCap="round";x.beginPath();x.moveTo(lp.x,lp.y);x.lineTo(q.x,q.y);x.stroke();lp=q;});
+  c.addEventListener("pointerup",()=>dn=false);
+  $("drawWho").onclick=()=>{drawWho=1-drawWho;$("drawWho").textContent=drawWho?"✏️🧒":"✏️👩‍🏫";x.clearRect(0,0,1000,714);sPick();};
+  const sc=$("secretCard");const show=v=>{if(v)$("secretImg").src=img(WORDS[Math.floor(Math.random()*WORDS.length)].key);sc.style.display=v?"block":"none";};
+  $("drawSecret").addEventListener("pointerdown",()=>show(1));["pointerup","pointerleave","pointercancel"].forEach(t=>$("drawSecret").addEventListener(t,()=>show(0)));})();
+
+/* 13 PUSH THE SLEIGH — name the word, the sleigh rides on; Santa gives a present */
+let sl=null;
+function setupSleigh(){const s=stageBg($("sleighStage"),"road");
+  const sled=put(s,"dragon_sleigh",22,84,15,{cls:"sl-item hero-r",z:5});
+  const santa=put(s,"santa",81,72,8,{cls:"hero-r",z:4});santa.style.display="none";
+  const gift=put(s,"present_green",78.5,57,3.8,{cls:"hero-r",z:6});gift.style.display="none";
+  sl={step:0,n:WORDS.length,sled,santa,gift,order:shuffle(WORDS),done:false};
+  $("slCard").style.display="";$("slPush").style.display="";$("slImg").src=img(sl.order[0].key);setDots(sl.n,0);showScreen("sleigh");
+  roundNext=()=>{if(!sl.done)$("slPush").click();};}
+$("slPush").onclick=()=>{if(!sl||sl.done)return;sl.step++;sBells();setDots(sl.n,sl.step);sl.sled.style.left=(22+sl.step*7.5)+"%";
+  if(sl.step>=sl.n){sl.done=true;$("slPush").style.display="none";$("slCard").style.display="none";
+    later(()=>{sl.santa.style.display="";sl.santa.animate([{opacity:0,transform:"translate(-50%,-90%)"},{opacity:1,transform:"translate(-50%,-100%)"}],{duration:600});sBells();},1100);
+    later(()=>{const g=sl.gift;g.style.display="";g.animate([{opacity:0,transform:"translate(-50%,-100%) scale(.4)"},{opacity:1,transform:"translate(-50%,-100%) scale(1)"}],{duration:500});sPop();},1900);
+    later(()=>{const g=sl.gift;g.style.transition="left 1.1s ease-in-out, top 1.1s cubic-bezier(.3,-0.6,.6,1)";g.style.left=(22+sl.n*7.5+1)+"%";g.style.top="74%";},2700);
+    markStepDone();later(()=>{sCheer();confetti();},3900);}
+  else{const c=$("slCard");$("slImg").src=img(sl.order[sl.step].key);c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");}};
+
+/* 14 PAIRS — pairs of coloured stars, one star has no pair: it is our star */
+function setupPairs(){document.getElementById("pairs").style.background="url("+img("forest_night")+") center/cover";$("pairHero").style.display="none";
+  const cols=["star_pink","star_blue","star_green","star_purple","star_silver"];const deck=shuffle(cols.concat(cols).concat(["star_face"]));
+  const grid=$("pairGrid");grid.innerHTML="";grid.style.display="";let open=[],lock=false,pairs=0;setDots(5,0);
+  const rows=[4,3,4].map(()=>{const r=el("div","pair-row");grid.appendChild(r);return r;});let ci=0;
+  const rowOf=()=>{const i=ci++;return rows[i<4?0:i<7?1:2];};
+  deck.forEach(k=>{const card=el("div","mem-card");card.dataset.key=k;card.style.position="relative";
+    card.innerHTML='<div class="mem-face mem-back">❄️</div><div class="mem-face mem-front"><img src="'+img(k)+'"></div>';
+    card.onclick=()=>{if(lock||card.classList.contains("flip")||card.classList.contains("done"))return;
+      if(k==="star_face"&&pairs<5){card.classList.add("flip");sPick();lock=true;later(()=>{card.classList.remove("flip");lock=false;},900);return;}
+      card.classList.add("flip");sPick();open.push(card);
+      if(open.length===2){lock=true;if(open[0].dataset.key===open[1].dataset.key){sRight();later(()=>{open.forEach(c=>c.classList.add("done"));open=[];lock=false;pairs++;setDots(5,pairs);if(pairs===5)pairsWin();},500);}
+        else{sWrong();later(()=>{open.forEach(c=>c.classList.remove("flip"));open=[];lock=false;},850);}}};
+    rowOf().appendChild(card);});
+  showScreen("pairs");
+  roundNext=()=>{if(pairs<5){const left=[...grid.querySelectorAll(".mem-card")].filter(c=>!c.classList.contains("done")&&c.dataset.key!=="star_face");const k=left[0].dataset.key;left.filter(c=>c.dataset.key===k).forEach(c=>c.classList.add("flip","done"));pairs++;setDots(5,pairs);if(pairs===5)pairsWin();}};}
+function pairsWin(){const card=[...$("pairGrid").querySelectorAll(".mem-card")].find(c=>c.dataset.key==="star_face");card.classList.add("flip");
+  markStepDone();later(()=>{$("pairGrid").style.display="none";const h=$("pairHero");h.src=img("star_face");h.style.display="";h.animate([{transform:"scale(.2)",opacity:0},{transform:"scale(1.1)",opacity:1,offset:.7},{transform:"scale(1)"}],{duration:900,easing:"cubic-bezier(.3,1.4,.5,1)"});sCheer();confetti();},900);}
+
+/* 15 FINALE — the star flies to the top of the tree, the lights switch on */
+function setupFinale(){const s=stageBg($("finaleStage"),"room");drawGifts(s,3);put(s,"dragon_winter",60,98,13.7,{cls:"hero-r"});
+  $("finaleTitle").style.opacity=0;showScreen("finale");
+  const st=put(s,"star_face",TREE_TOP.x,TREE_TOP.y+STAR_DY,STAR_W,{cls:"star-top",z:5});
+  st.animate([{left:"60%",top:"70%",transform:"translate(-50%,-100%) scale(1.6)"},{left:"42%",top:"12%",transform:"translate(-50%,-100%) scale(1.3)",offset:.55},{left:TREE_TOP.x+"%",top:(TREE_TOP.y+STAR_DY)+"%",transform:"translate(-50%,-100%) scale(1)"}],{duration:2200,easing:"ease-in-out"});
+  later(()=>{sCheer();treeLights(s);$("finaleTitle").style.opacity=1;confetti();markReady();},2300);
+  roundNext=null;}
+function treeLights(s){const cols=["#ff4d4d","#ffd84d","#4dd2ff","#7dff6b","#ff7ae6"];
+  for(let i=0;i<36;i++){const t=0.18+Math.random()*0.8,y=TREE_TOP.y+5+t*56,half=1+t*10.5,x=TREE_TOP.x+(Math.random()*2-1)*half*0.85;
+    const d=el("div","tlight");d.style.left=x+"%";d.style.top=y+"%";d.style.background=cols[i%5];d.style.boxShadow="0 0 12px "+cols[i%5];d.style.animationDelay=(Math.random())+"s";d.style.zIndex=2;s.appendChild(d);}}
+
+/* ---- IF-TIME menu ---- */
+function setupIfTime(){renderBonusMenu();showScreen("iftime");}
+let bonusDone={diff:false,balls:false,magic:false,fog:false};
+function renderBonusMenu(){const menu=$("iftimeMenu");menu.innerHTML="";
+  [{id:"diff",icon:"🔍"},{id:"balls",icon:"❄️"},{id:"magic",icon:"🎄"},{id:"fog",icon:"🌫️"}].forEach(g=>{
+    const d=el("div","choice"+(bonusDone[g.id]?" sel":""));d.style.minWidth="clamp(130px,13vw,190px)";d.style.padding="22px";
+    d.innerHTML='<div style="font-size:clamp(60px,7vw,96px);line-height:1.1">'+g.icon+'</div>'+(bonusDone[g.id]?'<span class="lbl" style="font-size:22px">✓</span>':"");
+    d.onclick=()=>openBonus(g.id);menu.appendChild(d);});}
+let curBonus=null;
+function openBonus(id){clearGameTimers();setDots(0);showTarget(null);showSay(false);curBonus=id;$("bonusStage").style.display="none";$("bonusBody").innerHTML="";
+  const scr=$("bonus-screen");scr.style.background="";showScreen("bonus");
+  ({diff:startDiff,balls:startBalls,magic:startMagic,fog:startFog})[id]();}
+function bonusFinished(){bonusDone[curBonus]=true;sCheer();confetti();later(backToBonusMenu,2200);}
+function backToBonusMenu(){clearGameTimers();setDots(0);showTarget(null);showSay(false);$("bonusStage").style.display="none";showScreen("iftime");renderBonusMenu();}
+$("bonusBack").onclick=backToBonusMenu;
+
+/* bonus: FIND THE DIFFERENCES (4) — regions in % of the picture */
+const DIFFS=[[10.2,1,19.8,16],[20.6,63.8,31.4,84],[71.5,62,77.8,72.3],[78.3,8.5,95.7,44.6]];
+function startDiff(){$("bonus-screen").style.background="radial-gradient(ellipse at 50% 30%,#24407e,#0e1a3a)";
+  const W=Math.min(window.innerWidth*0.47,(window.innerHeight-210)*16/9),H=W*941/1672;
+  const row=el("div","diff-row");const found=new Set();setDots(4,0);
+  ["diff_a","diff_b"].forEach(k=>{const p=el("div","diff-pic");p.style.width=W+"px";p.style.height=H+"px";p.appendChild(pic(k));
+    p.onclick=e=>{const r=p.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
+      const i=DIFFS.findIndex(d=>x>d[0]-2.5&&x<d[2]+2.5&&y>d[1]-4&&y<d[3]+4);
+      if(i<0||found.has(i)){if(i<0)sWrong();return;}found.add(i);sRight();setDots(4,found.size);
+      row.querySelectorAll(".diff-pic").forEach(pp=>{const d=DIFFS[i],m=el("div","diff-mark");const cx=(d[0]+d[2])/2,cy=(d[1]+d[3])/2,rw=Math.max(d[2]-d[0],8)+4,rh=Math.max((d[3]-d[1]),12)+6;
+        m.style.left=(cx-rw/2)+"%";m.style.top=(cy-rh/2)+"%";m.style.width=rw+"%";m.style.height=rh+"%";m.animate([{transform:"scale(.3)",opacity:0},{transform:"scale(1)",opacity:1}],{duration:400});pp.appendChild(m);});
+      if(found.size===4)bonusFinished();};row.appendChild(p);});
+  $("bonusBody").appendChild(row);}
+
+/* bonus: SNOWBALLS — a word sounds; hit it when it peeks out of the snowdrift; then a new word */
+let sb=null;
+function startBalls(){const s=stageBg($("bonusStage"),"forest_day");$("bonusStage").style.display="";
+  const HOLES=[[16,74],[37,82],[58,74],[79,82],[27,58],[68,58]];
+  sb={got:0,need:6,prev:null,target:null,holes:[]};setDots(6,0);
+  HOLES.forEach(([x,y])=>{const h=el("div","sb-hole");h.style.left=(x-7)+"%";h.style.top=(y-25)+"%";h.style.width="14%";h.style.height="31%";h.style.zIndex=3;
+    const w=pic("star","who");w.style.height="80%";w.style.top="100%";h.appendChild(w);s.appendChild(h);
+    const d=put(s,"snowdrift",x,y+6,17,{cls:"sb-drift",z:4});d.style.transform="translate(-50%,-55%)";
+    const hole={h,w,up:false,k:null};h.onclick=()=>sbHit(hole);sb.holes.push(hole);});
+  showSay(true);sbNewTarget();sbTick();}
+function sbNewTarget(){let k;do{k=WORDS[Math.floor(Math.random()*WORDS.length)].key;}while(k===sb.prev);sb.prev=k;sb.target=k;later(()=>say(k),250);}
+function splat(x,y,size){const n=16;for(let i=0;i<n;i++){const d=el("div","splat");const sz=size*(0.1+Math.random()*0.1);d.style.width=d.style.height=sz+"px";d.style.left=(x-sz/2)+"px";d.style.top=(y-sz/2)+"px";document.body.appendChild(d);
+  const a=Math.PI*2*i/n+Math.random()*0.4,dist=size*(0.4+Math.random()*0.35);d.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate("+Math.cos(a)*dist+"px,"+(Math.sin(a)*dist+size*0.15)+"px) scale(.5)",opacity:0}],{duration:1100+Math.random()*400,easing:"cubic-bezier(.2,.7,.4,1)",fill:"forwards"}).onfinish=()=>d.remove();}
+  const blob=el("div","splat");const bs=size*0.55;blob.style.width=blob.style.height=bs+"px";blob.style.left=(x-bs/2)+"px";blob.style.top=(y-bs/2)+"px";document.body.appendChild(blob);
+  blob.animate([{transform:"scale(.4)",opacity:1},{transform:"scale(1.3,0.9)",opacity:.95,offset:.3},{transform:"scale(1.5,.7) translateY(20%)",opacity:0}],{duration:1300,fill:"forwards"}).onfinish=()=>blob.remove();}
+/* people are tall, things are small: equal-looking sizes in the snowdrift (% of the hole) */
+const SB_H={santa:72,elf:70,snowman:61};
+/* every peeking word stays the same time; the needed word is not shown more often than the others */
+const SB_UP_MS=2200;
+function sbTick(){if(!sb||curBonus!=="balls")return;const now=performance.now();
+  sb.holes.forEach(h=>{if(h.up&&!h.hit&&now>h.until){h.up=false;h.downAt=now;h.w.style.top="100%";if(h.k===sb.target)sb.targetGone=now;}});
+  const free=sb.holes.filter(h=>!h.up&&!h.hit&&now-(h.downAt||0)>500);const upN=sb.holes.filter(h=>h.up).length;
+  if(free.length&&upN<3){const h=free[Math.floor(Math.random()*free.length)];
+    const upKeys=sb.holes.filter(x=>x.up).map(x=>x.k);const pool=WORDS.map(w=>w.key).filter(k=>!upKeys.includes(k));
+    const canTarget=pool.includes(sb.target)&&now-(sb.targetGone||0)>1000;
+    let k;if(canTarget&&Math.random()<0.5)k=sb.target;else{const o=pool.filter(x=>x!==sb.target);k=o[Math.floor(Math.random()*o.length)]||sb.target;}
+    h.k=k;h.w.src=img(k);const hh=SB_H[k]||42;h.w.style.height=hh+"%";h.up=true;h.until=now+SB_UP_MS;h.w.style.top=((hh<50?82:93)-hh)+"%";}
+  later(sbTick,450);}
+function sbHit(h){if(!h.up||h.hit||!sb)return;const r=h.h.getBoundingClientRect();
+  const b=el("div","",'position:fixed;z-index:60;font-size:'+(r.height*0.25)+'px;left:'+(window.innerWidth/2)+'px;top:'+window.innerHeight+'px;transition:all .35s ease-out;pointer-events:none');b.textContent="⚪";document.body.appendChild(b);
+  requestAnimationFrame(()=>{b.style.left=(r.left+r.width/2-r.height*0.17)+"px";b.style.top=(r.top+r.height*0.45)+"px";});
+  later(()=>{b.remove();sSnowball();splat(r.left+r.width/2,r.top+r.height*0.6,r.height*0.7);
+    if(h.k===sb.target){sRight();h.hit=true;
+      h.w.animate([{transform:"translate(-50%,0) scale(1)",filter:"brightness(1)"},{transform:"translate(-50%,0) scale(.92,1.06) rotate(-8deg)",filter:"brightness(1.8)",offset:.25},{transform:"translate(-50%,0) rotate(6deg)",filter:"brightness(1.3)",offset:.6},{transform:"translate(-50%,0)",filter:"brightness(1)"}],{duration:900});
+      later(()=>{h.up=false;h.hit=false;h.downAt=performance.now();h.w.style.top="100%";},1000);sb.got++;setDots(6,sb.got);if(sb.got>=sb.need){showSay(false);bonusFinished();sb=null;}else sbNewTarget();}
+    else{sWrong();h.w.animate([{transform:"translate(-50%,0) rotate(0)"},{transform:"translate(-50%,0) rotate(-10deg)"},{transform:"translate(-50%,0) rotate(10deg)"},{transform:"translate(-50%,0)"}],{duration:350});}},360);}
+
+/* bonus: MAGIC BALLS — the tree is bare; open a ball → a word; the ball flies to the tree */
+const MB_SPOTS=[[18.2,23],[23.8,26],[14.8,37],[20.8,40],[26.8,38],[17.3,52]];
+const MB_KEYS=["bauble","bauble_blue","bauble_green","bauble_purple","bauble_gold","bauble_pink"];
+function startMagic(){const s=stageBg($("bonusStage"),"room_bare");$("bonusStage").style.display="";
+  const words=shuffle(WORDS);let n=0,busy=false;setDots(6,0);
+  MB_KEYS.forEach((k,i)=>{const x=43+(i%3)*6.5,y=76+Math.floor(i/3)*11;const b=pic(k,"mb-ball");b.style.left=x+"%";b.style.top=y+"%";b.style.width="4.6%";b.style.zIndex=5;
+    b.onclick=()=>{if(busy||b.dataset.hung)return;busy=true;sPop();
+      b.animate([{transform:"translate(-50%,-50%) rotate(0) scale(1)"},{transform:"translate(-50%,-50%) rotate(-14deg) scale(1.2)"},{transform:"translate(-50%,-50%) rotate(14deg) scale(1.2)"},{transform:"translate(-50%,-50%) scale(1)"}],{duration:500});
+      const w=words[n];const c=el("div","present-card cc","position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:20");c.innerHTML='<img src="'+img(w.key)+'">';c.classList.add("pop");
+      later(()=>{$("bonusBody").appendChild(c);sReveal();},450);
+      later(()=>{c.remove();const sp=MB_SPOTS[n];b.dataset.hung=1;b.classList.add("hung");b.style.transition="left 1s ease-in-out, top 1s cubic-bezier(.3,-0.5,.6,1), width 1s";b.style.left=sp[0]+"%";b.style.top=sp[1]+"%";b.style.width="2.7%";
+        later(()=>{sRight();n++;setDots(6,n);busy=false;if(n>=6)bonusFinished();},1050);},2600);};
+    s.appendChild(b);});}
+
+/* bonus: WHAT IS IT? — a picture in fog, it clears slowly (Halloween fog) */
+const FOG_SECONDS=6;let fogState=null;
+function startFog(){$("bonus-screen").style.background="url("+img("forest_night")+") center/cover";
+  $("bonusBody").innerHTML='<div class="fog-card" id="fogCard"><img class="word-img" id="fogImg" alt=""><div class="fog" id="fogFog"></div></div><button class="btn purple" id="fogShow" style="margin-top:6px">👀</button>';
+  fogState={done:0,total:4,order:shuffle(WORDS),busy:false,raf:0};$("fogShow").onclick=revealFog;$("fogCard").onclick=revealFog;nextFog();}
+function nextFog(){const fs=fogState,wd=fs.order[fs.done];fs.busy=false;const fog=$("fogFog"),im=$("fogImg");
+  fog.style.transition="none";im.style.transition="none";fog.style.opacity="1";im.style.filter="blur(28px)";
+  $("fogShow").style.display="";setDots(fs.total,fs.done);
+  const nim=new Image();nim.crossOrigin="anonymous";nim.onload=()=>{im.src=nim.src;};nim.src=img(wd.key);void fog.offsetWidth;
+  cancelAnimationFrame(fs.raf);const t0=performance.now()+300;
+  const step=now=>{if(fs.busy||curBonus!=="fog"||!$("bonus-screen").classList.contains("active"))return;const t=Math.max(0,Math.min(1,(now-t0)/(FOG_SECONDS*1000))),e=Math.pow(t,1.15);
+    fog.style.opacity=String(1-e);im.style.filter="blur("+(28*(1-e)).toFixed(1)+"px)";if(t<1)fs.raf=requestAnimationFrame(step);};fs.raf=requestAnimationFrame(step);}
+function revealFog(){const fs=fogState;if(!fs||fs.busy)return;fs.busy=true;cancelAnimationFrame(fs.raf);const fog=$("fogFog"),im=$("fogImg");
+  fog.style.transition="opacity .9s ease";im.style.transition="filter .9s ease";fog.style.opacity="0";im.style.filter="blur(0px)";$("fogShow").style.display="none";
+  later(()=>{sRight();say(fs.order[fs.done-1].key);},700);fs.done++;
+  if(fs.done>=fs.total)later(()=>{setDots(fs.total,fs.done);bonusFinished();},1500);else later(nextFog,3000);}
+
+$("toFinish").onclick=()=>goStep(steps.findIndex(s=>s.id==="finish"));
+$("finishBack").onclick=()=>goStep(steps.findIndex(s=>s.id==="iftime"));
+
+/* ---- FINISH: certificate with the child's snowman ---- */
+function setupFinish(){showScreen("finish");$("topbar").style.display="none";$("navbar").style.display="none";
+  document.getElementById("finish").style.background="url("+img("room")+") center/cover";composeCert();sCheer();confetti();}
+function loadImg(k){return new Promise(r=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>r(i);i.onerror=()=>r(null);i.src=img(k);});}
+async function composeCert(){const cv=$("photoCanvas"),W=1672,H=941;cv.width=W;cv.height=H;const x=cv.getContext("2d");
+  /* a face is needed on the certificate even if the child took it off */
+  const S=Object.assign({},SM);if(!Object.keys(S).length)Object.assign(S,{nose:"sm_nose",hat:"sm_tophat",scarf:"sm_scarf_red",buttons:"sm_buttons_black",arms:"sm_arm_left"});
+  if(!S.eyes)S.eyes="sm_eyes_coal";if(!S.mouth)S.mouth="sm_mouth_dots";
+  await loadNat();
+  const L={};for(const k of ["room","frame","star_face","dragon_winter","snowman_noface","present","present_blue","present_green",...Object.keys(S).flatMap(t=>partRects(t,S[t]).map(x=>x[0]))])L[k]=await loadImg(k);
+  if(L.room)x.drawImage(L.room,0,0,W,H);
+  /* lights + star on the tree */
+  const cols=["#ff4d4d","#ffd84d","#4dd2ff","#7dff6b","#ff7ae6"];for(let i=0;i<34;i++){const t=0.18+((i*37)%100)/100*0.8,y=(CERT_TREE.y+6+t*48)/100*H,half=1+t*12.5,xx=(CERT_TREE.x+(((i*53)%100)/50-1)*half*0.85)/100*W;
+    x.save();x.shadowColor=cols[i%5];x.shadowBlur=16;x.fillStyle=cols[i%5];x.beginPath();x.arc(xx,y,8,0,7);x.fill();x.restore();}
+  const dimg=(im,cx,by,w)=>{if(!im)return;const h=w*im.height/im.width;x.drawImage(im,cx-w/2,by-h,w,h);};
+  dimg(L.star_face,CERT_TREE.x/100*W,(CERT_TREE.y+8.6)/100*H,0.074*W);
+  CERT_GIFTS.slice().sort((a,b)=>a.y-b.y).forEach(g=>dimg(L[g.k],g.x/100*W,g.y/100*H,g.w/100*W));
+  /* the child's snowman */
+  const sH=0.62*H,s=sH/SM_H,ox=0.47*W-SM_W*s/2,oy=0.96*H-sH;
+  const order=Object.keys(S).sort((a,b)=>PARTS[a].z-PARTS[b].z);
+  const draw=t=>partRects(t,S[t]).forEach(([k,r])=>{if(L[k])x.drawImage(L[k],ox+r.l*s,oy+r.t*s,r.w*s,r.h*s);});
+  order.filter(t=>PARTS[t].z===0).forEach(draw);
+  if(L.snowman_noface)x.drawImage(L.snowman_noface,ox,oy,SM_W*s,SM_H*s);
+  order.filter(t=>PARTS[t].z!==0).forEach(draw);
+  dimg(L.dragon_winter,0.72*W,0.97*H,0.19*W);
+  if(L.frame)x.drawImage(L.frame,0,0,W,H);
+  /* ribbon with the name */
+  const name=$("certName").value.trim();
+  x.save();x.fillStyle="rgba(255,253,246,.93)";const bw=0.5*W,bh=name?0.2*H:0.12*H,bx=0.5*W-bw/2,by=0.075*H;
+  x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,28):x.rect(bx,by,bw,bh);x.fill();x.lineWidth=6;x.strokeStyle="#ffc63a";x.stroke();
+  x.textAlign="center";x.fillStyle="#2a1550";x.font="700 64px Fredoka, 'Baloo 2', sans-serif";x.fillText("Happy New Year!",W/2,by+0.088*H);
+  if(name){x.fillStyle="#e8403b";x.font="700 56px Fredoka, 'Baloo 2', sans-serif";x.fillText(name,W/2,by+0.17*H);}x.restore();
+  $("finishPhoto").src=cv.toDataURL("image/png");}
+$("certName").addEventListener("input",()=>{clearTimeout(window.__certT);window.__certT=setTimeout(composeCert,250);});
+$("saveBtn").onclick=()=>{const a=document.createElement("a");a.href=$("finishPhoto").src;a.download="happy_new_year.png";a.click();};
+
+/* ---- NAV ---- */
+$("navBack").onclick=()=>{const st=steps[stepIdx];if(st&&st.id==="iftime"&&!$("iftime").classList.contains("active")){backToBonusMenu();return;}prevStep();};
+$("navFwd").onclick=()=>{const st=steps[stepIdx];if(st&&st.id==="iftime"&&!$("iftime").classList.contains("active")){backToBonusMenu();return;}nextStep();};
+$("navNextMain").onclick=()=>{
+  if(giftCtx){const f=giftCtx.onContinue;giftCtx=null;f();return;}
+  const st=steps[stepIdx];
+  if(st&&st.id==="present"&&presentNext())return;
+  if(!stepComplete&&roundNext){roundNext();return;}
+  if(st&&st.gift&&!st._giftShown){st._giftShown=true;stopSpot();catchStop();revealGift(st.gift,nextStep);}
+  else nextStep();};
+
+/* ---- plan ---- */
+function openPlan(){const W=Math.min(1050,screen.availWidth-80),H=Math.min(900,screen.availHeight-80);
+  const w=window.open("","wowspeak_plan","popup=yes,width="+W+",height="+H+",left="+(screen.availWidth-W-20)+",top=30,resizable=yes,scrollbars=yes");
+  if(!w){alert("Please allow pop-ups to open the lesson plan.");return;}w.document.write(PLAN_HTML);w.document.close();w.document.title="План урока — New Year 4-6";}
+$("planBtn").onclick=openPlan;$("planBtnStart").onclick=openPlan;
+$("musicBtn").onclick=function(){musicOn=!musicOn;this.textContent="🎵 "+(musicOn?"ON":"OFF");if(musicOn)playMusic();else stopMusic();};
+$("musicVol").addEventListener("input",function(){setMusicVol(this.value/100);});
+
+/* night-blue background for plain screens */
+["emo","present","iftime","start"].forEach(id=>{const e=$(id);if(e)e.style.background="linear-gradient(rgba(10,20,50,.35),rgba(10,20,50,.35)),url("+img("forest_night")+") center/cover";});
+
+/* ---- START ---- */
+$("startDragon").src=img("dragon_winter");
+$("startBtn").onclick=()=>{audio();musicOn=true;playMusic();buildSteps();goStep(0);};
+</script>
+</body>
+</html>
