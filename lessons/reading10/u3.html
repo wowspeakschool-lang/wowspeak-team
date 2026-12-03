@@ -141,6 +141,9 @@ main{padding:2px 18px 6px}.card{padding:22px 40px 22px}
 .nc-say{font-size:20px;font-weight:700;margin:8px 0 2px}
 /* Blending: место под картинку — сбоку, с «?», а не пустая полоса снизу (03.12.2026) */
 .blp{width:200px;height:200px;flex:none;border:3px dashed var(--line);border-radius:20px;display:grid;place-items:center;font:800 70px Lexend;color:#C9BBA3}.blp.on{border-color:transparent}
+/* Навигация: ← и → по краям — соседнее задание; Next посередине — следующее действие (03.12.2026) */
+.nav{position:relative;justify-content:space-between}.mid{display:flex;flex-direction:column;align-items:center;gap:6px}
+.nb.go{min-width:200px;height:58px}.dots i{cursor:pointer}
 </style>
 </head>
 <body>
@@ -155,12 +158,12 @@ main{padding:2px 18px 6px}.card{padding:22px 40px 22px}
  <main><div class="card" id="scr"></div></main>
  <div class="bot">
   <div class="keybar" id="key"></div>
-  <div class="nav"><button class="nb" id="prev">←</button><div class="dots" id="dots"></div><button class="nb go" id="next">Next →</button></div>
+  <div class="nav"><button class="nb" id="prev" title="Предыдущее задание">←</button><div class="mid"><button class="nb go" id="next">Next</button><div class="dots" id="dots"></div></div><button class="nb" id="fwd" title="Следующее задание">→</button></div>
  </div>
 </div>
 <script>
 const SND = 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/reading10/zvuki/';
-const IMG = 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/reading10/u3/';
+const IMG = 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/reading10/u3t/';
 const CIP = 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/reading10/cipher/';
 const OLD = 'satpinmdog'.split(''), NEW = 'ckeur'.split(''), ALPHA = 'abcdefghijklmnopqrstuvwxyz'.split('');
 const ANCHOR = { c: ['cat', null, 'k'], k: ['key', null, 'k'], e: ['egg', null, 'e'], u: ['umbrella', null, 'ʌ'], r: ['rocket', null, 'r'] };
@@ -276,13 +279,13 @@ add({ t: 'Word chain', html: () => `${lab('Word chain')}<h1>Change one letter. R
   document.getElementById('wcn').onclick = () => { if (n === CH.length - 1) { go(i + 1); return; } n++; show(); if (n === CH.length - 1) document.getElementById('wcn').textContent = '✔ Done →'; }; show(); } });
 add({ t: 'Real or fake?', plus: true, html: () => `${lab('+ Real or fake?', 'plus')}<h1>Read. Real or fake?</h1>
  <div class="tile" style="max-width:520px;margin:0 auto;padding:24px"><div class="big" id="rf">—</div>
- <div class="row" style="margin-top:16px"><button class="btn ok" onclick="rfAns(1)">✔ Real</button><button class="btn no" onclick="rfAns(0)">✘ Fake</button></div><div class="fb" id="rff"></div></div>`,
+ <div class="row" style="margin-top:16px"><button class="btn ok" onclick="rfAns(1)">✔ Real</button><button class="btn no" onclick="rfAns(0)">✘ Fake</button><button class="btn soft" id="rfa" data-step="r" onclick="rfAns(RF[rfN][1])">👁 Answer</button></div><div class="fb" id="rff"></div></div>`,
  after: () => { window.RF = [['cup', 1], ['dut', 0], ['red', 1], ['kep', 0], ['sun', 1], ['mip', 0], ['ten', 1], ['gog', 0]]; window.rfN = 0; window.rfOk = 0; document.getElementById('rf').textContent = RF[0][0]; } });
 // 15
 add({ t: 'Word building', html: () => `${lab('Word building')}<h1>Make the word.</h1>
  <div class="row" style="gap:30px"><div id="wbp" style="width:220px"></div><div><div class="row" id="wbs"></div><div class="row" id="wbt" style="margin-top:16px"></div><div class="fb" id="wbf"></div>
  <div class="row"><button class="btn soft" id="wbn" data-step="r">Next →</button></div></div></div>`,
- after: () => { const W = ['cat', 'sun', 'red', 'kid'], C = ['#F7628C', '#6A4DF4', '#E8862A', '#2FB57C', '#3BA4E8']; let n = 0, got = [];
+ after: () => { const W = ['cat', 'sun', 'red', 'kid'], C = ['#B8322A', '#1F3352', '#C08A2E', '#3C8A5A', '#2F6E7A']; let n = 0, got = [];
   const draw = () => { const w = W[n]; document.getElementById('wbp').innerHTML = pic(w); got = [];
    const pool = [...w, ...'mpo'.split('').filter(x => !w.includes(x)).slice(0, 2)].sort(() => Math.random() - .5);
    document.getElementById('wbt').innerHTML = pool.map((l, k) => `<button class="mag" data-l="${l}" style="background:${C[k % 5]}">${l}</button>`).join('');
@@ -312,7 +315,7 @@ add({ t: 'Story', html: () => `${lab('Story')}<h1>Read the story.</h1>
  <div class="row" style="gap:28px;align-items:center"><img src="${IMG}scene_cup.webp" alt="" style="width:min(420px,100%);border-radius:22px;box-shadow:var(--sh)">
  <div class="story" style="flex:1;min-width:280px">“Run! Get the red cup!” said Sam.<br>The red cup sits on a mat.<br>Dan gets it. In the cup — a map!<br>Sam and Dan run.</div></div>` });
 add({ t: 'True or false?', html: () => `${lab('Story')}<h1>True or false?</h1><div style="max-width:760px;margin:0 auto">
- ${[['The cup is red.', 1], ['The cup sits on a pen.', 0], ['In the cup — a map.', 1]].map(([q, y]) => `<div class="tf"><span>${q}</span><button class="btn ok" onclick="tfAns(this,${y},1)">True</button><button class="btn no" onclick="tfAns(this,${y},0)">False</button></div>`).join('')}</div>` });
+ ${[['The cup is red.', 1], ['The cup sits on a pen.', 0], ['In the cup — a map.', 1]].map(([q, y]) => `<div class="tf"><span>${q}</span><button class="btn ok" ${y ? 'data-step' : ''} onclick="tfAns(this,${y},1)">True</button><button class="btn no" ${y ? '' : 'data-step'} onclick="tfAns(this,${y},0)">False</button></div>`).join('')}</div>` });
 // 23–24
 add({ t: 'Chant', html: () => `${lab('Chant')}<h1>Read. Slow… then fast!</h1><div class="chant" id="ch3">Run, run, run in the sun!<br>Get a cup, get a nut!</div>${chantBtns('ch3')}` });
 add({ t: 'Now I can', html: () => `${lab('✔ Mission complete', 'ok')}<h1>Now I can…</h1>
@@ -338,8 +341,8 @@ X.push({ t: 'Missing letter', html: () => `${lab('⭐ Extra', 'x')}<h1>What's mi
 X.push({ t: 'Word search', html: () => `${lab('⭐ Extra', 'x')}<h1>Find 5 words!</h1><div class="row" style="gap:30px"><div class="ws" id="ws"></div><div class="word" style="font-size:28px;line-height:1.5" id="wsl">cat<br>sun<br>red<br>cup<br>pen</div></div><div class="fb" id="wsf"></div>`, after: () => wsInit() });
 
 function hearAns(b, y, a, w) { b.closest('.tile').querySelector('.fb').innerHTML = y === a ? `<span class="good">✔ ${w}</span>` : `<span class="bad">✘ ${w}</span>`; }
-function tfAns(b, y, a) { b.parentElement.querySelectorAll('button').forEach(x => x.style.opacity = .35); b.style.opacity = 1; b.textContent = (y === a ? '✔ ' : '✘ ') + b.textContent.replace(/^[✔✘] /, ''); }
-function rfAns(a) { if (rfN >= RF.length) return; const [w, y] = RF[rfN]; if (a === y) rfOk++; document.getElementById('rff').innerHTML = (a === y ? '<span class="good">✔ ' : '<span class="bad">✘ ') + w + (y ? ' — real' : ' — fake') + '</span>'; rfN++; setTimeout(() => { if (rfN < RF.length) document.getElementById('rf').textContent = RF[rfN][0]; else { document.getElementById('rf').textContent = '🏁'; document.getElementById('rff').innerHTML = `<span class="good">${rfOk} / ${RF.length}</span>`; } }, 900); }
+function tfAns(b, y, a) { b.parentElement.querySelectorAll('button').forEach(x => x.classList.add('stepped')); b.parentElement.querySelectorAll('button').forEach(x => x.style.opacity = .35); b.style.opacity = 1; b.textContent = (y === a ? '✔ ' : '✘ ') + b.textContent.replace(/^[✔✘] /, ''); }
+function rfAns(a) { if (rfN >= RF.length || window.rfBusy) return; window.rfBusy = true; if (rfN === RF.length - 1) document.getElementById('rfa').disabled = true; const [w, y] = RF[rfN]; if (a === y) rfOk++; document.getElementById('rff').innerHTML = (a === y ? '<span class="good">✔ ' : '<span class="bad">✘ ') + w + (y ? ' — real' : ' — fake') + '</span>'; rfN++; setTimeout(() => { window.rfBusy = false; if (rfN < RF.length) document.getElementById('rf').textContent = RF[rfN][0]; else { document.getElementById('rf').textContent = '🏁'; document.getElementById('rfa').disabled = true; document.getElementById('rfa').style.visibility = 'hidden'; document.getElementById('rff').innerHTML = `<span class="good">${rfOk} / ${RF.length}</span>`; } }, 900); }
 function mlAns(b, o, a, w) { const row = b.closest('.tf'); if (o === a) { row.querySelector('.word').textContent = w; say(w); row.querySelectorAll('button').forEach(x => x.disabled = true); b.style.background = 'var(--ok-s)'; } else b.style.background = 'var(--red-s)'; }
 function wsInit() { const G = ['catpo', 'mupen', 'cupso', 'sunig', 'redmt']; const el = document.getElementById('ws'); el.style.gridTemplateColumns = 'repeat(5,52px)'; let first = null, found = new Set();
  el.innerHTML = G.map((r, y) => [...r].map((c, x) => `<button data-x="${x}" data-y="${y}">${c}</button>`).join('')).join('');
@@ -376,12 +379,15 @@ function go(n) {
  const L = list(); i = Math.max(0, Math.min(L.length - 1, n)); const s = L[i];
  opened = new Set(OLD); const si = S.indexOf(s); if (extra) NEW.forEach(l => opened.add(l)); else S.forEach((x, k) => { if (x.newl && k < si) opened.add(x.newl); });
  const sc = document.getElementById('scr'); sc.style.animation = 'none'; sc.offsetHeight; sc.style.animation = ''; sc.innerHTML = `<div id="fit">${s.html()}</div>` + (s.t === 'Mission' ? '<div class="stamp top">TOP SECRET</div>' : ''); if (s.after) s.after(); fit();
- document.getElementById('dots').innerHTML = L.map((x, k) => `<i class="${k === i ? 'on' : ''} ${x.plus ? 'p' : ''}" title="${x.t}"></i>`).join('');
+ document.getElementById('dots').innerHTML = L.map((x, k) => `<i onclick="go(${k})" class="${k === i ? 'on' : ''} ${x.plus ? 'p' : ''}" title="${x.t}"></i>`).join('');
  document.getElementById('prev').style.visibility = i ? 'visible' : 'hidden';
- document.getElementById('next').textContent = i === L.length - 1 ? (extra ? '← Back' : '🏁 Finish') : 'Next →';
+ document.getElementById('next').textContent = i === L.length - 1 ? (extra ? '← Back' : '🏁 Finish') : 'Next';
+ document.getElementById('fwd').style.visibility = i < L.length - 1 ? 'visible' : 'hidden';
  renderKey(); sc.scrollTop = 0;
 }
 document.getElementById('prev').onclick = () => go(i - 1);
+// Стрелки по краям — на соседнее задание сразу, Next посередине — следующее действие на экране (Анна 03.12.2026)
+document.getElementById('fwd').onclick = () => go(i + 1);
 // Next сначала делает то, что на экране ждёт нажатия преподавателя (решение Анны 02.12.2026):
 // шаги — элементы с data-step по порядку (число — очередь, «r» — кнопка «следующее слово»,
 // жмётся сколько угодно). Нажатое вручную помечается .stepped, и Next его уже не повторит.
