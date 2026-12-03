@@ -129,6 +129,18 @@ main{padding:2px 18px 6px}.card{padding:22px 40px 22px}
 .keybar{padding:6px 12px;gap:5px;border-radius:22px;margin-bottom:6px}.k{width:46px}.k img{width:34px;height:34px}.k b{font-size:15px;line-height:18px}.k.off .q{width:34px;height:34px;line-height:34px;font-size:17px}.bot{padding:4px 18px 10px}
 .dots{gap:7px}.dots i{width:12px;height:12px}
 .nb{width:58px;height:58px;font-size:26px}.nb.go{font-size:21px;padding:0 34px}
+/* New code — сейф с замком (Анна: «25 ок», 03.12.2026), цвета урока */
+.nc2{display:flex;gap:28px;justify-content:center;align-items:stretch;cursor:pointer}
+.nc-pic{width:300px;padding:26px;display:grid;place-items:center}.nc2 .sym{width:230px;height:230px}
+.nc-safe{width:400px;min-height:300px;border-radius:28px;background:linear-gradient(150deg,#1F3352,#36507A);box-shadow:inset 0 0 0 6px rgba(192,138,46,.55),0 14px 30px rgba(31,51,82,.3);color:#fff;display:grid;place-items:center;box-shadow:var(--sh);transition:background .5s;border:3px solid transparent;position:relative;overflow:hidden}
+.nc-lock{display:grid;place-items:center}.nc-lock .lk{font-size:92px;animation:wig 1.8s ease-in-out infinite}.nc-lock .qq{font:800 64px Lexend;opacity:.55;margin-top:-6px}
+@keyframes wig{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-12deg)}84%{transform:rotate(10deg)}92%{transform:rotate(-6deg)}}
+.nc-op{display:none;text-align:center;padding:16px}
+.nc2.open .nc-safe{background:#FAF8FE;border-color:var(--line);color:var(--ink)}.nc2.open .nc-lock{display:none}.nc2.open .nc-op{display:block;animation:pop .5s ease}
+.nc-big{font:800 clamp(70px,8vw,104px)/1 Lexend;color:var(--pur)}.nc-big span{margin-left:.12em}
+.nc-say{font-size:20px;font-weight:700;margin:8px 0 2px}
+/* Blending: место под картинку — сбоку, с «?», а не пустая полоса снизу (03.12.2026) */
+.blp{width:200px;height:200px;flex:none;border:3px dashed var(--line);border-radius:20px;display:grid;place-items:center;font:800 70px Lexend;color:#C9BBA3}.blp.on{border-color:transparent}
 </style>
 </head>
 <body>
@@ -211,12 +223,24 @@ add({ t: 'Speed run', plus: true, html: () => `${lab('+ Speed run', 'plus')}<h1>
 add({ t: 'Homework', html: () => `${lab('Homework')}<h1>Homework check ✔</h1><div class="row"><div style="font-size:120px">📝</div></div>` });
 // 6–10 new code
 NEW.forEach((l, n) => add({ t: 'New code · ' + l, newl: l, html: () => `${lab(`New code · ${n + 1} / 5`)}<h1>Tap to unlock!</h1>
- <div class="row newcode" id="nc" data-step style="gap:34px;cursor:pointer">
-  <div class="tile" style="width:280px;padding:22px"><div class="sym" id="sym" style="width:210px;height:210px">${glyph(l, 210)}</div><div class="big reveal" style="margin-top:10px">${l.toUpperCase()} ${l}</div></div>
-  <div class="reveal" style="text-align:center"><div style="font-size:22px;font-weight:700;margin-bottom:8px">Big <b>${l.toUpperCase()}</b>, small <b>${l}</b>. Sound <b>/${ANCHOR[l][2]}/</b>.</div>
-   <div class="word" style="margin-top:6px;font-size:clamp(44px,6vw,72px)"><span style="color:var(--red)">${ANCHOR[l][0][0]}</span>${ANCHOR[l][0].slice(1)}</div>
-   <button class="btn soft" style="margin-top:10px" onclick="event.stopPropagation();sound('${l}')">🔊 /${ANCHOR[l][2]}/</button></div>
- </div>`, after: () => { const nc = document.getElementById('nc'); nc.onclick = () => { if (nc.classList.contains('open')) return; nc.classList.add('open'); document.getElementById('sym').classList.add('unlock'); sound(l); opened.add(l); renderKey([l]); }; } }));
+ <div class="nc2" id="nc" data-step>
+  <div class="tile nc-pic"><div class="sym" id="sym">${glyph(l, 230)}</div></div>
+  <div class="nc-safe"><div class="nc-lock"><div class="lk">🔒</div><div class="qq">?</div></div>
+   <div class="nc-op"><div class="nc-big">${l.toUpperCase()}<span>${l}</span></div>
+    <div class="nc-say">Big <b>${l.toUpperCase()}</b>, small <b>${l}</b>. Sound <b>/${ANCHOR[l][2]}/</b>.</div>
+    <div class="word" style="font-size:clamp(40px,4.6vw,60px)"><span style="color:var(--red)">${ANCHOR[l][0][0]}</span>${ANCHOR[l][0].slice(1)}</div>
+    <button class="btn soft" style="margin-top:8px" onclick="event.stopPropagation();sound('${l}')">🔊 /${ANCHOR[l][2]}/</button></div></div>
+ </div>`, after: () => { const nc = document.getElementById('nc'); nc.onclick = () => { if (nc.classList.contains('open')) return; nc.classList.add('open'); document.getElementById('sym').classList.add('unlock'); sound(l); opened.add(l); flyToKey(l); }; } }));
+// Значок буквы перелетает на своё место в ключе внизу (Анна, 02.12.2026).
+function flyToKey(l) {
+ const src = document.querySelector('#sym img'), slot = document.getElementById('key').children[ALPHA.indexOf(l)];
+ if (!src || !slot) { renderKey([l]); return; }
+ const a = src.getBoundingClientRect(), b = slot.getBoundingClientRect(), c = src.cloneNode();
+ Object.assign(c.style, { position: 'fixed', left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px', zIndex: 50, transition: 'all .9s cubic-bezier(.5,-0.2,.3,1)', pointerEvents: 'none' });
+ document.body.appendChild(c);
+ setTimeout(() => Object.assign(c.style, { left: (b.left + b.width / 2 - 17) + 'px', top: (b.top + 4) + 'px', width: '34px', height: '34px', opacity: .9 }), 350);
+ setTimeout(() => { c.remove(); renderKey([l]); }, 1300);
+}
 // 11
 add({ t: 'Hear it', html: () => { const W = [['pen', 1], ['pin', 0], ['ten', 1], ['tan', 0], ['net', 1], ['nut', 0]];
   return `${lab('Hear it')}<h1>Catch the sound /e/!</h1>
@@ -238,10 +262,11 @@ copyScreen('Copy', false, ['cat', 'red'], 'cp');
 copyScreen('Copy more', true, ['sun', 'kid', 'pen'], 'cm');
 const BW = ['cat', 'KID', 'pen', 'TEN', 'sun', 'CUP', 'red', 'RUN'];
 add({ t: 'Blending', html: () => `${lab('Blending')}<h1>Tap. Blend. Read.</h1>
- <div class="tile" style="max-width:620px;margin:0 auto;padding:22px"><div class="row" id="bl"></div><div id="blp" style="min-height:190px;margin-top:10px;display:grid;place-items:center"></div>
- <div class="row"><button class="btn ok" id="blr" data-step>✔ I can read it!</button><button class="btn soft" id="bln" data-step="r">Next word →</button></div><div class="fb" id="blc"></div></div>`,
- after: () => { let n = 0; const show = () => { document.getElementById('bl').innerHTML = [...BW[n]].map(l => `<button class="sbtn" data-step onclick="this.classList.add('hit');sound('${l.toLowerCase()}')">${l}</button>`).join(''); document.getElementById('blp').innerHTML = ''; document.getElementById('blr').classList.remove('stepped'); document.getElementById('blc').textContent = `${n + 1} / ${BW.length}`; };
-  document.getElementById('blr').onclick = () => { document.getElementById('blp').innerHTML = pic(BW[n].toLowerCase(), 'max-width:180px'); say(BW[n].toLowerCase()); };
+ <div class="tile" style="max-width:860px;margin:0 auto;padding:24px 28px;display:flex;gap:28px;align-items:center;justify-content:center">
+  <div><div class="row" id="bl"></div><div class="row" style="margin-top:18px"><button class="btn ok" id="blr" data-step>✔ I can read it!</button><button class="btn soft" id="bln" data-step="r">Next word →</button></div><div class="fb" id="blc"></div></div>
+  <div id="blp" class="blp"></div></div>`,
+ after: () => { let n = 0; const show = () => { document.getElementById('bl').innerHTML = [...BW[n]].map(l => `<button class="sbtn" data-step onclick="this.classList.add('hit');sound('${l.toLowerCase()}')">${l}</button>`).join(''); document.getElementById('blp').innerHTML = '?'; document.getElementById('blp').classList.remove('on'); document.getElementById('blr').classList.remove('stepped'); document.getElementById('blc').textContent = `${n + 1} / ${BW.length}`; };
+  document.getElementById('blr').onclick = () => { const bp = document.getElementById('blp'); bp.classList.add('on'); bp.innerHTML = pic(BW[n].toLowerCase(), 'max-width:180px'); say(BW[n].toLowerCase()); };
   document.getElementById('bln').onclick = () => { if (n === BW.length - 1) { go(i + 1); return; } n++; show(); if (n === BW.length - 1) document.getElementById('bln').textContent = '✔ Done →'; }; show(); } });
 const CH = ['rat', 'cat', 'cut', 'cup', 'pup', 'pop', 'pot', 'pet', 'pen', 'ten'];
 add({ t: 'Word chain', html: () => `${lab('Word chain')}<h1>Change one letter. Read!</h1>
