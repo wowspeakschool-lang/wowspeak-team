@@ -224,7 +224,7 @@ add({ t: 'Hear it', html: () => { const W = [['pen', 1], ['pin', 0], ['ten', 1],
   <div class="row" style="margin-top:10px;gap:8px"><button class="btn ok" style="padding:10px 14px" onclick="hearAns(this,${y},1,'${w}')">✔</button><button class="btn no" style="padding:10px 14px" onclick="hearAns(this,${y},0,'${w}')">✘</button></div><div class="fb"></div></div>`).join('')}</div>`; } });
 // 12
 add({ t: 'Write it', html: () => `${lab('Write it')}<h1>Look. Write.</h1>
- <div class="row" style="gap:12px">${NEW.map(l => `<div class="tile" style="padding:6px;width:min(220px,18.5%)"><img src="https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/reading10/write/${l}.svg" alt="" style="width:100%;border-radius:10px"></div>`).join('')}</div>` });
+ <div class="row" style="gap:12px">${NEW.map(l => `<div class="tile" style="padding:6px;width:min(220px,18.5%)"><img src="https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/reading10/write2/${l}.svg" alt="" style="width:100%;border-radius:10px"></div>`).join('')}</div>` });
 // 13
 // Copy: по одному слову (решение Анны 02.12.2026): прочитал → написал → нажал → следующее.
 const copyScreen = (t, plus, words, id) => add({ t, plus, html: () => `${lab(plus ? '+ Write it' : 'Write it', plus ? 'plus' : '')}<h1>Read. Write.</h1>
@@ -386,7 +386,7 @@ go(0);
 setTimeout(() => {
  const L = [...'satpinmdogckeur'].map(l => CIP + l + '.webp')
   .concat(['scene_cup', 'cat', 'kid', 'egg', 'umbrella', 'red_paint', 'pen', 'ten', 'sun', 'cup', 'run', 'rat', 'kit', 'sam_surprised', 'sam_stand', 'dan_stand', 'sam_wave', 'dan_wave'].map(f => IMG + f + '.webp'))
-  .concat([...'ckeur'].map(l => 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/reading10/write/' + l + '.svg'));
+  .concat([...'ckeur'].map(l => 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/reading10/write2/' + l + '.svg'));
  window._pre = L.map(u => { const im = new Image(); im.src = u; return im; });
 }, 300);
 </script>
