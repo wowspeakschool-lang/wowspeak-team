@@ -768,7 +768,7 @@ SETUP.windows=()=>{const s=stageBg($("winStage"),"street_closed");s.classList.re
     if(cnt===1)box.firstChild.style.height="78%",box.firstChild.style.maxWidth="90%";s.appendChild(box);
     const hit=el("div","win-hit");hit.style.left=(x-WIN_W/2-1.5)+"%";hit.style.top=(WIN_T-4)+"%";hit.style.width=(WIN_W+3)+"%";hit.style.height=(WIN_B-WIN_T+6)+"%";
     hit.onclick=()=>{if(hit.dataset.open)return;hit.dataset.open=1;tone(300,.12,"triangle",.1,180);op.style.opacity=1;
-      later(()=>{box.style.transition="opacity .5s";box.style.opacity=1;sReveal();if(!ADV)say(w);},450);n++;setDots(5,n);if(n>=5)later(markStepDone,900);};
+      later(()=>{box.style.transition="opacity .5s";box.style.opacity=1;sReveal();},450);   /* no voice: the child names what is in the window */n++;setDots(5,n);if(n>=5)later(markStepDone,900);};
     s.appendChild(hit);});
   roundNext=()=>{const h=[...s.querySelectorAll(".win-hit")].find(x=>!x.dataset.open);if(h)h.click();};};
 
@@ -1008,11 +1008,12 @@ function hkShoot(pts){hk.busy=true;pts=pts.map(q=>q.slice());
   const lp=pts[pts.length-1];const far=Math.abs(lp[0]-hk.gx)>32;hk.saves=hk.saves||0;
   const save=!far&&hk.got<5&&hk.saves<2&&Math.random()<0.2;
   const gk0=hk.gkc==null?hk.gx:hk.gkc;const side=gk0>hk.gx?-1:gk0<hk.gx?1:(Math.random()<.5?-1:1);
-  hk.gkFrom=gk0;hk.gkTo=hk.gx-side*4;hk.shotT=performance.now();   /* the goalie guesses wrong and dives the other way */
-  if(!far){lp[0]=save?hk.gx+(Math.random()*2-1)*HK_GW*0.15:hk.gx+side*HK_GW*0.36;}
-  if(save){hk.saves++;hk.saveX=lp[0];const a=pts[pts.length-2];const f=(a[1]-(HK_LINE+6))/(a[1]-lp[1]);lp[0]=a[0]+(lp[0]-a[0])*f;lp[1]=HK_LINE+6;}
+  hk.gkFrom=gk0;hk.gkTo=hk.gx-side*4.6;hk.shotT=performance.now();   /* the goalie guesses wrong and dives the other way */
+  if(!far){lp[0]=save?hk.gx+(Math.random()*2-1)*HK_GW*0.15:hk.gx+side*HK_GW*0.19;}
+  if(save){hk.saves++;const a=pts[pts.length-2];const f=(a[1]-(HK_LINE+6))/(a[1]-lp[1]);lp[0]=a[0]+(lp[0]-a[0])*f;lp[1]=HK_LINE+6;hk.saveX=lp[0];}   /* the goalie meets the puck where it stops */
   hk.planned=far?"miss":save?"save":"goal";
-  if(hk.planned==="goal")pts.push([lp[0],HK_LINE-3]);hk.line.setAttribute("points","");const pk=hk.puck;pk.style.transition="none";tone(900,.06,"square",.08);
+  /* a goal flies on through the mouth, deep into the net (between the posts) */
+  if(hk.planned==="goal"){const a=pts[pts.length-2];const k=6/Math.max(1,a[1]-lp[1]);let ex=lp[0]+(lp[0]-a[0])*k;ex=Math.max(hk.gx-HK_GW*0.3,Math.min(hk.gx+HK_GW*0.3,ex));pts.push([ex,HK_LINE-6]);}hk.line.setAttribute("points","");const pk=hk.puck;pk.style.transition="none";tone(900,.06,"square",.08);
   let seg=0,t=0;const SPEED=0.75;let last=performance.now();const sp=hk.spots[hk.cur];
   const end=res=>{if(res==="goal"){sRight();const g=el("div","goal-txt");g.textContent="GOAL!";hk.s.appendChild(g);g.animate([{transform:"translate(-50%,-50%) scale(.3)"},{transform:"translate(-50%,-50%) scale(1.2)"},{transform:"translate(-50%,-50%) scale(1)"}],{duration:500});
       sparks(hk.s,hk.gx,HK_LINE-6,14);sp.d.classList.add("done");hk.got++;setDots(6,hk.got);
