@@ -64,6 +64,8 @@ h1{font-family:Lexend;font-weight:800;font-size:clamp(26px,3.2vw,40px);line-heig
 .fb{min-height:30px;font-family:Lexend;font-weight:800;text-align:center;margin-top:10px;font-size:18px}
 .good{color:var(--ok)}.bad{color:var(--red)}
 .tf{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;margin:10px 0;font-size:24px;font-weight:700}
+/* True or false: текст истории слева, утверждения справа (Анна 09.12.2026: по памяти тяжело) */
+.tfwrap{display:flex;gap:40px;align-items:center;justify-content:center;width:100%;max-width:1180px;margin:0 auto}.tfstory{flex:0 0 auto;white-space:nowrap;background:#FFFDF6;border:2px solid #EFE3C8;border-radius:18px;padding:16px 20px;font-size:clamp(18px,2vw,26px);text-align:left}.tfq{flex:1}
 .ws{display:grid;gap:6px;justify-content:center}
 .ws button{width:52px;height:52px;border-radius:14px;background:#FAF8FE;border:2px solid var(--line);font-family:Lexend;font-weight:800;font-size:24px}
 .ws button.sel{background:var(--or-s);border-color:var(--or)}.ws button.found{background:var(--ok-s);border-color:var(--ok)}
@@ -189,7 +191,8 @@ function say(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisU
 const pic = (w, st = '') => `<img class="pic" style="${st}" src="${IMG}${PIC[w] || w}.webp" alt="" onerror="this.outerHTML='<div class=&quot;ph&quot;>🖼️</div>'">`;
 const lab = (t, c = '') => `<span class="lab ${c}">${t}</span>`;
 function beat(id, ms) { const el = document.getElementById(id); if (!el.dataset.w) { el.innerHTML = el.innerHTML.split('<br>').map(l => l.split(' ').map(w => `<span>${w}</span>`).join(' ')).join('<br>'); el.dataset.w = 1; } const sp = [...el.querySelectorAll('span')]; let k = 0; clearInterval(window._bt); window._bt = setInterval(() => { sp.forEach(s => s.classList.remove('hl')); if (k >= sp.length) { clearInterval(window._bt); return; } sp[k++].classList.add('hl'); }, ms); }
-const chantBtns = id => `<div class="row" style="margin-top:18px"><button class="btn soft" data-step onclick="beat('${id}',650)">🐢 Slow</button><button class="btn or" data-step onclick="beat('${id}',330)">⚡ Fast</button></div>`;
+// 🐢/⚡ с подсветкой слов убраны (Анна 09.12.2026): сначала медленно, потом быстро — без караоке
+const chantBtns = id => '';
 
 const S = [], add = o => S.push(o);
 // 1
@@ -214,14 +217,16 @@ add({ t: 'Chant', html: () => `${lab('Chant')}<h1>Read. Slow… then fast!</h1>
 const SR = ['sat', 'PIN', 'dog', 'MAP', 'top', 'DIG', 'tap', 'SIT', 'mop', 'PAN', 'nod', 'PIG', 'man', 'TIN', 'dot', 'GAP', 'sad', 'POT'];
 add({ t: 'Speed run', plus: true, html: () => `${lab('+ Speed run', 'plus')}<h1>Read fast!</h1>
  <div class="tile" style="max-width:520px;margin:0 auto;padding:24px"><div class="big" id="sr" style="min-height:120px">⏱</div><div class="timer" id="srt">0.0 s</div>
- <div class="row" style="margin-top:14px"><button class="btn" id="srb" data-step="r">Start</button></div><div class="fb" id="srf"></div></div>`,
- after: () => { let n = -1, t0; const b = document.getElementById('srb'), w = document.getElementById('sr'), tt = document.getElementById('srt'), f = document.getElementById('srf');
+ <div class="row" style="margin-top:14px"><button class="btn" id="srb" data-step="r">Start</button></div><div class="fb" id="srf"></div></div>
+ <div class="row" style="margin-top:34px"><button class="btn soft" id="sra" style="display:none;font-size:18px;padding:10px 20px">↺ Again</button></div>`,
+ after: () => { let n = -1, t0; const b = document.getElementById('srb'), w = document.getElementById('sr'), tt = document.getElementById('srt'), f = document.getElementById('srf'), ag = document.getElementById('sra');
   let best = null; try { best = +localStorage.getItem('rc10_best_u3') || null; } catch (e) {} if (best) f.textContent = '🏆 Best: ' + best.toFixed(1) + ' s';
   b.onclick = () => { if (n < 0) { b.dataset.step = 'r'; t0 = Date.now(); window._tm = setInterval(() => tt.textContent = ((Date.now() - t0) / 1000).toFixed(1) + ' s', 100); b.textContent = 'Next'; }
    n++; if (n < SR.length) { w.textContent = SR[n]; return; }
    clearInterval(window._tm); const sec = (Date.now() - t0) / 1000; w.textContent = '🏁';
    if (!best || sec < best) { best = sec; try { localStorage.setItem('rc10_best_u3', sec); } catch (e) {} f.innerHTML = `<span class="good">🏆 New record: ${sec.toFixed(1)} s!</span>`; } else f.textContent = `${sec.toFixed(1)} s · best ${best.toFixed(1)} s`;
-   b.textContent = 'Again'; b.removeAttribute('data-step'); n = -1; }; } });
+   b.style.display = 'none'; ag.style.display = ''; n = -1; };
+  ag.onclick = () => { ag.style.display = 'none'; b.style.display = ''; b.textContent = 'Start'; b.dataset.step = 'r'; w.textContent = '⏱'; tt.textContent = '0.0 s'; }; } });
 // 5
 add({ t: 'Homework', html: () => `${lab('Homework')}<h1>Homework check ✔</h1><div class="row"><div style="font-size:120px">📝</div></div>` });
 // 6–10 new code
@@ -314,8 +319,8 @@ add({ t: 'Decode', html: () => `${lab('🔐 Decode')}<h1>Tap the new code. Read!
 add({ t: 'Story', html: () => `${lab('Story')}<h1>Read the story.</h1>
  <div class="row" style="gap:28px;align-items:center"><img src="${IMG}scene_cup.webp" alt="" style="width:min(420px,100%);border-radius:22px;box-shadow:var(--sh)">
  <div class="story" style="flex:1;min-width:280px">“Run! Get the red cup!” said Sam.<br>The red cup sits on a mat.<br>Dan gets it. In the cup — a map!<br>Sam and Dan run.</div></div>` });
-add({ t: 'True or false?', html: () => `${lab('Story')}<h1>True or false?</h1><div style="max-width:760px;margin:0 auto">
- ${[['The cup is red.', 1], ['The cup sits on a pen.', 0], ['In the cup — a map.', 1]].map(([q, y]) => `<div class="tf"><span>${q}</span><button class="btn ok" ${y ? 'data-step' : ''} onclick="tfAns(this,${y},1)">True</button><button class="btn no" ${y ? '' : 'data-step'} onclick="tfAns(this,${y},0)">False</button></div>`).join('')}</div>` });
+add({ t: 'True or false?', html: () => `${lab('Story')}<h1>True or false?</h1><div class="tfwrap"><div class="story tfstory">“Run! Get the red cup!” said Sam.<br>The red cup sits on a mat.<br>Dan gets it. In the cup — a map!<br>Sam and Dan run.</div><div class="tfq">
+ ${[['The cup is red.', 1], ['The cup sits on a pen.', 0], ['In the cup — a map.', 1]].map(([q, y]) => `<div class="tf"><span>${q}</span><button class="btn ok" ${y ? 'data-step' : ''} onclick="tfAns(this,${y},1)">True</button><button class="btn no" ${y ? '' : 'data-step'} onclick="tfAns(this,${y},0)">False</button></div>`).join('')}</div></div>` });
 // 23–24
 add({ t: 'Chant', html: () => `${lab('Chant')}<h1>Read. Slow… then fast!</h1><div class="chant" id="ch3">Run, run, run in the sun!<br>Get a cup, get a nut!</div>${chantBtns('ch3')}` });
 add({ t: 'Now I can', html: () => `${lab('✔ Mission complete', 'ok')}<h1>Now I can…</h1>

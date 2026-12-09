@@ -64,6 +64,8 @@ h1{font-family:Lexend;font-weight:800;font-size:clamp(26px,3.2vw,40px);line-heig
 .fb{min-height:30px;font-family:Lexend;font-weight:800;text-align:center;margin-top:10px;font-size:18px}
 .good{color:var(--ok)}.bad{color:var(--red)}
 .tf{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;margin:10px 0;font-size:24px;font-weight:700}
+/* True or false: текст истории слева, утверждения справа (Анна 09.12.2026: по памяти тяжело) */
+.tfwrap{display:flex;gap:40px;align-items:center;justify-content:center;width:100%;max-width:1180px;margin:0 auto}.tfstory{flex:0 0 auto;white-space:nowrap;background:#FFFDF6;border:2px solid #EFE3C8;border-radius:18px;padding:16px 20px;font-size:clamp(18px,2vw,26px);text-align:left}.tfq{flex:1}
 .ws{display:grid;gap:6px;justify-content:center}
 .ws button{width:52px;height:52px;border-radius:14px;background:#FAF8FE;border:2px solid var(--line);font-family:Lexend;font-weight:800;font-size:24px}
 .ws button.sel{background:var(--or-s);border-color:var(--or)}.ws button.found{background:var(--ok-s);border-color:var(--ok)}
@@ -192,7 +194,9 @@ const img = (p, st = '') => `<img class="pic" style="${st}" src="${MED}${p}.webp
 const pic = (w, st = '') => PIC[w] ? img(PIC[w], 'max-height:200px;object-fit:contain;' + st) : `<div class="word" style="font-size:clamp(56px,7vw,92px);color:var(--pur-d);padding:20px 0">${w}</div>`;
 const lab = (t, c = '') => `<span class="lab ${c}">${t}</span>`;
 function beat(id, ms) { const el = document.getElementById(id); if (!el.dataset.w) { el.innerHTML = el.innerHTML.split('<br>').map(l => l.split(' ').map(w => `<span>${w}</span>`).join(' ')).join('<br>'); el.dataset.w = 1; } const sp = [...el.querySelectorAll('span')]; let k = 0; clearInterval(window._bt); window._bt = setInterval(() => { sp.forEach(s => s.classList.remove('hl')); if (k >= sp.length) { clearInterval(window._bt); return; } sp[k++].classList.add('hl'); }, ms); }
-const chantBtns = id => `<div class="row" style="margin-top:18px"><button class="btn soft" data-step onclick="beat('${id}',650)">🐢 Slow</button><button class="btn or" data-step onclick="beat('${id}',330)">⚡ Fast</button></div>`;
+// 🐢/⚡ с подсветкой слов убраны (Анна 09.12.2026): сначала медленно, потом быстро — без караоке
+const chantBtns = id => '';
+const allPic = ws => ws.every(w => PIC[w.toLowerCase()]); // картинки у всех слов задания или ни у одного (Анна 09.12.2026)
 const tw = t => t.split(' ').map(w => TRICKY.includes(w.toLowerCase().replace(/[^a-z]/g, '')) ? `<b style="color:var(--pur-d)">${w}</b>` : w).join(' ');
 const SD = h => `<div style="display:flex;justify-content:center;gap:4px"><img src="${IMG}sam_stand.webp" alt="" style="height:${h}px"><img src="${IMG}dan_stand.webp" alt="" style="height:${h}px"></div>`;
 
@@ -223,14 +227,16 @@ if (D.n === 1) {
  const SR = D.speed;
  add({ t: 'Speed run', plus: true, html: () => `${lab('+ Speed run', 'plus')}<h1>Read fast!</h1>
  <div class="tile" style="max-width:520px;margin:0 auto;padding:24px"><div class="big" id="sr" style="min-height:120px">⏱</div><div class="timer" id="srt">0.0 s</div>
- <div class="row" style="margin-top:14px"><button class="btn" id="srb" data-step="r">Start</button></div><div class="fb" id="srf"></div></div>`,
- after: () => { let n = -1, t0; const b = document.getElementById('srb'), w = document.getElementById('sr'), tt = document.getElementById('srt'), f = document.getElementById('srf');
+ <div class="row" style="margin-top:14px"><button class="btn" id="srb" data-step="r">Start</button></div><div class="fb" id="srf"></div></div>
+ <div class="row" style="margin-top:34px"><button class="btn soft" id="sra" style="display:none;font-size:18px;padding:10px 20px">↺ Again</button></div>`,
+ after: () => { let n = -1, t0; const b = document.getElementById('srb'), w = document.getElementById('sr'), tt = document.getElementById('srt'), f = document.getElementById('srf'), ag = document.getElementById('sra');
   let best = null; try { best = +localStorage.getItem('rc10_best_u' + D.n) || null; } catch (e) {} if (best) f.textContent = '🏆 Best: ' + best.toFixed(1) + ' s';
   b.onclick = () => { if (n < 0) { b.dataset.step = 'r'; t0 = Date.now(); window._tm = setInterval(() => tt.textContent = ((Date.now() - t0) / 1000).toFixed(1) + ' s', 100); b.textContent = 'Next'; }
    n++; if (n < SR.length) { w.textContent = SR[n]; return; }
    clearInterval(window._tm); const sec = (Date.now() - t0) / 1000; w.textContent = '🏁';
    if (!best || sec < best) { best = sec; try { localStorage.setItem('rc10_best_u' + D.n, sec); } catch (e) {} f.innerHTML = `<span class="good">🏆 New record: ${sec.toFixed(1)} s!</span>`; } else f.textContent = `${sec.toFixed(1)} s · best ${best.toFixed(1)} s`;
-   b.textContent = 'Again'; b.removeAttribute('data-step'); n = -1; }; } });
+   b.style.display = 'none'; ag.style.display = ''; n = -1; };
+  ag.onclick = () => { ag.style.display = 'none'; b.style.display = ''; b.textContent = 'Start'; b.dataset.step = 'r'; w.textContent = '⏱'; tt.textContent = '0.0 s'; }; } });
  add({ t: 'Homework', html: () => `${lab('Homework')}<h1>Homework check ✔</h1><div class="row"><div style="font-size:120px">📝</div></div>` });
 }
 NEW.forEach((l, n) => add({ t: 'New code · ' + l, newl: l, html: () => `${lab(`New code · ${n + 1} / 5`)}<h1>Tap to unlock!</h1>
@@ -260,9 +266,9 @@ add({ t: 'Write it', html: () => `${lab('Write it')}<h1>Look. Write.</h1>
 const copyScreen = (t, plus, words, id) => add({ t, plus, html: () => `${lab(plus ? '+ Write it' : 'Write it', plus ? 'plus' : '')}<h1>Read. Write.</h1>
  <div class="tile" id="${id}" data-step style="max-width:420px;margin:0 auto;padding:22px;cursor:pointer"><div class="word" id="${id}w" style="font-size:clamp(56px,7vw,92px)"></div><div id="${id}p" style="min-height:170px;margin-top:8px;display:grid;place-items:center"><span class="fb">Tap to check</span></div></div>
  <div class="row"><button class="btn soft" id="${id}n" data-step="r">Next word →</button></div><div class="fb" id="${id}c"></div>`,
- after: () => { let n = 0; const $ = k => document.getElementById(id + k);
+ after: () => { let n = 0; const $ = k => document.getElementById(id + k), usePic = allPic(words);
   const show = () => { $('w').textContent = words[n]; $('p').innerHTML = '<span class="fb">Tap to check</span>'; document.getElementById(id).classList.remove('stepped'); $('c').textContent = `${n + 1} / ${words.length}`; if (n === words.length - 1) $('n').textContent = '✔ Done →'; };
-  document.getElementById(id).onclick = () => { $('p').innerHTML = PIC[words[n].toLowerCase()] ? pic(words[n].toLowerCase(), 'max-width:170px') : '<span class="good" style="font-size:40px">✔</span>'; say(words[n].toLowerCase()); };
+  document.getElementById(id).onclick = () => { $('p').innerHTML = usePic ? pic(words[n].toLowerCase(), 'max-width:170px') : '<span class="good" style="font-size:40px">✔</span>'; say(words[n].toLowerCase()); };
   $('n').onclick = () => { if (n === words.length - 1) { go(i + 1); return; } n++; show(); }; show(); } });
 copyScreen('Copy', false, D.copy, 'cp');
 copyScreen('Copy more', true, D.copyMore, 'cm');
@@ -272,7 +278,7 @@ add({ t: 'Blending', html: () => `${lab('Blending')}<h1>Tap. Blend. Read.</h1>
   <div><div class="row" id="bl"></div><div class="row" style="margin-top:18px"><button class="btn ok" id="blr" data-step>✔ I can read it!</button><button class="btn soft" id="bln" data-step="r">Next word →</button></div><div class="fb" id="blc"></div></div>
   <div id="blp" class="blp"></div></div>`,
  after: () => { let n = 0; const show = () => { document.getElementById('bl').innerHTML = [...BW[n]].map(l => `<button class="sbtn" data-step onclick="this.classList.add('hit');sound('${l.toLowerCase()}')">${l}</button>`).join(''); document.getElementById('blp').innerHTML = '?'; document.getElementById('blp').classList.remove('on'); document.getElementById('blr').classList.remove('stepped'); document.getElementById('blc').textContent = `${n + 1} / ${BW.length}`; };
-  document.getElementById('blr').onclick = () => { const bp = document.getElementById('blp'), w = BW[n].toLowerCase(); bp.classList.add('on'); bp.innerHTML = PIC[w] ? pic(w, 'max-width:180px') : '<span class="good" style="font-size:70px">✔</span>'; say(w); };
+  document.getElementById('blr').onclick = () => { const bp = document.getElementById('blp'), w = BW[n].toLowerCase(); bp.classList.add('on'); bp.innerHTML = allPic(BW) ? pic(w, 'max-width:180px') : '<span class="good" style="font-size:70px">✔</span>'; say(w); };
   document.getElementById('bln').onclick = () => { if (n === BW.length - 1) { go(i + 1); return; } n++; show(); if (n === BW.length - 1) document.getElementById('bln').textContent = '✔ Done →'; }; show(); } });
 const CH = D.chain;
 add({ t: 'Word chain', html: () => `${lab('Word chain')}<h1>Change one letter. Read!</h1>
@@ -302,7 +308,7 @@ add({ t: 'Tricky words', html: () => `${lab('New tricky words')}<h1>Remember!</h
 add({ t: 'Read', html: () => `${lab('New tricky words')}<h1>Read.</h1>
  <div class="row" style="gap:18px">${D.read.map(([p, im]) => `<div class="tile" style="width:290px">${img(im, 'max-width:170px;max-height:220px')}<div class="word" style="font-size:36px">${tw(p)}</div></div>`).join('')}</div>` });
 add({ t: 'Dictation', html: () => `${lab('Dictation')}<h1>Listen and write.</h1>
- <div class="row">${D.dict.map((w, k) => `<div class="tile" style="width:210px"><button class="btn soft" data-step="1" onclick="say('${w}')">🔊 ${k + 1}</button><div class="dw" style="min-height:220px;margin-top:10px"></div><button class="btn" data-step="2" onclick="this.previousElementSibling.innerHTML=(PIC['${w}']?pic('${w}'):'')+'<div class=&quot;word&quot;>${w}</div>'">Check</button></div>`).join('')}</div>` });
+ <div class="row">${D.dict.map((w, k) => `<div class="tile" style="width:210px"><button class="btn soft" data-step="1" onclick="say('${w}')">🔊 ${k + 1}</button><div class="dw" style="min-height:220px;margin-top:10px"></div><button class="btn" data-step="2" onclick="this.previousElementSibling.innerHTML=(allPic(D.dict)?pic('${w}'):'')+'<div class=&quot;word&quot;>${w}</div>'">Check</button></div>`).join('')}</div>` });
 add({ t: 'Dictation +', plus: true, html: () => `${lab('+ Dictation', 'plus')}<h1>Listen and write.</h1>
  <div class="tile" style="max-width:520px;margin:0 auto;padding:24px"><button class="btn soft" data-step="1" onclick="say(D.dictPlus)">🔊</button><div id="phr" style="min-height:90px;display:grid;place-items:center"></div><button class="btn" data-step="2" onclick="document.getElementById('phr').innerHTML='<div class=&quot;word&quot;>'+D.dictPlus+'</div>'">Check</button></div>` });
 add({ t: 'Phrases', html: () => `${lab('Reading')}<h1>Read.</h1>
@@ -314,8 +320,8 @@ add({ t: 'Decode', html: () => `${lab('🔐 Decode')}<h1>Tap the new code. Read!
 add({ t: 'Story', html: () => `${lab('Story')}<h1>${D.n === 1 ? 'Read the note from Agent X.' : 'Read the story.'}</h1>
  <div class="row" style="gap:28px;align-items:center"><img src="${MED}${D.sceneStory}.webp" alt="" style="width:min(420px,100%);border-radius:22px;box-shadow:var(--sh)">
  <div class="story" style="flex:1;min-width:280px${D.n === 1 ? ';background:#FFFDF6;border:2px dashed #D9C9A8;border-radius:18px;padding:18px 24px;transform:rotate(-1deg)' : ''}">${D.story.map(tw).join('<br>')}${D.n === 1 ? '<div style="text-align:right;font-size:.7em;color:var(--mute);margin-top:6px">— Agent X</div>' : ''}</div></div>` });
-add({ t: 'True or false?', html: () => `${lab('Story')}<h1>True or false?</h1><div style="max-width:760px;margin:0 auto">
- ${D.tf.map(([q, y]) => `<div class="tf"><span>${q}</span><button class="btn ok" ${y ? 'data-step' : ''} onclick="tfAns(this,${y},1)">True</button><button class="btn no" ${y ? '' : 'data-step'} onclick="tfAns(this,${y},0)">False</button></div>`).join('')}</div>` });
+add({ t: 'True or false?', html: () => `${lab('Story')}<h1>True or false?</h1><div class="tfwrap"><div class="story tfstory">${D.story.map(tw).join('<br>')}</div><div class="tfq">
+ ${D.tf.map(([q, y]) => `<div class="tf"><span>${q}</span><button class="btn ok" ${y ? 'data-step' : ''} onclick="tfAns(this,${y},1)">True</button><button class="btn no" ${y ? '' : 'data-step'} onclick="tfAns(this,${y},0)">False</button></div>`).join('')}</div></div>` });
 add({ t: 'Chant', html: () => `${lab('Chant')}<h1>Read. Slow… then fast!</h1><div class="chant" id="ch3">${D.chant}</div>${chantBtns('ch3')}` });
 add({ t: 'Now I can', html: () => `${lab('✔ Mission complete', 'ok')}<h1>Now I can…</h1>
  <div class="row" style="gap:26px;align-items:center">
