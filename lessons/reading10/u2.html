@@ -229,7 +229,7 @@ add({ t: 'Mission', html: () => `${lab('🔐 Mission ' + D.n)}<h1>${D.n === 1 ? 
 if (D.n === 1) {
  // Урок 1: брифинг длиннее — кто такой Агент X, что такое шифр и ключ (dannye.py, note урока 1)
  add({ t: 'Agent X', html: () => `${lab('🕵️ Briefing')}<h1>Who is Agent X?</h1>
-  <div class="row" style="gap:34px;align-items:center"><img src="${MED}geroi/agx_card.webp" alt="" style="height:330px">
+  <div class="row" style="gap:34px;align-items:center"><div style="position:relative;width:340px;padding:44px 26px 30px;background:#fffdf4;border-radius:6px;box-shadow:var(--sh);transform:rotate(-3deg)"><div style="position:absolute;top:-14px;left:50%;width:110px;height:30px;margin-left:-55px;background:rgba(200,200,190,.75);transform:rotate(2deg)"></div><div id="axn" style="text-align:center">${coded(D.message, 'axn2', 30, OLD)}</div><div style="margin-top:22px;text-align:right;font:800 40px Lexend;color:var(--pur)">— X</div></div>
   <div style="max-width:460px;width:100%">${[['🕵️', 'a secret agent'], ['✉️', 'writes in code'], ['🔑', 'gives you the key'], ['🧑‍🤝‍🧑', 'needs new agents — you!']].map(([e, t]) => `<button class="tile" data-step style="display:flex;align-items:center;gap:16px;width:100%;margin:8px 0;text-align:left;font-size:24px;font-weight:700" onclick="this.style.borderColor='var(--pur)'"><span style="font-size:34px">${e}</span>${t}</button>`).join('')}</div></div>` });
  add({ t: 'Code and key', html: () => `${lab('🕵️ Briefing')}<h1>Code → key → letter</h1>
   <div class="row" style="gap:18px">${NEW.map(l => `<button class="tile" data-step style="width:150px;padding:14px" onclick="this.querySelector('.lt').textContent='${l}';sound('${l}')">${glyph(l, 96)}<div style="font:800 26px Lexend;color:var(--mute)">↓</div><div class="lt word" style="min-height:58px;color:var(--pur)">?</div></button>`).join('')}</div>
@@ -529,7 +529,7 @@ go(0);
 // картинки следующих экранов грузим заранее, пока идёт первый экран (30.11.2026: «очень долго подгружаются»)
 setTimeout(() => {
  const L = [...'satpinmdog'].map(l => CIP + l + '.webp')
-  .concat([...new Set([D.sceneMsg, D.sceneStory, ...Object.values(PIC), ...D.read.map(r => r[1]), ...(D.sb || []).map(r => r[1]).filter(Boolean), 'geroi/agx_card', 'u3t/sam_wave', 'u3t/dan_wave'])].map(f => MED + f + '.webp'))
+  .concat([...new Set([D.sceneMsg, D.sceneStory, ...Object.values(PIC), ...D.read.map(r => r[1]), ...(D.sb || []).map(r => r[1]).filter(Boolean), 'u3t/sam_wave', 'u3t/dan_wave'])].map(f => MED + f + '.webp'))
   .concat(NEW.map(l => MED + 'write2/' + l + '.svg'));
  window._pre = L.map(u => { const im = new Image(); im.src = u; return im; });
 }, 300);
