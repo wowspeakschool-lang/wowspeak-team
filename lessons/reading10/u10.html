@@ -745,8 +745,6 @@ function certSave() { const c = document.createElement('canvas'); c.width = 1600
   try { const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'Decoder_' + nmv.replace(/[^\\wА-Яа-яЁё]+/g, '_') + '.png'; a.click(); document.getElementById('cdf').innerHTML = '<span class="good">✔ Saved!</span>'; }
   catch (e) { document.getElementById('cdf').textContent = 'Take a screenshot 📸'; } };
  im.onload = () => draw(true); im.onerror = () => draw(false); im.src = MED + 'geroi/agx_card.webp'; }
-add({ t: 'Homework', html: () => `${lab('Homework')}<h1>Your homework</h1>
- <div class="row" style="gap:26px"><div style="font-size:130px">📲</div><div class="tile" style="padding:24px 30px;text-align:left;font-size:24px;font-weight:700;line-height:1.7">Mission ${D.n} · ${D.title}<br><span style="color:var(--mute);font-weight:500">${D.hwTasks} tasks · new code · read · write</span></div></div>` });
 add({ t: 'Feedback', html: () => `${lab('Feedback')}<h1>How was the mission?</h1>
  <div class="row" style="gap:12px;margin-bottom:22px" id="stars">${[1, 2, 3, 4, 5].map(k => `<button style="font-size:64px;filter:grayscale(1);opacity:.45" onclick="[...this.parentElement.children].forEach((b,j)=>{b.style.filter=j<${k}?'none':'grayscale(1)';b.style.opacity=j<${k}?1:.45})">⭐</button>`).join('')}</div>
  <div class="row" style="gap:16px">${[['😎', 'Easy'], ['🙂', 'OK'], ['🤯', 'Hard']].map(([e, t]) => `<button class="tile" style="width:150px;font-size:56px" onclick="[...this.parentElement.children].forEach(b=>b.style.borderColor='');this.style.borderColor='var(--pur)'">${e}<div style="font-size:20px;font-weight:800">${t}</div></button>`).join('')}</div>
