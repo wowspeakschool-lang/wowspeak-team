@@ -1287,7 +1287,7 @@ function startSnow(){const s=stageBg($("bonusStage"),"s4_front_party");const NEE
   const hideAll=()=>holes.forEach(o=>{o.m.classList.remove("up");o.c.classList.remove("up");o.w=null;});
   const round=()=>{hideAll();busy=false;cur=CATCH_WORDS[Math.floor(Math.random()*CATCH_WORDS.length)];
     const hs=shuffle(holes).slice(0,3);const others=shuffle(CATCH_WORDS.filter(w=>w!==cur));const ws=shuffle([cur,others[0],others[1]]);
-    later(()=>{hs.forEach((o,i)=>{o.w=ws[i];o.b.src=img(MOLES[Math.floor(Math.random()*2)]);o.c.querySelector("img").src=img(PIC[ws[i]]);o.m.classList.add("up");later(()=>o.c.classList.add("up"),200);});tone(600,.06,"square",.05,900);
+    later(()=>{hs.forEach((o,i)=>{o.w=ws[i];o.b.dataset.k=MOLES[Math.floor(Math.random()*2)];o.b.src=img(o.b.dataset.k);o.c.querySelector("img").src=img(PIC[ws[i]]);o.m.classList.add("up");later(()=>o.c.classList.add("up"),200);});tone(600,.06,"square",.05,900);
       askWord(ask,cur,"Hit: ");},450);
     later(()=>{if(!busy)round();},6500);};   /* they hide and pop up again somewhere else */
   const hit=o=>{if(busy||!o.w)return;const p=[(o.h[0]+o.h[2])/2,(o.h[1]+o.h[3])/2];const ok=o.w===cur;const ball=pic("w_snowball","sb-ball");s.appendChild(ball);sWhoosh(.35);
@@ -1295,7 +1295,7 @@ function startSnow(){const s=stageBg($("bonusStage"),"s4_front_party");const NEE
     ball.animate([{left:"50%",top:"104%",width:"5%"},{left:(p[0]+50)/2+"%",top:(p[1]-18)+"%",width:"3.5%",offset:.5},{left:p[0]+"%",top:p[1]+"%",width:"2.6%"}],{duration:550,easing:"ease-out",fill:"forwards"}).onfinish=()=>{ball.remove();
       const sp=el("div","splat");sp.style.left=p[0]+"%";sp.style.top=p[1]+"%";s.appendChild(sp);sp.animate([{opacity:1,transform:"translate(-50%,-50%) scale(.3)"},{opacity:0,transform:"translate(-50%,-50%) scale(1.4)"}],{duration:900,fill:"forwards"}).onfinish=()=>sp.remove();
       if(!ok){o.c.classList.remove("no");void o.c.offsetWidth;o.c.classList.add("no");sWrong();return;}
-      o.b.src=img(o.b.src.includes("round")?"burglar_round_scared":"burglar_tall_scared");tone(700,.3,"sine",.08,200);sRight();o.c.classList.remove("up");
+      o.b.src=img(o.b.dataset.k==="burglar_round_sack"?"burglar_round_scared":"burglar_tall_scared");tone(700,.3,"sine",.08,200);sRight();o.c.classList.remove("up");
       later(()=>{o.m.classList.add("hit");},350);got++;setDots(NEED,got);
       later(()=>{o.m.classList.remove("hit");if(got>=NEED){clearGameTimers();hideAll();showSay(false);ask.textContent="❄️ ✓";bonusFinished();}else{clearGameTimers();round();}},1300);};};
   holes.forEach(o=>{o.m.onclick=()=>hit(o);o.c.onclick=()=>hit(o);});
