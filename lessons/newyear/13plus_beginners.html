@@ -260,7 +260,9 @@ button{font-family:var(--f)}
 .menu{position:absolute;left:4%;right:4%;bottom:5%;display:flex;justify-content:center;gap:1.2cqh;flex-wrap:wrap;z-index:3}
 /* lanterns */
 .lantern{position:absolute;z-index:4;width:clamp(90px,16cqh,170px);transform:translate(-50%,-50%);text-align:center;transition:top 6s ease-in,left 6s ease-in,transform 6s,opacity 2s 4s}
-.lantern img.l{width:100%;filter:drop-shadow(0 0 22px rgba(255,170,60,.9))}
+.lantern img.l{width:100%;filter:drop-shadow(0 0 22px rgba(255,170,60,.9));animation:lsway 2.6s ease-in-out infinite alternate}
+@keyframes lsway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.wishes.g8{display:grid;grid-template-columns:repeat(8,auto);justify-content:center;bottom:11%;left:50%;right:auto;transform:translateX(-50%);max-height:none;overflow:visible}
 .lantern .w{position:absolute;left:12%;right:12%;top:30%;font:800 clamp(9px,1.6cqh,16px)/1.15 var(--f);color:#5a2a00}
 .lantern .w img{height:clamp(24px,4.5cqh,46px);display:block;margin:0 auto 2px}
 .wishes{position:absolute;left:3%;right:3%;bottom:4%;display:flex;flex-wrap:wrap;justify-content:center;max-height:42%;overflow:auto;z-index:5}
@@ -621,21 +623,20 @@ function smoothPath(pts){if(pts.length===2){const [a,b]=pts;const mx=(a[0]+b[0])
 function legPoints(from,to,kind){const a=P(from),b=P(to);if(kind!=="ship")return [a,b];
   const key=OCEAN[from+"|"+to]?from+"|"+to:to+"|"+from;let w=(OCEAN[key]||[]).map(([lo,la])=>{const p=LL(lo,la);return [p[0],p[1]+MAP.y1];});if(!OCEAN[from+"|"+to])w=w.reverse();return [a,...w,b];}
 function drawTrail(pts,kind,instant){const st=TRAILSTYLE[kind];const g=sv("g",{});const d=smoothPath(pts);
-  const id="m"+Math.random().toString(36).slice(2);const mask=sv("mask",{id,maskUnits:"userSpaceOnUse",x:0,y:MAP.y1-400,width:W,height:H+800});const mp=sv("path",{d,stroke:"#fff","stroke-width":60,fill:"none","stroke-linecap":"round"});mask.appendChild(mp);svg.querySelector("defs").appendChild(mask);
+  const id="m"+Math.random().toString(36).slice(2);const mask=sv("mask",{id,maskUnits:"userSpaceOnUse",x:0,y:MAP.y1-400,width:W,height:H+800});const mp=sv("path",{d,stroke:"#fff","stroke-width":60,fill:"none","stroke-linecap":"butt"});mask.appendChild(mp);svg.querySelector("defs").appendChild(mask);
   const mk=(o)=>{const p=sv("path",Object.assign({d,fill:"none",mask:`url(#${id})`,"stroke-linecap":"round"},o));p.dataset.w=o["stroke-width"];if(o["stroke-dasharray"])p.dataset.dash=o["stroke-dasharray"];return p;};
   if(st.glow){const q=mk({stroke:st.stroke,"stroke-width":st.w*3,opacity:.25,filter:"url(#soft)"});g.appendChild(q);}
   if(kind==="train")g.appendChild(mk({stroke:"#8a5a1a","stroke-width":2}));
   g.appendChild(mk({stroke:st.stroke,"stroke-width":st.w,"stroke-dasharray":st.dash}));
   $("trails").appendChild(g);const L=mp.getTotalLength();mp.setAttribute("stroke-dasharray",L+" "+L);mp.setAttribute("stroke-dashoffset",instant?0:L);sizeMarks(ZOOM);
-  return {g,mask,path:mp,L,set:t=>mp.setAttribute("stroke-dashoffset",L*(1-t))};}
+  return {g,mask,path:mp,L,set:(t,lag=0)=>mp.setAttribute("stroke-dashoffset",L-Math.max(0,L*t-lag))};}
 function removeTrail(t){if(!t)return;t.g.remove();t.mask.remove();}
 function fly(from,to,kind,dur,done){const pts=legPoints(from,to,kind);const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
   const lift=kind==="ship"?0:Math.min(260,Math.hypot(pts[1][0]-pts[0][0],pts[1][1]-pts[0][1])*.32);
   CAM=viewBox(Math.min(...xs),Math.min(...ys)-lift,Math.max(...xs),Math.max(...ys),.25);
   const tr=drawTrail(pts,kind);later(()=>{const v=$("veh");const vh=VEH[kind];const hpx=Math.round(SH()*(vh.top?.16:.12));v.innerHTML=`<img src="${img(vh.img)}" alt="" style="height:${hpx}px">`;v.style.display="block";sEngine[kind]();
     const t0=performance.now();const goLeft=pts[pts.length-1][0]<pts[0][0];
-    const step=now=>{if(!v.isConnected)return;let t=Math.min(1,(now-t0)/dur);const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;tr.set(e);
-      const p=tr.path.getPointAtLength(tr.L*e),q=tr.path.getPointAtLength(Math.min(tr.L,tr.L*e+3)),q0=tr.path.getPointAtLength(Math.max(0,tr.L*e-3));const [sx,sy]=toScreen(p.x,p.y,CAM);
+    const step=now=>{if(!v.isConnected)return;let t=Math.min(1,(now-t0)/dur);const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;      const p=tr.path.getPointAtLength(tr.L*e),q=tr.path.getPointAtLength(Math.min(tr.L,tr.L*e+3)),q0=tr.path.getPointAtLength(Math.max(0,tr.L*e-3));const [sx,sy]=toScreen(p.x,p.y,CAM);const im=v.firstChild;const half=im?Math.max(im.offsetWidth,im.offsetHeight)/2:40;tr.set(e,t<1?(half+8)/(CAM.s*CAM.z):0);
       const ang=Math.atan2(q.y-q0.y,q.x-q0.x)*180/Math.PI;let tf=`translate(${sx}px,${sy}px) translate(-50%,-50%)`;
       if(vh.top)tf+=` rotate(${ang+90}deg)`;else tf+=goLeft?` rotate(${ang-180}deg)`:` scaleX(-1) rotate(${-ang}deg)`;
       v.style.transform=tf;if(t<1)requestAnimationFrame(step);else{v.style.display="none";done&&done();}};
@@ -895,19 +896,19 @@ function gTokyo(s){setBd("c2_tokyo_nobell");const c=$("city");c.classList.add("o
 
 /* COPENHAGEN · jump off the chair at midnight */
 function gCph(s){const sc=scene("g_cph_room",null,null);hint(ADV?"Stand on your chair too! Press JUMP exactly at 00:00:00.":"Stand up! Press JUMP at midnight!");
-  const ch=el("img","sprite");ch.src=img("j_chair");ch.style.cssText="left:50%;bottom:6%;height:32%;transform:translateX(-50%);z-index:2";sc.appendChild(ch);
-  const boy=el("img","sprite");boy.src=img("j_boy_ready");boy.style.cssText="left:50%;bottom:19%;height:52%;transform:translateX(-50%);z-index:3;transition:bottom .35s ease-out,left .5s ease-out";sc.appendChild(boy);
+  const ch=el("img","sprite");ch.src=img("j_chair");ch.style.cssText="left:50%;bottom:3%;height:42%;transform:translateX(-50%);z-index:2";sc.appendChild(ch);
+  const boy=el("img","sprite");boy.src=img("j_boy_ready");boy.style.cssText="left:50%;bottom:20%;height:66%;transform:translateX(-50%);z-index:3;transition:bottom .35s ease-out,left .5s ease-out";sc.appendChild(boy);
   const p=panel(`<div class="clockd" id="ck">23:59:50</div><div style="margin-top:12px"><button class="btn" id="cs">Start the clock</button> <button class="btn blue" id="cj" style="display:none">JUMP!</button></div><div class="why" id="cw" style="color:#ffd27a"></div>`);p.style.bottom="auto";p.style.top="30%";p.style.left="20%";p.style.minWidth="0";
-  let t0=0,run=false,done=false,auto=false,tick=null,last=-1;
-  const reset=()=>{run=false;last=-1;clearInterval(tick);boy.src=img("j_boy_ready");boy.style.bottom="19%";boy.style.left="50%";($("ck")||{}).textContent="23:59:50";($("ck")||document.createElement("i")).classList.remove("zero");$("cs").style.display="";$("cj").style.display="none";};
+  let t0=0,run=false,done=false,tick=null,last=-1;
+  const reset=()=>{run=false;last=-1;clearInterval(tick);boy.src=img("j_boy_ready");boy.style.bottom="20%";boy.style.left="50%";($("ck")||{}).textContent="23:59:50";($("ck")||document.createElement("i")).classList.remove("zero");$("cs").style.display="";$("cj").style.display="none";};
   const start=()=>{if(run||done)return;run=true;t0=performance.now();$("cs").style.display="none";$("cj").style.display="";($("cw")||{}).textContent="";
-    tick=setInterval(()=>{const e=(performance.now()-t0)/1000;const sec=Math.floor(e);if(sec<10){($("ck")||{}).textContent="23:59:"+(50+sec);if(sec!==last){last=sec;tone(sec%2?1150:1500,.05,"square",.035);}}else{($("ck")||{}).textContent="00:00:00";($("ck")||document.createElement("i")).classList.add("zero");if(auto)jump();}
+    tick=setInterval(()=>{const e=(performance.now()-t0)/1000;const sec=Math.floor(e);if(sec<10){($("ck")||{}).textContent="23:59:"+(50+sec);if(sec!==last){last=sec;tone(sec%2?1150:1500,.05,"square",.035);}}else{($("ck")||{}).textContent="00:00:00";($("ck")||document.createElement("i")).classList.add("zero");}
       if(e>13.5&&run){run=false;clearInterval(tick);($("cw")||{}).textContent="Too late! Try again.";sNo();later(reset,1400);}},50);timers.push(tick);};
   const jump=()=>{if(!run||done)return;const e=(performance.now()-t0)/1000;if(e<10){($("cw")||{}).textContent="Wait! It's not midnight yet.";sNo();return;}
-    done=true;run=false;clearInterval(tick);boy.src=img("j_boy_air");boy.style.bottom="36%";boy.style.left="62%";noise(.3,.2,1500);
+    done=true;run=false;clearInterval(tick);boy.src=img("j_boy_air");boy.style.bottom="27%";boy.style.left="62%";noise(.3,.2,1500);
     later(()=>{boy.src=img("j_boy_land");boy.style.bottom="2%";boy.style.left="70%";sThump();($("cw")||{}).textContent="";$("cj").style.display="none";happy("streamers","We jumped into the New Year!");},450);};
   $("cs").onclick=start;$("cj").onclick=jump;
-  cur.next=()=>{if(done)return false;if(!run){start();auto=true;return true;}auto=true;return true;};}
+  cur.next=()=>{if(done)return false;if(!run)start();return true;};}
 
 /* MADRID · twelve grapes on twelve chimes: one grape appears on the plate on every chime */
 const NUMW=["one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
@@ -988,7 +989,7 @@ const DISH=DISH0;function stCook(){const s=scene("g_family_table",ADV?"And your 
 /* ================= WISHES — LANTERNS ================= */
 const WISHES=[];
 function stWish(){WISHES.length=0;const s=scene("g_lanterns",ADV?"My New Year resolutions":"My wishes for 2027",ADV?"Choose as many as you like or write your own. Say: <span class='gold'>Next year I'm going to …</span>":"Choose your wishes — as many as you like! Say: <span class='gold'>I want a bike!</span>");
-  const wl=el("div","wishes plate");s.appendChild(wl);const flyL=(label,k)=>{const l=el("div","lantern",`<img class="l" src="${img("a_lantern")}" alt=""><div class="w">${k?`<img src="${img(k)}" alt="">`:""}${esc(label)}</div>`);const x=10+((WISHES.length*23)%80);l.style.left=x+"%";l.style.top="62%";s.appendChild(l);
+  const wl=el("div","wishes plate"+(ADV?"":" g8"));s.appendChild(wl);const flyL=(label,k)=>{const l=el("div","lantern",`<img class="l" src="${img("a_lantern")}" alt="">`);const x=10+((WISHES.length*23)%80);l.style.left=x+"%";l.style.top="62%";s.appendChild(l);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{l.style.top=(18+Math.random()*10)+"%";l.style.left=(x+(Math.random()*8-4))+"%";l.style.transform="translate(-50%,-50%) scale(.6)";}));tone(520,.6,"sine",.05);};
   const add=(label,k,b)=>{if(b)b.classList.add("on","off");WISHES.push(label);flyL(label,k);};
   if(ADV){RESL.forEach(w=>{const c=el("span","chip",w);c.onclick=()=>{if(!c.classList.contains("on"))add(w,null,c);};wl.appendChild(c);});
