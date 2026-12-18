@@ -467,7 +467,7 @@ const FACTS=BEG?[
 const CLUES=BEG?[
  {id:"watch",w:"a watch",icon:"o_watch",text:"The thief has got a watch.",q:"Have you got a watch?",y:"Yes, I have.",n:"No, I haven't."},
  {id:"scarf",w:"a red scarf",icon:"o_scarf",text:"The thief has got a red scarf.",q:"Have you got a red scarf?",y:"Yes, I have.",n:"No, I haven't."},
- {id:"candy",w:"candies",icon:"o_wrapper",text:"The thief likes candies.",q:"Do you like candies?",y:"Yes, I do.",n:"No, I don't."},
+ {id:"candy",w:"candies",icon:"o_wrapper",text:"The thief likes sweets.",q:"Do you like sweets?",y:"Yes, I do.",n:"No, I don't."},
  {id:"boots",w:"big boots",icon:"o_boot",text:"The thief has got big boots.",q:"Have you got big boots?",y:"Yes, I have.",n:"No, I haven't."},
  {id:"glasses",w:"glasses",icon:"o_glasses",text:"The thief has got glasses.",q:"Have you got glasses?",y:"Yes, I have.",n:"No, I haven't."}]:[
  {id:"time",icon:"o_watch",text:"The thief was in the square at 9:15.",q:"Where were you at 9:15?",y:"I was in the square.",n:null},
@@ -600,7 +600,7 @@ function witRound(){const r=WIT.rounds[WR];setDots(3,WR);
 /* ---------- 5 cipher ---------- */
 const SYM=["🎃","👻","🦇","🕷️","🕸️","💀","🧙","🌙","⭐","🍬","🍭","🧹","🔮","🕯️","🦉","🐈‍⬛","🍎","🗝️","⚰️","🌕","🧪","🎩","🍂","🌲","🏚️","🪄"];
 const AB="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-const MSG=BEG?"I LOVE CANDIES":"SEE YOU AT THE CAFE";
+const MSG=BEG?"I LOVE SWEETS":"SEE YOU AT THE CAFE";
 let CI=null;
 function setupCipher(){
   const CY=Object.keys(ASSETS).filter(k=>k.startsWith("cy_")),pics=CY.length>=26;
@@ -641,7 +641,7 @@ function stepTry(d,b){if(FS>=DIRS.length)return;
   if(FS>=DIRS.length)later(()=>giveClue(3),1100);}
 
 /* ---------- 7 spot the difference ---------- */
-const ZW={pumpkin:"the pumpkin",glasses:"the glasses",jar:"the candies",bench:"the bench",cat:"a cat",lamp:"the lamp"};
+const ZW={pumpkin:"the pumpkin",glasses:"the glasses",jar:"the sweets",bench:"the bench",cat:"a cat",lamp:"the lamp"};
 const ZONES=[{n:"pumpkin",z:[43,33,55,50]},{n:"glasses",z:[0,60,14,70]},{n:"jar",z:[9,40,20,60]},{n:"bench",z:[74,63,100,95]},{n:"cat",z:[16,0,27,19]},{n:"lamp",z:[88,3,100,32]}];
 const DZ=ZONES;
 let SD=null;
@@ -660,7 +660,7 @@ function sdLeft(){$("sdLeft").innerHTML=DZ.map((z,i)=>'<span'+(i<SD.size?' class
 $("sdA").onclick=e=>sdClick(e,$("sdA"));$("sdB").onclick=e=>sdClick(e,$("sdB"));
 
 /* ---------- 8 true / false → elixir ---------- */
-const TFQ=BEG?[["The thief has got a watch.",1,"o_watch"],["The thief has got a blue scarf.",0,"o_scarf","hue-rotate(200deg)"],["The thief likes candies.",1,"o_lollipops"],["The thief has got small boots.",0,"o_boot"],["The pumpkin is gold.",1,"o_gpumpkin"],["Inspector Whiskers is a dog.",0,"cat10"]]:
+const TFQ=BEG?[["The thief has got a watch.",1,"o_watch"],["The thief has got a blue scarf.",0,"o_scarf","hue-rotate(200deg)"],["The thief likes sweets.",1,"o_lollipops"],["The thief has got small boots.",0,"o_boot"],["The pumpkin is gold.",1,"o_gpumpkin"],["Inspector Whiskers is a dog.",0,"cat10"]]:
  [["The watch stopped at 9:15.",1],["The thief went to the cinema.",0],["The note said: See you at the cafe.",1],["The footprints stopped at the church.",0],["The thief ate the lollipops.",1],["The witness was an owl.",1]];
 let TI=0;
 function setupTF(){TI=0;tfBusy=false;show("tf");tfShow();roundNext=()=>{if(TI<TFQ.length)tfAns(TFQ[TI][1]);};}
@@ -905,7 +905,7 @@ function setupPrep(){PQ=new Set();const W=$("prows");W.innerHTML="";
 
 /* ---------- 12 bucket list ---------- */
 const BUCK=[["b_pumpkin","carve a pumpkin"],["b_trick","go trick-or-treating"],["b_costume","wear a costume"],["b_film","watch a scary film"],["b_decorate","decorate the house"],
- ["b_party","go to a Halloween party"],["b_candy","eat lots of candy"],["b_apples","bob for apples"],["b_stories","tell ghost stories"],["b_make","make a costume"]];
+ ["b_party","go to a Halloween party"],["b_candy","eat lots of sweets"],["b_apples","bob for apples"],["b_stories","tell ghost stories"],["b_make","make a costume"]];
 let bl=[];
 function setupBucket(){const g=$("bcards");g.innerHTML="";
   BUCK.forEach(([k,t])=>{const d=document.createElement("div");d.className="bc"+(bl.some(x=>x.k===k)?" used":"");d.innerHTML='<img src="'+img(k)+'"><span>'+t+'</span>';
