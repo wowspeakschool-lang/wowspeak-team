@@ -855,20 +855,20 @@ $("slPush").onclick=()=>{if(!sl||sl.done)return;sl.step++;sBells();setDots(sl.n,
 
 /* 14 PAIRS — pairs of coloured stars, one star has no pair: it is our star */
 function setupPairs(){document.getElementById("pairs").style.background="url("+img("forest_night")+") center/cover";$("pairHero").style.display="none";
-  const cols=["star_pink","star_blue","star_green","star_purple","star_silver"];const deck=shuffle(cols.concat(cols).concat(["star_face"]));
-  const grid=$("pairGrid");grid.innerHTML="";grid.style.display="";let open=[],lock=false,pairs=0;setDots(5,0);
-  const rows=[4,3,4].map(()=>{const r=el("div","pair-row");grid.appendChild(r);return r;});let ci=0;
-  const rowOf=()=>{const i=ci++;return rows[i<4?0:i<7?1:2];};
+  const cols=["star_pink","star_blue","star_green","star_purple"];const deck=shuffle(cols.concat(cols).concat(["star_face"]));
+  const grid=$("pairGrid");grid.innerHTML="";grid.style.display="";let open=[],lock=false,pairs=0;setDots(4,0);
+  const rows=[3,3,3].map(()=>{const r=el("div","pair-row");grid.appendChild(r);return r;});let ci=0;
+  const rowOf=()=>{const i=ci++;return rows[i<3?0:i<6?1:2];};
   deck.forEach(k=>{const card=el("div","mem-card");card.dataset.key=k;card.style.position="relative";
     card.innerHTML='<div class="mem-face mem-back">❄️</div><div class="mem-face mem-front"><img src="'+img(k)+'"></div>';
     card.onclick=()=>{if(lock||card.classList.contains("flip")||card.classList.contains("done"))return;
       if(k==="star_face"&&pairs<5){card.classList.add("flip");sPick();lock=true;later(()=>{card.classList.remove("flip");lock=false;},900);return;}
       card.classList.add("flip");sPick();open.push(card);
-      if(open.length===2){lock=true;if(open[0].dataset.key===open[1].dataset.key){sRight();later(()=>{open.forEach(c=>c.classList.add("done"));open=[];lock=false;pairs++;setDots(5,pairs);if(pairs===5)pairsWin();},500);}
+      if(open.length===2){lock=true;if(open[0].dataset.key===open[1].dataset.key){sRight();later(()=>{open.forEach(c=>c.classList.add("done"));open=[];lock=false;pairs++;setDots(4,pairs);if(pairs===4)pairsWin();},500);}
         else{sWrong();later(()=>{open.forEach(c=>c.classList.remove("flip"));open=[];lock=false;},850);}}};
     rowOf().appendChild(card);});
   showScreen("pairs");
-  roundNext=()=>{if(pairs<5){const left=[...grid.querySelectorAll(".mem-card")].filter(c=>!c.classList.contains("done")&&c.dataset.key!=="star_face");const k=left[0].dataset.key;left.filter(c=>c.dataset.key===k).forEach(c=>c.classList.add("flip","done"));pairs++;setDots(5,pairs);if(pairs===5)pairsWin();}};}
+  roundNext=()=>{if(pairs<4){const left=[...grid.querySelectorAll(".mem-card")].filter(c=>!c.classList.contains("done")&&c.dataset.key!=="star_face");const k=left[0].dataset.key;left.filter(c=>c.dataset.key===k).forEach(c=>c.classList.add("flip","done"));pairs++;setDots(4,pairs);if(pairs===4)pairsWin();}};}
 function pairsWin(){const card=[...$("pairGrid").querySelectorAll(".mem-card")].find(c=>c.dataset.key==="star_face");card.classList.add("flip");
   markStepDone();later(()=>{$("pairGrid").style.display="none";const h=$("pairHero");h.src=img("star_face");h.style.display="";h.animate([{transform:"scale(.2)",opacity:0},{transform:"scale(1.1)",opacity:1,offset:.7},{transform:"scale(1)"}],{duration:900,easing:"cubic-bezier(.3,1.4,.5,1)"});sCheer();confetti();},900);}
 

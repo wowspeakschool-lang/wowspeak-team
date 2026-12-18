@@ -336,7 +336,8 @@ body{background:#0e1a3a}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.28}}
 .light-row{position:absolute;aspect-ratio:6/1}
 .light-row i{position:absolute;width:5.2%;pointer-events:none;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);animation:blink 1.6s ease-in-out infinite}
-.dec-slot .dec-lights{width:86%;pointer-events:none}
+.dec-slot .dec-lights{width:118%;pointer-events:none;filter:brightness(1.25) saturate(1.3) drop-shadow(0 0 6px rgba(255,230,140,.8))}
+.dec-slot .dec-lights path{stroke-width:7}
 .drag-ghost{position:fixed;z-index:80;pointer-events:none;will-change:transform;left:0;top:0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
 /* chant */
 .chant-row{display:flex;gap:clamp(12px,2vw,26px);z-index:10}
