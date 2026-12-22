@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пингвинёнок и Дракоша — Splat Kids × WowSpeak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Урок «Пингвинёнок идёт домой». Сцена 16:9 вписывается в окно; координаты спрайтов — в % сцены,
+   размеры — от ширины сцены (--u = 1% ширины), чтобы при демонстрации экрана в Zoom всё масштабировалось. */
+:root{--pink:#4fb3ff;--pink-d:#2a86d6;--sky:#5bb8ff;--sky-d:#2f8ee0;--mint:#33c7b0;--mint-d:#1f9e8b;--sun:#ffd23f;--red:#e3262f;
+  --ink:#3b2d5c;--paper:#fffdf8;--disp:'Fredoka','Nunito',sans-serif;--text:'Nunito','Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1d2a4a;overflow:hidden}
+body{font-family:var(--text);color:var(--ink);user-select:none;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center}
+#bdrop{position:fixed;inset:-5vmax;background:#bfe0f5 center/cover no-repeat;filter:blur(28px) brightness(.92);transition:background-image .7s;z-index:0}
+#load{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);background:linear-gradient(180deg,#d9efff,#f4fbff);transition:opacity .5s}
+#load .logo{--lh:calc(var(--u)*7)}#load b{font-family:var(--disp);font-size:calc(var(--u)*2.4);color:var(--sky-d)}
+#load .bar{width:calc(var(--u)*34);height:calc(var(--u)*1.6);border-radius:999px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 calc(var(--u)*.2) #bfe0f5}#load .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#4fb3ff,#33c7b0);transition:width .25s}
+#tr{display:flex;gap:calc(var(--u)*.6)}.tb{display:inline-flex;align-items:center;gap:calc(var(--u)*.5)}.tb svg{width:calc(var(--u)*1.9);height:calc(var(--u)*1.9);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn.skip{font-size:calc(var(--u)*1.5);padding:calc(var(--u)*.6) calc(var(--u)*1.5);color:var(--ink);background:#fff;box-shadow:0 calc(var(--u)*.35) 0 #a9c4da;z-index:20}
+.btn.next{z-index:20}
+.ic{width:1.15em;height:1.15em;fill:currentColor;stroke:currentColor;vertical-align:-.2em}
+#stage{position:relative;z-index:1;width:min(100vw,177.78vh);height:min(56.25vw,100vh);overflow:hidden;background:#cfe8f7;--u:calc(min(100vw,177.78vh)/100)}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease}
+.sp{position:absolute;transform:translate(-50%,-50%);height:auto;pointer-events:none}
+.sp.click{pointer-events:auto;cursor:pointer}
+.layer{position:absolute;inset:0;transition:opacity .5s ease}
+/* слои лежат друг на друге: сами слои клики пропускают, кликаются только кнопки, карточки и .sp.click —
+   иначе верхний слой перекрывает льдинки и сугробы в слое земли */
+.layer{pointer-events:none}.layer>:not(.sp){pointer-events:auto}.layer>.flake,.layer>.warm{pointer-events:none}
+.layer.fade{opacity:0}
+
+/* верхняя панель */
+#top{position:absolute;left:0;right:0;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:calc(var(--u)*1) calc(var(--u)*1.4);pointer-events:none}
+#top>*{pointer-events:auto}
+/* общий логотип (вариант 1, Анна 11.11.2026): плашки SPLAT KIDS и WowSpeak одной высоты --lh — как в PDF */
+.logo{--lh:calc(var(--u)*3.4);display:flex;align-items:center;gap:calc(var(--lh)*.16);font-family:'Fredoka',sans-serif;font-weight:700;line-height:1}
+.logo .sk{box-sizing:border-box;height:var(--lh);width:calc(var(--lh)*1.155);background:url(https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/4-6/logo_splat.webp) center/contain no-repeat;border-radius:0;padding:0;box-shadow:none;display:block;flex:0 0 auto}
+/* официальный логотип SPLAT Kids картинкой (прислан Анной 04.12.2026); текст оставлен для экранных читалок */
+.logo .sk{position:relative}.logo .sk b,.logo .sk i{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.logo .x{color:#2d3a5c;font-family:'Nunito',sans-serif;font-weight:900;font-size:calc(var(--lh)*.5);text-shadow:none}
+/* официальный логотип WowSpeak картинкой (прислан Анной 16.12.2026) */
+.logo .ws{box-sizing:border-box;display:block;flex:0 0 auto;height:calc(var(--lh)*1.1);width:calc(var(--lh)*1.1*2.194);background:url(https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/4-6/logo_wowspeak.webp) center/contain no-repeat;font-size:0;color:transparent;overflow:hidden}
+#germbar{display:flex;align-items:center;gap:calc(var(--u)*.5);background:rgba(255,255,255,.8);border-radius:999px;padding:calc(var(--u)*.35) calc(var(--u)*1.2);transition:opacity .5s}
+#germbar img{height:calc(var(--u)*3.2);width:auto;flex:0 0 auto;transition:.5s}
+#germbar img.boss{height:calc(var(--u)*4)}
+#germbar img.off{filter:grayscale(1);opacity:.25;transform:scale(.75)}
+.tb{border:none;background:#fff;border-radius:999px;font-family:var(--disp);font-weight:600;font-size:calc(var(--u)*1.1);padding:calc(var(--u)*.5) calc(var(--u)*1);cursor:pointer;color:var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+
+/* низ: навигация для учителя и номер слайда */
+#nav{position:absolute;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;align-items:center;gap:calc(var(--u)*1);padding:calc(var(--u)*.8);opacity:.55;transition:opacity .3s}
+#nav:hover{opacity:1}
+#pageno{position:absolute;left:calc(var(--u)*1.4);bottom:calc(var(--u)*1.2);z-index:30;background:rgba(255,255,255,.85);border-radius:999px;padding:calc(var(--u)*.3) calc(var(--u)*.9);font-family:var(--disp);font-weight:600;font-size:calc(var(--u)*1.1)}
+
+#pageno{display:flex;align-items:center;gap:calc(var(--u)*.6)}#pageno button{font-size:calc(var(--u)*2);line-height:.8;border:none;background:none;font:inherit;color:inherit;cursor:pointer;padding:0 calc(var(--u)*.4)}
+
+/* общие элементы */
+.title{position:absolute;left:50%;top:22%;transform:translateX(-50%);z-index:5;font-family:var(--disp);font-weight:700;font-size:calc(var(--u)*3);color:var(--ink);background:rgba(255,255,255,.88);padding:calc(var(--u)*.5) calc(var(--u)*2);border-radius:999px;white-space:nowrap;box-shadow:0 4px 0 rgba(59,45,92,.08)}
+.wordcard{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);z-index:6;background:#fff;border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*1.4) calc(var(--u)*2);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.6);box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(59,45,92,.25)}
+.wordcard img{height:calc(var(--u)*20);width:auto;max-width:calc(var(--u)*28);object-fit:contain}
+.wordcard .w{font-family:var(--disp);font-weight:700;font-size:calc(var(--u)*3.6)}
+.say{border:none;background:var(--pink);color:#fff;border-radius:50%;width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);font-size:calc(var(--u)*2);cursor:pointer;box-shadow:0 calc(var(--u)*.3) 0 var(--pink-d)}
+.say:active{transform:translateY(2px);box-shadow:none}
+.card{position:absolute;transform:translate(-50%,-50%);background:#fff;border-radius:calc(var(--u)*1.8);padding:calc(var(--u)*1);cursor:pointer;box-shadow:0 calc(var(--u)*.6) calc(var(--u)*1.6) rgba(59,45,92,.2);display:flex;flex-direction:column;align-items:center;transition:transform .2s,opacity .4s}
+.card img{height:calc(var(--u)*13);width:calc(var(--u)*13);object-fit:contain}
+.card.good{outline:calc(var(--u)*.5) solid var(--mint)}
+.card.bad{outline:calc(var(--u)*.5) solid var(--pink)}
+.chip{position:absolute;transform:translate(-50%,-50%);width:calc(var(--u)*7.2);height:calc(var(--u)*7.2);border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 calc(var(--u)*.4) calc(var(--u)*1) rgba(59,45,92,.25);border:calc(var(--u)*.35) solid #fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:7}
+.chip img{width:78%;height:78%;object-fit:contain}
+.chip.used{opacity:0;transition:all .7s ease-in}
+.btn{position:absolute;transform:translate(-50%,-50%);border:none;border-radius:999px;font-family:var(--disp);font-weight:700;font-size:calc(var(--u)*2);padding:calc(var(--u)*.8) calc(var(--u)*2.2);cursor:pointer;color:#fff;background:linear-gradient(180deg,#5fe0cb,var(--mint-d));box-shadow:0 calc(var(--u)*.4) 0 #167a6b;z-index:8}
+.btn.pink{background:linear-gradient(180deg,#7cc8ff,var(--pink-d));box-shadow:0 calc(var(--u)*.4) 0 #1d6fb8}
+.btn.sun{background:linear-gradient(180deg,#ffe27a,#f2a81d);color:var(--ink);box-shadow:0 calc(var(--u)*.4) 0 #c98410}
+.btn:active{transform:translate(-50%,calc(-50% + 3px));box-shadow:none}
+.btn{white-space:nowrap}
+.btn.next.ready{animation:breath 1.2s ease-in-out infinite}
+.btn.next{font-size:calc(var(--u)*1.8);padding:calc(var(--u)*.7) calc(var(--u)*1.8)}
+.num{position:absolute;transform:translate(-50%,-50%);font-family:var(--disp);font-weight:700;font-size:calc(var(--u)*3.2);color:#fff;background:var(--sky-d);width:calc(var(--u)*4.6);height:calc(var(--u)*4.6);border-radius:50%;display:flex;align-items:center;justify-content:center;border:calc(var(--u)*.35) solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.2);pointer-events:none;transition:.4s}
+.num.dim{background:#9bb9d8}
+.mark{position:absolute;transform:translate(-50%,-50%);font-size:calc(var(--u)*5);pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.glow{filter:drop-shadow(0 0 calc(var(--u)*1.2) #fff3a8) drop-shadow(0 0 calc(var(--u)*2.4) #ffe27a);animation:glow 1.6s ease-in-out infinite}
+.warm{position:absolute;width:calc(var(--u)*5);height:calc(var(--u)*5);margin:calc(var(--u)*-2.5);border-radius:50%;pointer-events:none;z-index:6;background:radial-gradient(circle,rgba(255,226,140,.95),rgba(255,190,90,.5) 50%,rgba(255,190,90,0) 72%);transition:left .85s ease-out,top .85s ease-out,scale .85s,opacity .9s ease-in}
+.flake{position:absolute;border-radius:50%;background:#fff;pointer-events:none;box-shadow:0 0 4px rgba(255,255,255,.9)}
+
+/* анимации */
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 calc(var(--u)*-1)}}
+@keyframes shake{0%,100%{rotate:0deg}25%{rotate:-8deg}75%{rotate:8deg}}
+@keyframes pop{0%{scale:.3;opacity:0}70%{scale:1.08}100%{scale:1;opacity:1}}
+@keyframes poof{0%{scale:1;opacity:1}40%{scale:1.25;opacity:1;filter:brightness(1.6)}100%{scale:0;opacity:0;rotate:200deg}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 calc(var(--u)*1) #fff3a8) drop-shadow(0 0 calc(var(--u)*2) #ffe27a)}50%{filter:drop-shadow(0 0 calc(var(--u)*2) #fff8c8) drop-shadow(0 0 calc(var(--u)*4) #ffd23f)}}
+@keyframes wiggle{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+@keyframes breath{0%,100%{scale:1}50%{scale:1.12}}
+@keyframes rise{from{translate:0 calc(var(--u)*6);opacity:0}to{translate:0 0;opacity:1}}
+.bob{animation:bob 2.6s ease-in-out infinite}
+.shake{animation:shake .4s}
+.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.poof{animation:poof .7s ease-in forwards}
+.wiggle{animation:wiggle .35s ease-in-out infinite}
+.rise{animation:rise .7s cubic-bezier(.2,1.4,.4,1) both}
+
+/* лента */
+.belt{position:absolute;left:0;right:0;top:56%;height:26%;background:linear-gradient(180deg,#e9f4ff,#cfe3f7);border-top:calc(var(--u)*.5) solid #fff;border-bottom:calc(var(--u)*.8) solid #9fc3e6;box-shadow:inset 0 0 calc(var(--u)*2) rgba(47,142,224,.25);overflow:hidden}
+.belt .frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:20%;height:112%;border:calc(var(--u)*.6) solid var(--red);background:rgba(227,38,47,.14);border-radius:calc(var(--u)*1.6);z-index:0}
+.belt .item{position:absolute;top:50%;height:78%;width:auto;transform:translate(-50%,-50%);z-index:1}
+.dots{position:absolute;left:50%;top:18%;transform:translate(-50%,-50%);display:flex;gap:calc(var(--u)*.8);z-index:9}
+.dots i{display:flex;align-items:center;justify-content:center;width:calc(var(--u)*5.2);height:calc(var(--u)*5.2);border-radius:50%;background:rgba(255,255,255,.75);border:calc(var(--u)*.3) solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.12);transition:.4s}
+.dots i img{width:72%;height:72%;object-fit:contain;opacity:.35;filter:grayscale(1);transition:.4s}
+.dots i.got{background:#fff;border-color:var(--pink)}.dots i.got img{opacity:1;filter:none}
+/* кружочки раундов: пустые, закрашиваются синим по мере прохождения (решение Анны 21.10.2026) */
+.rounds{position:absolute;left:50%;top:14%;transform:translate(-50%,-50%);display:flex;gap:calc(var(--u)*.7);z-index:9;background:rgba(255,255,255,.7);padding:calc(var(--u)*.6) calc(var(--u)*1);border-radius:999px}
+.rounds b{width:calc(var(--u)*1.8);height:calc(var(--u)*1.8);border-radius:50%;border:calc(var(--u)*.3) solid var(--pink);background:#fff;transition:.35s}
+.rounds b.on{background:var(--pink)}
+.pshadow{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(40,70,120,.38) 0,rgba(40,70,120,.18) 45%,rgba(40,70,120,0) 72%);pointer-events:none}
+.yn{position:absolute;transform:translate(-50%,-50%);width:calc(var(--u)*9);height:calc(var(--u)*9);border-radius:50%;border:none;cursor:pointer;font-size:calc(var(--u)*5.2);font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--disp);z-index:8}
+.yn.y{background:linear-gradient(180deg,#5fe0a0,#1f9e6b);box-shadow:0 calc(var(--u)*.5) 0 #157a50}
+.yn.n{background:linear-gradient(180deg,#ff8a8a,#e03b3b);box-shadow:0 calc(var(--u)*.5) 0 #a82424}
+.yn:active{transform:translate(-50%,calc(-50% + 4px));box-shadow:none}
+.hl{animation:hl 1.2s ease-in-out infinite}
+@keyframes hl{0%,100%{filter:drop-shadow(0 0 calc(var(--u)*.6) #ffe27a) drop-shadow(0 0 calc(var(--u)*1.2) #ffd23f)}50%{filter:drop-shadow(0 0 calc(var(--u)*1.6) #fff3a8) drop-shadow(0 0 calc(var(--u)*3) #ffd23f);scale:1.04}}
+/* плитки */
+.tiles{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);width:calc(var(--u)*30);height:calc(var(--u)*30);background:#fff;border-radius:calc(var(--u)*2);overflow:hidden;box-shadow:0 calc(var(--u)*.8) calc(var(--u)*2) rgba(59,45,92,.2);cursor:pointer}
+.tiles img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain}
+.tiles .grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr)}
+.tiles .grid i{background:linear-gradient(135deg,#9fe3d0,#9fd3ff);border:2px solid #fff;transition:opacity .45s, transform .45s}
+.tiles .grid i.gone{opacity:0;transform:scale(.3) rotate(25deg)}
+/* бонусы */
+.card .two{width:calc(var(--u)*13);height:calc(var(--u)*14);position:relative}.card .two i{position:absolute;top:16%;left:4%;width:56%;height:66%;border-radius:calc(var(--u)*1);background:#eaf6ff;border:calc(var(--u)*.35) solid #4fb3ff;rotate:-9deg;display:flex;align-items:center;justify-content:center}.card .two i+i{left:40%;rotate:9deg}.card .two img{width:80%!important;height:auto!important}
+.card.bon{padding:calc(var(--u)*1.2)}.card.bon img{height:calc(var(--u)*14);width:calc(var(--u)*13)}.card.bon:hover{scale:1.05}
+.card.bon .mini{position:absolute;right:calc(var(--u)*.6);bottom:calc(var(--u)*.6);width:calc(var(--u)*5);height:calc(var(--u)*6.5)}
+.stain{position:absolute;transform:translate(-50%,-50%);width:calc(var(--u)*3.6);height:calc(var(--u)*3.6);border-radius:50%;background:radial-gradient(circle,rgba(150,125,40,.9),rgba(170,150,60,.75) 55%,rgba(170,150,60,0) 75%);cursor:pointer;transition:opacity .7s;z-index:4}
+.foam{position:absolute;transform:translate(-50%,-50%);width:calc(var(--u)*1.7);height:calc(var(--u)*1.7);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e9f6ff 70%);box-shadow:0 0 4px rgba(120,170,210,.6);animation:pop .3s both;pointer-events:none;z-index:6}
+.shine{position:absolute;transform:translate(-50%,-50%);color:#fff;font-size:calc(var(--u)*2.6);text-shadow:0 0 calc(var(--u)*.8) #ffe27a,0 0 4px #ffc93c;pointer-events:none;z-index:6}
+.cnt{gap:calc(var(--u)*1);z-index:8}.cnt b{width:calc(var(--u)*4);height:calc(var(--u)*4);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:calc(var(--u)*2.4);color:#fff}
+.wiggle2{animation:wiggle 1.1s ease-in-out infinite}
+.rub{animation:rub .16s linear infinite}@keyframes rub{0%,100%{translate:-24% 1%}50%{translate:24% -2%}}
+.hole{position:absolute;transform:translate(-50%,-100%);width:16%;height:50%;overflow:hidden;z-index:2;cursor:pointer}
+.hole .g{position:absolute;left:50%;bottom:0;height:calc(var(--u)*10.5);width:auto;transform:translate(-50%,115%);transition:transform .42s cubic-bezier(.3,1.5,.5,1)}
+.hole.up .g{transform:translate(-50%,-20%)}
+.hole .chipin{position:absolute;left:50%;bottom:calc(var(--u)*13.1);width:calc(var(--u)*8);height:calc(var(--u)*8);margin-left:calc(var(--u)*-4);border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(59,45,92,.25);scale:0;opacity:0;transition:scale .3s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.hole.show .chipin{scale:1;opacity:1}.hole .chipin img{width:76%;height:76%;object-fit:contain}
+.mem{position:absolute;transform:translate(-50%,-50%);width:calc(var(--u)*10.6);height:calc(var(--u)*13);perspective:900px;cursor:pointer}
+.mem .in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}.mem.on .in{transform:rotateY(180deg)}
+.mem .bk,.mem .fr{position:absolute;inset:0;border-radius:calc(var(--u)*1.4);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 calc(var(--u)*.4) calc(var(--u)*1.2) rgba(59,45,92,.22)}
+.mem .bk{background:linear-gradient(160deg,#8fd3ff,#4fb3ff);border:calc(var(--u)*.4) solid #fff}.mem .bk img{width:52%}.mem .fr{background:#fff;transform:rotateY(180deg)}.mem .fr img{width:80%;height:80%;object-fit:contain}
+.mem.ok .fr{outline:calc(var(--u)*.4) solid var(--mint)}
+.card.draw{padding:calc(var(--u)*1.4) calc(var(--u)*1.6);cursor:default}.card.draw b{font-family:var(--disp);font-size:calc(var(--u)*1.7);text-align:center;margin-top:calc(var(--u)*.8)}
+.card.draw .sheet{display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--u)*.4);width:calc(var(--u)*16);height:calc(var(--u)*11);background:#fffdf4;border:calc(var(--u)*.25) dashed #9fc3e6;border-radius:calc(var(--u)*.8);padding:calc(var(--u)*.8);rotate:-2deg}
+.card.draw .sheet img{height:calc(var(--u)*8);width:auto;filter:grayscale(1) contrast(1.5) brightness(1.25);opacity:.75}
+.card.draw .pen{position:absolute;width:calc(var(--u)*9);right:calc(var(--u)*-.6);top:calc(var(--u)*9.4);rotate:-32deg}
+/* сертификат */
+.cert{position:absolute;left:50%;top:49.5%;transform:translate(-50%,-50%);width:72%;height:72%;background:var(--paper);border-radius:calc(var(--u)*2.4);border:calc(var(--u)*.7) solid var(--pink);box-shadow:0 0 0 calc(var(--u)*.6) #fff,0 calc(var(--u)*1) calc(var(--u)*3) rgba(59,45,92,.3);text-align:center;padding:calc(var(--u)*2) calc(var(--u)*15) calc(var(--u)*2) calc(var(--u)*15);overflow:hidden;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
+.cert h2{font-family:var(--disp);font-size:calc(var(--u)*4.4);color:var(--pink-d);line-height:1.05}
+.cert h3{font-family:var(--disp);font-size:calc(var(--u)*2.8);color:var(--sky-d);margin-top:calc(var(--u)*.4)}
+.cert input{font-family:var(--disp);font-size:calc(var(--u)*3.2);text-align:center;border:none;border-bottom:calc(var(--u)*.3) solid var(--mint);background:transparent;outline:none;width:80%;margin-top:0;color:var(--ink)}
+.cert p{font-weight:800;font-size:calc(var(--u)*1.9);margin-top:0;line-height:1.5}
+.cert .peng{position:absolute;left:calc(var(--u)*1.2);bottom:calc(var(--u)*2);width:calc(var(--u)*15);height:auto}
+.cert .peng.dr{left:auto;right:calc(var(--u)*.6);width:calc(var(--u)*15.5)}
+</style>
+</head>
+<body>
+<div id="bdrop"></div>
+<div id="stage">
+  <div id="load"><div class="logo"><span class="sk"></span><span class="x">×</span><span class="ws"></span></div><b>Loading…</b><div class="bar"><i></i></div></div>
+  <img class="bg" id="bg1" alt=""><img class="bg" id="bg2" alt="" style="opacity:0">
+  <div class="layer" id="ground"></div>
+  <div class="layer" id="pl"></div>
+  <div class="layer" id="slide"></div>
+  <div id="top">
+    <div class="logo"><span class="sk"><b>SPLAT</b><i>KIDS</i></span><span class="x">×</span><span class="ws">WowSpeak</span></div>
+    <div id="germbar" style="opacity:0"></div>
+    <div id="tr"><button class="tb" id="bPlan" title="План урока"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>План</button><button class="tb" id="bFull" title="На весь экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  </div>
+  <div id="pageno"><button id="bPrev" title="назад">←</button><span></span></div>
+</div>
+
+<script>
+const M = 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/4-6/', A = 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/splat/4-6/';
+const SPK = '<svg class="ic" viewBox="0 0 24 24"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5z" stroke-width="1"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.4a8 8 0 0 1 0 11.2" fill="none" stroke-width="2" stroke-linecap="round"/></svg>';
+const IMG = /*IMG*/null, AUD = /*AUD*/null;
+const U = n => IMG ? IMG[n] : M + n + '.webp';
+const $ = (s, r = document) => r.querySelector(s);
+const stage = $('#stage');
+let layer = $('#slide'), ground = $('#ground');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+
+/* ---------- звук слов (Piper, голос как в курсах) ---------- */
+const WORDS = { tooth: 'magic_tooth', toothbrush: 'brush', toothpaste: 'tube', cup: 'cup' };
+// реальные пропорции вещей — высота в % сцены при «обычном» масштабе (правки 32, 41, 43)
+const SIZE = { brush: 17, tube: 17, cup: 10, magic_tooth: 9, boot: 13, fish: 6, icicle: 14, cake: 10, candy: 6, soda: 16 };
+const sz = (name, k = 1) => (SIZE[WORDS[name] || name] || 12) * k;
+const audio = {};
+function say(w) { const a = audio[w] || (audio[w] = new Audio(AUD ? AUD[w] : A + w + ".mp3")); a.currentTime = 0; a.play().catch(() => {}); }
+
+/* ---------- звуковые эффекты: синтез в браузере, файлов не нужно ---------- */
+let AC = null;
+function ac() { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); return AC; }
+function tone(f, t0, dur, type = 'sine', vol = .18, f2) {
+  const c = ac(), o = c.createOscillator(), g = c.createGain(), t = c.currentTime + t0;
+  o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .015); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + .05);
+}
+function noise(t0, dur, vol = .12, hp = 1500) {
+  const c = ac(), n = c.sampleRate * dur, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime + t0;
+  s.buffer = b; f.type = 'highpass'; f.frequency.value = hp; g.gain.value = vol; s.connect(f).connect(g).connect(c.destination); s.start(t);
+}
+const sfx = {
+  ok() { tone(660, 0, .14, 'triangle'); tone(880, .1, .14, 'triangle'); tone(1320, .2, .22, 'triangle', .14); },
+  no() { tone(220, 0, .22, 'square', .07, 150); tone(180, .16, .26, 'square', .06, 120); },
+  jump() { tone(300, 0, .22, 'sine', .16, 760); },
+  land() { tone(140, 0, .12, 'sine', .2, 90); },
+  pop() { tone(500, 0, .12, 'sine', .2, 1400); noise(0, .08, .06, 3000); },
+  magic() { [988, 1175, 1319, 1568, 1976].forEach((f, i) => tone(f, i * .07, .3, 'sine', .1)); },
+  snow() { noise(0, .45, .1, 2500); },
+  chest() { tone(200, 0, .18, 'triangle', .14, 260); [784, 988, 1175, 1568].forEach((f, i) => tone(f, .18 + i * .08, .35, 'sine', .1)); },
+  tick() { tone(1200, 0, .05, 'square', .05); },
+  win() { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * .11, .22, 'triangle', .14)); },
+  grow() { tone(180, 0, .3, 'sawtooth', .06, 260); },
+  shrink() { tone(700, 0, .25, 'sine', .14, 300); },
+};
+
+/* ---------- конструкторы ---------- */
+function el(tag, cls, html, parent = layer) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; parent.appendChild(e); return e; }
+// h — высота в % сцены (так предметы соразмерны), w — ширина; задаётся одно из двух
+function sp(name, x, y, size, cls = '', parent = layer, by = 'w') {
+  const i = el('img', 'sp ' + cls, null, parent); i.src = U(name); i.alt = '';
+  i.style.left = x + '%'; i.style.top = y + '%';
+  if (by === 'h') { i.style.height = size + '%'; i.style.width = 'auto'; } else i.style.width = size + '%';
+  // пока картинка не загрузилась, её ширина неизвестна и translate(-50%) сдвигает её — прячем до загрузки
+  if (!i.complete) { i.style.visibility = 'hidden'; i.addEventListener('load', () => { i.style.visibility = ''; }, { once: true }); }
+  return i;
+}
+const sph = (name, x, y, h, cls) => sp(name, x, y, h, cls, layer, 'h');
+const gsp = (name, x, y, w, cls) => sp(name, x, y, w, cls, ground);
+const gsph = (name, x, y, h, cls) => sp(name, x, y, h, cls, ground, 'h');
+function btn(text, x, y, cls, fn) { const b = el('button', 'btn ' + (cls || ''), text); b.style.left = x + '%'; b.style.top = y + '%'; b.onclick = fn; return b; }
+function title(t) { return el('div', 'title', t); }
+function wordcard(w) {
+  // подписи слова нет: дети не читают, слово говорит учитель; запись — только по кнопке (22.10 и 22.12.2026)
+  const c = el('div', 'wordcard pop', `<img src="${U(WORDS[w])}" alt=""><button class="say">${SPK}</button>`);
+  c.querySelector('.say').onclick = e => { e.stopPropagation(); say(w); };
+  return c;
+}
+function card(w, x, y) {
+  const c = el('div', 'card pop', `<img src="${U(WORDS[w] || w)}" alt="">`);
+  c.style.left = x + '%'; c.style.top = y + '%'; return c;
+}
+function roundsBar(total) {
+  const r = el('div', 'rounds', '<b></b>'.repeat(total));
+  let k = 0;
+  return { tick() { const b = r.children[k++]; if (b) b.classList.add('on'); } };
+}
+function wobble(e) { e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake'); }
+function poof(e) { e.classList.remove('bob'); e.classList.add('poof'); sfx.pop(); }
+const timers = [];
+function later(fn, ms) { const id = setTimeout(fn, ms); timers.push(id); return id; }
+function snowBurst(x, y, dir = 1, n = 26) {
+  sfx.snow();
+  for (let k = 0; k < n; k++) {
+    const f = el('div', 'flake'); const s = 5 + Math.random() * 12;
+    f.style.cssText += `left:${x + (Math.random() - .5) * 8}%;top:${y + (Math.random() - .5) * 6}%;width:${s}px;height:${s}px;opacity:1;transition:all ${.9 + Math.random() * .6}s cubic-bezier(.2,.7,.4,1)`;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      f.style.left = x + dir * (10 + Math.random() * 40) + '%'; f.style.top = y - 10 - Math.random() * 25 + '%'; f.style.opacity = 0;
+    }));
+  }
+}
+
+/* Плавный прыжок по дуге: поза «прыжок» в воздухе, «стоит» на приземлении */
+function jumpTo(s, x, y, poseAir, poseLand, ms = 650) {
+  const x0 = parseFloat(s.style.left), y0 = parseFloat(s.style.top), t0 = performance.now();
+  if (poseAir) s.src = U(poseAir);
+  sfx.jump();
+  const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+  return new Promise(res => {
+    (function f(t) {
+      const k = Math.min(1, (t - t0) / ms), e = ease(k);
+      s.style.left = x0 + (x - x0) * e + '%';
+      s.style.top = y0 + (y - y0) * e - Math.sin(Math.PI * k) * 12 + '%';
+      if (s._sh) { const h = parseFloat(s.style.height); placeShadow(s, y0 + (y - y0) * e + h / 2 - h * .03); s._sh.style.opacity = 1 - Math.sin(Math.PI * k) * .6; }
+      if (k < 1) requestAnimationFrame(f);
+      else { if (poseLand) s.src = U(poseLand); sfx.land(); s.animate([{ scale: '1.08 .9' }, { scale: '1 1' }], { duration: 220, easing: 'ease-out' }); res(); }
+    })(t0);
+  });
+}
+
+/* ---------- пингвинёнок: что у него в руках, зависит от слайда ---------- */
+// до щётки (слайд 10) — пустые руки, после — со щёткой, после пасты (слайд 15) — со щёткой и пастой
+function peng(pose, n) {
+  const map = {
+    p: { stand: 'p_wave', jump: 'p_jump', happy: 'p_happy', sad: 'p_sad', think: 'p_point', wow: 'p_surprised' },
+    pb: { stand: 'pb_stand', jump: 'pb_jump', happy: 'pb_jump', sad: 'pb_stand', think: 'pb_stand', wow: 'pb_stand', fish: 'pb_fish' },
+    ph: { stand: 'ph_stand', jump: 'ph_jump', happy: 'ph_jump', sad: 'ph_stand', think: 'ph_stand', wow: 'ph_stand', brush: 'ph_brush' },
+  };
+  const set = n < 10 ? 'p' : n < 15 ? 'pb' : 'ph';
+  return map[set][pose] || map[set].stand;
+}
+const SIDE = [10, 70, 30];        // пингвинёнок сбоку: x, y, высота в % — одинаково на всех слайдах
+/* Пингвинёнок живёт в своём слое (#pl) между фоном и слайдом. Если на следующем слайде он стоит там же,
+   он не исчезает — старая поза плавно перетекает в новую (решение Анны 21.10.2026, вариант 5).
+   Если место другое — старый плавно гаснет, новый плавно проявляется. */
+const PL = $('#pl');
+const fadeIn = e => { e.style.opacity = 0; e.style.transition = 'opacity .45s'; requestAnimationFrame(() => requestAnimationFrame(() => { e.style.opacity = 1; })); };
+const fadeOut = e => { e.dataset.gone = 1; e.style.transition = 'opacity .45s'; e.style.opacity = 0; setTimeout(() => e.remove(), 500); };
+const placeKey = e => [e.style.left, e.style.top, e.style.height].map(v => Math.round(parseFloat(v) * 10)).join('|');
+// тень под лапками: пингвинёнок стоит на земле, а не висит (правка 29)
+function placeShadow(i, groundY) {
+  const h = parseFloat(i.style.height), gy = groundY ?? parseFloat(i.style.top) + h / 2 - h * .03;
+  i._sh.style.left = i.style.left; i._sh.style.top = gy + '%';
+  i._sh.style.width = h * .42 + '%'; i._sh.style.height = h * .11 + '%';
+}
+function pengAt(name, x, y, h, cls = '', noShadow) {
+  const key = [x, y, h].map(v => Math.round(v * 10)).join('|');
+  const same = [...PL.querySelectorAll('img.peng')].find(e => e.dataset.stale && placeKey(e) === key);
+  if (same && same.dataset.name === name) { delete same.dataset.stale; same.className = 'sp peng ' + cls; if (same._sh) delete same._sh.dataset.stale; return same; }
+  const i = sp(name, x, y, h, 'peng ' + cls, PL, 'h'); i.dataset.name = name;
+  if (!noShadow) { i._sh = el('div', 'pshadow', null, PL); PL.insertBefore(i._sh, i); placeShadow(i); fadeIn(i._sh); }
+  fadeIn(i);
+  if (same) { delete same.dataset.stale; fadeOut(same); if (same._sh) { delete same._sh.dataset.stale; fadeOut(same._sh); } }
+  return i;
+}
+const sidePeng = (pose, n, cls = '') => pengAt(peng(pose, n), SIDE[0], SIDE[1], SIDE[2], cls);
+/* ---------- Дракоша: друг пингвинёнка. Живёт в том же слое и по тем же правилам ---------- */
+const drag = (pose, n) => pose === 'stand' ? (n < 15 ? 'd_wave' : 'd_hold_v2') : 'd_' + pose;
+const DSIDE = [91, 68, 31];
+const sideDrag = (pose, n, cls = '') => pengAt(drag(pose, n), DSIDE[0], DSIDE[1], DSIDE[2], cls);
+// все герои слайда меняют позу разом: старые плавно гаснут, новые проявляются
+function repose(fn) {
+  [...PL.children].forEach(e => { if (!e.dataset.gone) e.dataset.stale = 1; }); fn();
+  [...PL.children].forEach(e => { if (e.dataset.stale) { delete e.dataset.stale; fadeOut(e); } });
+}
+/* Дракоша дует тёплым воздухом: поза «дует», золотистое облачко летит к цели, потом fn() */
+const BLOW = [10, 68, 34];
+function blowAt(x, y, fn, back = 'd_think') {
+  repose(() => pengAt('d_blow', ...BLOW));
+  noise(0, .8, .07, 500);
+  for (let k = 0; k < 5; k++) later(() => {
+    const w = el('div', 'warm'); w.style.left = '20%'; w.style.top = '60%';
+    requestAnimationFrame(() => requestAnimationFrame(() => { w.style.left = x + '%'; w.style.top = y + '%'; w.style.opacity = 0; w.style.scale = 2.4; }));
+    later(() => w.remove(), 1100);
+  }, 250 + k * 110);
+  later(fn, 950);
+  if (back) later(() => repose(() => pengAt(back, ...BLOW)), 1500);
+}
+
+/* ---------- микробы у ворот ---------- */
+const GERMS = ['germ_green', 'germ_purple', 'germ_orange', 'germ_blue'];
+const GATES = [8, 13, 18, 23];               // на этих слайдах прогоняем по одному микробу
+let killed = 0;
+function drawGermbar(bossOn = true) {
+  $('#germbar').innerHTML = GERMS.map((g, i) => `<img src="${U(g)}" class="${i < killed ? 'off' : ''}">`).join('') +
+    `<img src="${U('boss')}" class="boss ${bossOn ? '' : 'off'}">`;
+}
+const GPOS = [[35, 70], [66, 70], [29, 81], [75, 81]];   // микробы стоят на снегу перед замком
+function gateGerms() {
+  const small = GERMS.map((g, i) => i >= killed ? sph(g, GPOS[i][0], GPOS[i][1], 17, 'bob') : null);
+  const boss = sph('boss', 50, 66, 27, 'bob');
+  return { small, boss };
+}
+
+/* ---------- ход урока: шаги, завершение задания, автопереход ---------- */
+let ctx = null;
+function newCtx(n) {
+  return {
+    n, steps: [],                      // ▶ сначала выполняет шаги задания, потом листает
+    step(fn) { this.steps.push(fn); },
+    done(auto = true, ms = 3200) {     // задание выполнено: звук, ▶ «дышит», через паузу — следующий слайд
+      if (this.finished) return; this.finished = true; this.steps = [];
+      if (this.nb) this.nb.classList.add('ready');
+      if (auto) later(() => { if (ctx === this) go(this.n + 1); }, ms);
+    },
+  };
+}
+
+/* ---------- слайды ---------- */
+const S = [];
+// 1–2. Приветствие
+S[1] = { bg: 'snow_meadow', go(n) { pengAt(peng('stand', n), 50, 58, 52, 'bob'); } };
+// 2. К пингвинёнку в гости прилетает Дракоша
+S[2] = { bg: 'snow_meadow', go(n, c) {
+  pengAt(peng('happy', n), 34, 60, 48);
+  let here = false;
+  const land = () => {
+    if (here) return; here = true;
+    const f = sph('d_fly', 112, 14, 40);
+    f.style.transition = 'left 1.5s ease-out, top 1.5s ease-in-out'; sfx.magic();
+    requestAnimationFrame(() => requestAnimationFrame(() => { f.style.left = '67%'; f.style.top = '54%'; }));
+    later(() => { fadeOut(f); pengAt('d_wave', 67, 60, 46); sfx.land(); }, 1550);
+  };
+  c.step(land);
+  PL.querySelectorAll('img.peng').forEach(e => { e.classList.add('click'); e.onclick = land; });
+} };
+// 3–4. Завязка
+S[3] = { bg: 'castle_dark', go() {} };
+S[4] = { bg: 'castle_dark', go(n) { gateGerms(); sidePeng('sad', n); sideDrag('sad', n); } };
+
+// 5–7. Ледяное море: прыжки по льдинкам к сундуку и обратно
+const FLOES = [[26, 78, 'floe1'], [44, 68, 'floe2'], [62, 78, 'floe1'], [82, 66, 'floe2']];
+const SHORE = [9, 66];
+const SKY = [89, 31, 27];                                 // Дракоша летит над сундуком и показывает на него лапкой
+function drawFloes(withChest, chestOpen) {
+  pengAt('d_fly', ...SKY, 'bob', true);
+  gsp('floe2', SHORE[0], SHORE[1] + 11, 14);                    // стартовая льдинка под пингвинёнком
+  const fl = FLOES.map(([x, y, f]) => gsp(f, x, y, 15, 'click'));
+  let chest = null;
+  if (withChest) chest = gsph(chestOpen ? 'chest_open' : 'chest_closed', FLOES[3][0] + 3, FLOES[3][1] - 9, 13, 'click');
+  return { fl, chest };
+}
+// подписи 1–4 появляются по мере прыжков
+function hopper(n, path, onEnd) {
+  const p = pengAt(peng('stand', n), path.start[0], path.start[1], 22);
+  let k = 0;
+  async function hop() {
+    if (k >= path.points.length || hop.busy) return;
+    hop.busy = true;
+    const [x, y, lx, ly] = path.points[k]; k++;
+    const num = el('div', 'num pop', String(k)); num.style.left = lx + '%'; num.style.top = ly + '%';
+    await jumpTo(p, x, y, peng('jump', n), peng('stand', n));
+    hop.busy = false;
+    if (k === path.points.length) onEnd && onEnd(p);
+  }
+  return { p, hop, left: () => path.points.length - k };
+}
+S[5] = { bg: 'ice_sea', go(n, c) {
+  const { fl, chest } = drawFloes(true, false);
+  chest.classList.add('glow');
+  const h = hopper(n, { start: [SHORE[0], SHORE[1]], points: FLOES.map(([x, y]) => [x - (x === 82 ? 4 : 0), y - 11, x, y + 8]) }, () => c.done());
+  fl.forEach(f => f.onclick = () => h.hop());
+  for (let i = 0; i < 4; i++) c.step(h.hop);
+} };
+S[6] = { bg: 'ice_sea', go(n, c) {
+  drawFloes(false);
+  const p = pengAt(peng('wow', n), 78, 55, 22);
+  const chest = gsph('chest_closed', 85, 57, 13, 'click glow');
+  const open = () => {
+    if (chest.dataset.open) return; chest.dataset.open = 1;
+    chest.src = U('chest_open'); chest.classList.remove('glow'); sfx.chest();
+    const t = sph('magic_tooth', 85, 47, 7, 'rise glow');
+    later(() => { t.remove(); wordcard('tooth'); }, 1400);
+  };
+  chest.onclick = open; c.step(open);
+} };
+S[7] = { bg: 'ice_sea', go(n, c) {
+  drawFloes(false);
+  const back = [2, 1, 0].map(i => [FLOES[i][0], FLOES[i][1] - 11, FLOES[i][0], FLOES[i][1] + 8]);
+  back.push([SHORE[0], SHORE[1], SHORE[0], SHORE[1] + 16]);
+  const h = hopper(n, { start: [FLOES[3][0] - 4, FLOES[3][1] - 11], points: back }, () => c.done());
+  ground.querySelectorAll('.sp.click').forEach(f => f.onclick = () => h.hop());
+  for (let i = 0; i < 4; i++) c.step(h.hop);
+} };
+
+// Ворота: найденные вещи лежат кружками на облаке; ребёнок называет — учитель нажимает, вещь летит к микробу
+function gateSlide(words) {
+  return { bg: 'castle_dark', go(n, c) {
+    const g = gateGerms();
+    const target = g.small[killed];
+    sidePeng('stand', n); sideDrag('stand', n);
+    let named = 0;
+    const tx = GPOS[killed][0], ty = GPOS[killed][1];
+    const chips = words.map((w, i) => {
+      const ch = el('div', 'chip pop', `<img src="${U(WORDS[w])}">`);
+      const x = 50 - (words.length - 1) * 4 + i * 8; ch.style.left = x + '%'; ch.style.top = '86%';   // ряд по центру под главным микробом, над стрелками
+      ch.onclick = () => fly(ch, w);
+      return ch;
+    });
+    async function fly(ch, w) {
+      if (ch.dataset.used) return; ch.dataset.used = 1;
+      say(w); sfx.magic();
+      if (words.length === 1) ch.querySelector('img').classList.add('glow');
+      ch.style.transition = 'left .7s ease-in, top .7s ease-in, transform .7s'; ch.style.left = tx + '%'; ch.style.top = ty + '%';
+      ch.style.transform = 'translate(-50%,-50%) scale(.6)';
+      await sleep(700); wobble(target); ch.remove();
+      if (++named === words.length) {
+        await sleep(400); if (ctx !== c) return;          // учитель уже ушёл дальше — счётчик микробов не трогаем
+        poof(target); repose(() => { sidePeng('happy', n); sideDrag('happy', n); });
+        later(() => { killed++; drawGermbar(); c.done(); }, 700);
+      }
+    }
+    chips.forEach((ch, i) => c.step(() => fly(ch, words[i])));
+  } };
+}
+S[8] = gateSlide(['tooth']);
+
+// 9. Сугробы: из сугроба появляется вещь — yes or no
+S[9] = { bg: 'snow_meadow', go(n, c) {
+  const items = [['boot', 0], ['fish', 0], ['icicle', 0], ['brush', 1]];
+  const pos = [[33, 70], [49, 80], [65, 70], [82, 74]];
+  pengAt('d_think', ...BLOW);
+  let opened = 0;
+  const mounds = items.map(([it, ok], i) => {
+    const m = gsp(i % 2 ? 'mound2' : 'mound1', pos[i][0], pos[i][1], 17, 'click');
+    m.onclick = () => open(i);
+    return m;
+  });
+  function open(i) {
+    const m = mounds[i]; if (m.dataset.open) return; m.dataset.open = 1;
+    const [it, ok] = items[i];
+    blowAt(pos[i][0], pos[i][1] - 4, () => {
+      m.style.transition = 'all .8s ease-in'; m.style.opacity = 0; m.style.transform = 'translate(-50%,-20%) scale(1.05,.35)';   // сугроб тает
+      const h = sz(it, 1.6); gsph(it, pos[i][0], pos[i][1] + 6 - h / 2, h, 'rise');   // низ вещи — на снегу, где стоял сугроб
+      if (++opened === items.length) later(() => c.done(), 2600);   // оценку даёт ребёнок сам — урок не отмечает
+    }, ok ? 'd_happy' : 'd_think');
+  }
+  items.forEach((_, i) => c.step(() => open(i)));
+} };
+// 10. Toothbrush
+S[10] = { bg: 'snow_meadow', go(n) { wordcard('toothbrush'); sidePeng('stand', n); sideDrag('happy', n); } };
+// 11. Послушай и выбери — слово звучит само
+function listenGame(words, n, c) {
+  const rounds = [...shuffle(words), shuffle(words)[0]];   // три раунда: каждое слово и одно ещё раз (Анна 22.12.2026: 5–6 раз — долго)
+  let r = 0;
+  btn(SPK, 50, 26, 'pink', () => say(rounds[r]));
+  sidePeng('stand', n);
+  const RD = roundsBar(rounds.length);
+  // карточки создаются один раз; между раундами меняются местами без «мигания»
+  const x0 = 50 - (words.length - 1) * 12;
+  const cards = words.map((w, i) => {
+    const cd = card(w, x0 + i * 24, 60);
+    cd.onclick = () => {
+      if (busy) return;
+      if (w === rounds[r]) { busy = true; cd.classList.add('good'); sfx.ok(); RD.tick(); r++; if (r < rounds.length) later(round, 900); else later(() => c.done(), 600); }
+      else { cd.classList.add('bad'); wobble(cd); sfx.no(); later(() => cd.classList.remove('bad'), 600); }
+    };
+    return cd;
+  });
+  let busy = false;
+  function round(first) {
+    busy = false;
+    cards.forEach(cd => cd.classList.remove('good', 'pop'));
+    if (!first) shuffle(cards.map((_, i) => i)).forEach((pos, i) => { cards[i].style.left = x0 + pos * 24 + '%'; });
+    later(() => say(rounds[r]), 500);
+  }
+  round(true);
+}
+S[11] = { bg: 'snow_meadow', go(n, c) { listenGame(['tooth', 'toothbrush'], n, c); } };
+// 12. Правда или нет: микроб называет картинку (иногда неверно)
+S[12] = { bg: 'snow_meadow', go(n, c) {
+  const words = ['tooth', 'toothbrush'];
+  const w0 = shuffle(words), rounds = shuffle([[w0[0], w0[0]], [w0[1], w0[0]], [w0[0], w0[1]]]);   // три раунда: одна правда, два обмана; назвать слова — на следующем слайде у ворот
+  let r = 0;
+  sph('germ_purple', 84, 32, 18, 'bob');
+  sidePeng('stand', n); sideDrag('think', n);
+  const RD = roundsBar(rounds.length);
+  function show() {
+    layer.querySelectorAll('.card,.btn:not(.next):not(.skip),.yn,.wordcard').forEach(x => x.remove());
+    if (r >= rounds.length) return c.done(true, 1500);
+    const [pic, said] = rounds[r];
+    const cd = card(pic, 50, 50);
+    btn(SPK, 50, 78, 'pink', () => say(said));
+    const y = el('button', 'yn y', '✓'); y.style.left = '31%'; y.style.top = '50%'; y.onclick = () => answer(pic === said, cd);
+    const no = el('button', 'yn n', '✗'); no.style.left = '70%'; no.style.top = '50%'; no.onclick = () => answer(pic !== said, cd);
+    later(() => say(said), 500);
+  }
+  function answer(right, cd) {
+    if (right) { cd.classList.add('good'); sfx.ok(); RD.tick(); r++; later(show, 900); } else { sfx.no(); wobble(cd); }
+  }
+  show();
+} };
+S[13] = gateSlide(['tooth', 'toothbrush']);
+
+// 14. Рыбалка: тень плавает, «Stop!» — когда тень под крючком
+S[14] = { bg: 'ice_fishing', go(n, c) {
+  const HX = 61, HY = 73;
+  // крючок на картинке — 96 % ширины и 84 % высоты; картинку ставим так, чтобы крючок висел над лункой
+  pengAt('pb_fishing', 45, 52.5, 60, '', true);   // сидит в снегу — тень не нужна
+  const hook = { remove() {} };
+  const shadow = el('img'); shadow.src = U('fish');
+  shadow.style.cssText = `position:absolute;top:${HY + 1}%;width:9%;transform:translate(-50%,-50%);filter:brightness(2.2) saturate(0) opacity(.55) blur(1px)`;
+  let t0 = performance.now(), stopped = false;
+  (function f(t) {
+    if (stopped || !shadow.isConnected) return;
+    const x = HX + Math.sin((t - t0) / 1000) * 12; shadow.style.left = x + '%';
+    shadow.style.transform = `translate(-50%,-50%) scaleX(${Math.cos((t - t0) / 1000) > 0 ? -1 : 1})`; requestAnimationFrame(f);
+  })(t0);
+  const b = btn('Stop!', 80, 26, 'pink', stop);
+  function stop() {
+    if (stopped) return;
+    const x = parseFloat(shadow.style.left);
+    if (Math.abs(x - HX) > 4) { wobble(b); sfx.no(); return; }
+    stopped = true; shadow.remove(); hook.remove(); b.remove(); sfx.ok();
+    sph('tube', HX, HY - 3, 12, 'pop glow');   // паста поймалась на крючок и висит на нём
+    later(() => c.done(), 1200);
+  }
+  c.step(stop);
+} };
+// 15. Toothpaste
+S[15] = { bg: 'ice_fishing', go(n) { wordcard('toothpaste'); sidePeng('stand', n); sideDrag('wow', n); } };
+
+// 16. Что под снежком: микроб накрывает ОДНУ вещь — какая спряталась?
+S[16] = { bg: 'snow_meadow', go(n, c) {
+  const words = ['tooth', 'toothbrush', 'toothpaste'];
+  const X = [36, 56, 76];
+  const order = shuffle([0, 1, 2]);
+  let round = 0, ball = null, cards = [];
+  pengAt('d_think', ...BLOW);
+  const RD = roundsBar(3);
+  cards = words.map((w, i) => card(w, X[i], 60));          // карточки появляются один раз и стоят все три раунда
+  function lay() {
+    layer.querySelectorAll('.snowball,.germ').forEach(x => x.remove());
+    cards.forEach(cd => cd.classList.remove('good', 'pop'));
+    later(hide, 2200);
+  }
+  async function hide() {
+    const i = order[round];
+    const g = sph('germ_purple', 50, 31, 16, 'pop germ');
+    await sleep(600);
+    g.style.transition = 'left .6s, top .6s'; g.style.left = X[i] + '%'; g.style.top = '40%';
+    await sleep(650);
+    ball = sph('snowball', X[i], 60, 30, 'click pop snowball'); sfx.snow();
+    cards[i].style.opacity = 0;
+    g.style.left = '110%'; g.style.top = '20%';
+    ball.onclick = reveal;
+  }
+  function reveal() {
+    if (!ball || ball.dataset.open) return; ball.dataset.open = 1;
+    const i = order[round];
+    const b = ball;
+    blowAt(X[i], 60, () => {
+      snowBurst(X[i], 60, 1, 14); b.style.transition = 'all .5s'; b.style.opacity = 0; b.style.scale = .5; later(() => b.remove(), 500);
+      cards[i].style.opacity = 1; cards[i].classList.add('good'); sfx.ok(); say(words[i]); RD.tick();
+      round++;
+      if (round < 3) later(lay, 2000); else later(() => c.done(), 1500);
+    }, 'd_happy');
+  }
+  c.step(reveal); c.step(reveal); c.step(reveal);
+  lay();
+} };
+// 17. Плитки: квадратики уходят сами
+S[17] = { bg: 'snow_meadow', go(n, c) {
+  const ws = shuffle(['tooth', 'toothbrush', 'toothpaste']);
+  let i = 0, tick = null;
+  sidePeng('think', n); sideDrag('think', n);
+  const RD = roundsBar(ws.length);
+  function show() {
+    layer.querySelectorAll('.tiles').forEach(x => x.remove());
+    if (i >= ws.length) return c.done();
+    const t = el('div', 'tiles pop', `<img src="${U(WORDS[ws[i]])}"><div class="grid">${'<i></i>'.repeat(16)}</div>`);
+    const tiles = shuffle([...t.querySelectorAll('i')]);
+    const openAll = () => {
+      if (t.dataset.done) return; t.dataset.done = 1; clearInterval(tick);
+      t.querySelectorAll('i').forEach(x => x.classList.add('gone')); sfx.ok(); say(ws[i]); RD.tick(); i++; later(show, 2000);
+    };
+    tick = setInterval(() => { const x = tiles.shift(); if (x) { x.classList.add('gone'); sfx.tick(); } if (!tiles.length) openAll(); }, 800);
+    timers.push(tick);
+    t.onclick = openAll;
+    c.steps = [openAll];
+  }
+  show();
+} };
+S[18] = gateSlide(['tooth', 'toothbrush', 'toothpaste']);
+
+// 19. Горка: ребёнок дует — снег сразу разлетается вправо, под ним стаканчик
+S[19] = { bg: 'ice_hill', go(n, c) {
+  pengAt('d_think', ...BLOW);
+  // стаканчик с самого начала стоит на горке, сугроб его закрывает
+  const ch = sz('cup', 1.3), top = 50;            // 50 % — плоская вершина горки
+  sph('cup', 51, top - ch / 2, ch);
+  const pile = sp('mound2', 51, top - 9, 20, 'click');
+  const blow = () => {
+    if (pile.dataset.gone) return; pile.dataset.gone = 1;
+    blowAt(51, 42, () => {
+      snowBurst(51, 42, 1, 40);
+      pile.style.transition = 'all .9s ease-out'; pile.style.opacity = 0; pile.style.transform = 'translate(-30%,-50%) scale(.5,.3)';
+      later(() => sfx.ok(), 500);
+      later(() => c.done(), 1600);
+    }, 'd_happy');
+  };
+  pile.onclick = blow; c.step(blow);
+} };
+S[20] = { bg: 'ice_hill', go(n) { wordcard('cup'); sidePeng('stand', n); sideDrag('stand', n); } };
+
+// 21. «Стоп!» на слух: звучит слово; «Stop!» — когда в рамке ИМЕННО эта вещь (Анна 22.12.2026)
+S[21] = { bg: 'snow_meadow', go(n, c) {
+  const words = ['tooth', 'toothbrush', 'toothpaste', 'cup'], order = shuffle(words);
+  let r = 0, last = '', since = 0, running = true, auto = false, spawnIn = 1300, t1 = performance.now();
+  const want = () => order[r];
+  // нужная вещь — не реже чем каждая третья; одинаковые подряд не едут
+  const nextWord = () => {
+    let w = want();
+    if (w === last || (since < 2 && Math.random() < .55)) { const o = words.filter(x => x !== want() && x !== last); w = o[Math.random() * o.length | 0]; }
+    since = w === want() ? 0 : since + 1; last = w; return w;
+  };
+  pengAt('ph_stand', 13, 42, 29, '', true);          // стоит за лентой
+  const belt = el('div', 'belt', '<div class="frame"></div>');
+  const dots = el('div', 'dots', words.map(w => `<i data-w="${w}"><img src="${U(WORDS[w])}"></i>`).join(''));
+  const items = [];
+  function spawn(x) {
+    const w = nextWord(), im = el('img', 'item', null, belt); im.src = U(WORDS[w]); im.dataset.w = w; im.dataset.x = x;
+    im.style.height = sz(w) / sz('toothbrush') * 82 + '%';   // на ленте — реальные пропорции
+    im.style.top = 92 - sz(w) / sz('toothbrush') * 41 + '%';   // все стоят на ленте
+    im.style.left = x + '%'; items.push(im);
+  }
+  spawn(26); spawn(9);
+  const inFrame = () => items.filter(im => Math.abs(+im.dataset.x - 50) < 9).sort((a, b) => Math.abs(+a.dataset.x - 50) - Math.abs(+b.dataset.x - 50))[0];
+  (function f(t) {
+    if (!belt.isConnected) return;
+    const dt = Math.min(t - t1, 50) * (auto ? 3.5 : 1); t1 = t;   // вкладка была в фоне — не «перепрыгиваем»
+    if (running) {
+      spawnIn -= dt; if (spawnIn <= 0) { spawn(-8); spawnIn += 2600; }
+      items.forEach(im => { im.dataset.x = +im.dataset.x + dt * .0065; im.style.left = im.dataset.x + '%'; if (+im.dataset.x > 112) im.remove(); });
+      for (let k = items.length - 1; k >= 0; k--) if (!items[k].isConnected) items.splice(k, 1);
+      if (auto) { const it = inFrame(); if (it && it.dataset.w === want() && Math.abs(+it.dataset.x - 50) < 2.5) stop(); }
+    }
+    requestAnimationFrame(f);
+  })(t1);
+  btn(SPK, 41, 31, 'pink', () => say(want()));
+  const b = btn('Stop!', 53, 31, 'pink', stop);
+  function stop() {
+    if (!running || r >= order.length) return;
+    const it = inFrame();
+    if (!it || it.dataset.w !== want()) { wobble(b); if (it) wobble(it); sfx.no(); return; }   // другая вещь — лента едет дальше
+    running = false; auto = false; it.style.filter = 'drop-shadow(0 0 14px #ffd23f)'; sfx.ok();
+    dots.querySelector(`[data-w="${it.dataset.w}"]`).classList.add('got'); r++;
+    if (r === order.length) { b.remove(); c.done(true, 3000); return; }
+    since = 1; later(() => { it.style.filter = ''; running = true; say(want()); }, 1900);
+  }
+  for (let k = 0; k < 4; k++) c.step(() => { if (r < order.length) auto = true; });   // Next сам дожидается нужной вещи
+  later(() => say(want()), 700);
+} };
+// 22. Show — живая игра
+S[22] = { bg: 'snow_meadow', go(n) {
+  pengAt('ph_stand', 8, 70, 27); pengAt('d_hold_v2', 92, 70, 27);
+  ['tooth', 'toothbrush', 'toothpaste', 'cup'].forEach((w, i) => { const cd = card(w, 23 + i * 18, 60); cd.onclick = () => { wobble(cd); say(w); }; });
+} };
+S[23] = gateSlide(['tooth', 'toothbrush', 'toothpaste', 'cup']);
+
+// 24. Главный микроб: сортировка — полезное в рюкзак пингвинёнка, сладости в мешок микроба;
+//     потом, как с остальными микробами, называем все вещи — они летят в него, он уменьшается (правки 64–65)
+S[24] = { bg: 'castle_dark', go(n, c) {
+  sidePeng('stand', n); sideDrag('stand', n);
+  const boss = sph('boss', 50, 40, 30, 'bob');
+  let scale = 1;
+  const setBoss = () => { boss.style.transition = 'height .45s'; boss.style.height = 30 * scale + '%'; };
+  const bag = sph('backpack', 28, 72, 24, 'click'), sack = sph('germ_sack', 74, 72, 24, 'click');
+  const RD = roundsBar(6);
+  const useful = new Set(['toothbrush', 'toothpaste', 'cup']);
+  const items = shuffle(['toothbrush', 'cake', 'toothpaste', 'candy', 'cup', 'soda']);
+  let cur = null, idx = 0, phase = 'sort', chips = [], named = 0;
+  function next() {
+    if (idx >= items.length) return later(attack, 600);
+    const w = items[idx++];
+    const h = sz(w, 1.1); cur = sph(WORDS[w] || w, 52, 82 - h / 2, h, 'pop hl'); cur.dataset.w = w;   // меньше рюкзака, стоит на снегу
+  }
+  function put(toBag) {
+    if (!cur || cur.dataset.busy) return;
+    const w = cur.dataset.w, ok = useful.has(w) === toBag, t = toBag ? bag : sack;
+    if (ok) {
+      const it = cur; cur = null; it.dataset.busy = 1; sfx.ok(); RD.tick(); it.classList.remove('hl');
+      it.style.transition = 'all .6s ease-in'; it.style.left = t.style.left; it.style.top = t.style.top; it.style.height = '5%'; it.style.opacity = 0;
+      wobble(t);
+      if (toBag) { scale -= .08; setBoss(); sfx.shrink(); wobble(boss); }
+      setTimeout(() => it.remove(), 650); later(next, 900);
+    } else {
+      sfx.no(); wobble(cur);
+      if (toBag) { scale = Math.min(1.3, scale + .08); setBoss(); sfx.grow(); }   // сладость в рюкзак — микроб подрастает
+    }
+  }
+  bag.onclick = () => put(true); sack.onclick = () => put(false);
+  // как у ворот: кружки со всеми вещами, ребёнок называет — вещь летит в микроба
+  function attack() {
+    phase = 'attack';
+    [bag, sack].forEach(x => { x.style.transition = 'opacity .5s'; x.style.opacity = 0; x.style.pointerEvents = 'none'; });
+    layer.querySelector('.rounds')?.remove();
+    const words = ['tooth', 'toothbrush', 'toothpaste', 'cup'];
+    chips = words.map((w, i) => {
+      const ch = el('div', 'chip pop', `<img src="${U(WORDS[w])}">`);
+      ch.style.left = 50 - (words.length - 1) * 4 + i * 8 + '%'; ch.style.top = '86%'; ch.dataset.w = w;
+      ch.onclick = () => fly(ch);
+      return ch;
+    });
+  }
+  async function fly(ch) {
+    if (ch.dataset.used) return; ch.dataset.used = 1;
+    say(ch.dataset.w); sfx.magic();
+    ch.style.transition = 'left .7s ease-in, top .7s ease-in, transform .7s'; ch.style.left = '50%'; ch.style.top = '40%';
+    ch.style.transform = 'translate(-50%,-50%) scale(.6)';
+    await sleep(700); ch.remove(); wobble(boss); scale -= .14; setBoss(); sfx.shrink();
+    if (++named === chips.length) later(() => c.done(), 700);   // маленький микроб убегает на следующем слайде
+  }
+  // «Next ▶»: каждое нажатие — одно действие (положить вещь куда надо / отправить следующую вещь в микроба)
+  const step = () => {
+    if (phase === 'sort') { if (cur && !cur.dataset.busy) put(useful.has(cur.dataset.w)); }
+    else { const ch = chips.find(x => !x.dataset.used); if (ch) fly(ch); }
+    if (!c.finished) c.steps.unshift(step);
+  };
+  c.step(step);
+  next();
+} };
+S[25] = { bg: 'castle_dark', go(n, c) {
+  sidePeng('stand', n); sideDrag('stand', n);
+  const s = sph('boss_scared', 50, 46, 12, 'pop');   // после всех вещей он совсем маленький
+  later(() => { s.style.transition = 'all 1.4s ease-in'; s.style.left = '120%'; s.style.top = '40%'; drawGermbar(false); sfx.win(); }, 900);
+  later(() => repose(() => { sidePeng('happy', n); sideDrag('happy', n); }), 1500);
+  later(() => c.done(), 2600);
+} };
+// 26–27. Финал: пингвинёнок одного размера и на одном месте на обоих слайдах
+const FIN = [37, 67, 42], FIND = [64, 67, 42];
+S[26] = { bg: 'castle_lights', go(n) { pengAt('ph_jump', ...FIN, 'bob'); pengAt('d_happy', ...FIND, 'bob'); sfx.win(); } };
+S[27] = { bg: 'castle_lights', go(n, c) {
+  const steps = [['Take a toothbrush!', 'pb_stand', 'd_wow'], ['Take some toothpaste!', 'ph_stand', 'd_hold_v2'], ['Brush, brush, brush!', 'ph_brush', 'd_brush_v2'], ['Smile!', 'ph_jump', 'd_happy']];
+  let k = 0;
+  const both = (a, b) => [pengAt(a, ...FIN, 'click'), pengAt(b, ...FIND, 'click')].forEach(e => { e.onclick = next; });
+  both('p_wave', 'd_think');                      // Дракоша ещё не умеет чистить зубы — думает, с чего начать
+  function next() {
+    if (k >= steps.length) return;
+    const [, img, dr] = steps[k];   // фраза на экране не показывается — её говорит учитель (решение Анны 22.10.2026)
+    // поза меняется на месте плавным перетеканием (как между слайдами), без покачивания
+    repose(() => both(img, dr));
+    k < 2 ? sfx.magic() : sfx.ok();
+    k++;
+    if (k === steps.length) c.done(true, 3600);
+  }
+  for (let i = 0; i < 4; i++) c.step(next);
+} };
+// 28. Если осталось время: три игры на выбор. Next в меню — к сертификату, в игре — следующее действие
+const BON = { teeth: false, balls: false, pairs: false };
+S[28] = { bg: 'snow_meadow', go(n, c) {
+  let run = 0;                                    // номер запуска: старые таймеры закрытой игры ничего не делают
+  const wipe = () => { run++; layer.querySelectorAll(':scope > :not(.next):not(.skip)').forEach(e => e.remove()); repose(() => {}); c.steps = []; c.nb.classList.remove('ready'); };
+  const guard = fn => { const r = run; return (...a) => { if (r === run) fn(...a); }; };
+  const over = id => { BON[id] = true; sfx.win(); c.steps = [menu]; later(guard(menu), 2600); };
+  const back = () => { const b = btn('← Games', 8, 21, 'pink', menu); b.style.fontSize = 'calc(var(--u)*1.6)'; };
+  let inGame = false; c.skip = () => { if (!inGame) return false; menu(); return true; };
+  function menu() {
+    wipe(); inGame = false; setBg('snow_meadow');
+    pengAt('ph_jump', 13, 68, 34); pengAt('d_happy', 88, 68, 34);
+    [['teeth', 'd_open'], ['balls', 'germ_green'], ['pairs', 'magic_tooth']].forEach(([id, im], i) => {
+      const cd = el('div', 'card bon pop' + (BON[id] ? ' good' : ''), id === 'pairs' ? `<div class="two"><i><img src="${U('cup')}" alt=""></i><i><img src="${U('cup')}" alt=""></i></div>` : `<img src="${U(im)}" alt="">` + (id === 'balls' ? `<img class="mini" src="${U('snowball')}" alt="">` : ''));
+      cd.style.left = 31 + i * 19 + '%'; cd.style.top = '48%';
+      cd.onclick = () => { ac(); wipe(); inGame = true; ({ teeth, balls, pairs })[id](); back(); };
+    });
+  }
+  // 1. Поймай микробов на зубках Дракоши: выскакивают по одному, one — four, последний — главный (Анна 22.12.2026)
+  function teeth() {
+    setBg('castle_lights');
+    const H = 275, IW = 1022 / 1538 * H * 9 / 16, L = 50 - IW * .492, T = 58 - H * .5;   // крупно мордочка
+    const face = sp('d_open', 50, 50, H, '', layer, 'h'); face.style.left = L + IW / 2 + '%'; face.style.top = T + H / 2 + '%';
+    const P = TEETH.map(([x, y]) => [L + IW * x, T + H * y]);
+    const bar = el('div', 'rounds cnt', '<b></b>'.repeat(4));
+    const spots = P.map(([x, y]) => { const d = el('div', 'stain'); d.style.left = x + '%'; d.style.top = y + '%'; d.style.opacity = 0; return d; });
+    const LIST = [['germ_green', 1, 15], ['germ_purple', 2, 15], ['germ_orange', 2, 15], ['boss', 3, 26]];   // имя, сколько раз чистим, размер
+    let k = 0, hits = 0, at = -1, g = null, busy = true, hopT = 0;
+    const br = sph('brush', 88, 36, 50); br.style.zIndex = 7; br.style.transition = 'left .45s, top .45s, transform .45s'; br.style.transformOrigin = '50% 12%';
+    const turn = a => { br.style.transform = `translate(-50%,-12%) rotate(${a}deg)`; }; turn(0);   // точка привязки — головка щётки
+    const free = () => shuffle([0, 1, 2, 3].filter(i => i !== at))[0];
+    const place = i => { at = i; const [x, y] = P[i]; g.style.left = x + '%'; g.style.top = y + '%'; later(guard(() => { spots[i].style.opacity = 1; }), 350); };
+    const tease = () => { clearTimeout(hopT); hopT = later(guard(() => { if (!busy) { hop(); tease(); } }), 4500); };   // долго не ловят — перескакивает сам
+    function hop() { sfx.jump(); g.animate([{ translate: '0 0' }, { translate: '0 -70%' }, { translate: '0 0' }], { duration: 420, easing: 'ease-in-out' }); place(free()); }
+    function out() {
+      const [im, , h] = LIST[k]; hits = 0; at = -1;
+      const i = free(); g = sph(im, 50, 50, h, 'click pop'); g.style.zIndex = 5; g.style.transition = 'left .4s, top .4s, height .4s'; place(i);
+      if (im === 'boss') { spots.forEach(d => { d.style.opacity = 1; }); sfx.grow(); } else sfx.pop();
+      g.onclick = hit; later(guard(() => { g.classList.remove('pop'); g.classList.add('wiggle2'); busy = false; tease(); }), 550);
+    }
+    function hit() {
+      if (busy) return; busy = true; clearTimeout(hopT);
+      const i = at, [x, y] = P[i], need = LIST[k][1], me = g;
+      br.src = U('brush_back'); br.style.left = x + '%'; br.style.top = y + '%'; turn(i % 2 ? -32 : 32);   // щетина — к зубам
+      later(guard(() => {
+        br.classList.add('rub'); [0, .22, .44].forEach(t => noise(t, .16, .09, 2600));
+        for (let q = 0; q < 10; q++) later(guard(() => { const f = el('div', 'foam'); f.style.left = x + (Math.random() - .5) * 9 + '%'; f.style.top = y + (Math.random() - .5) * 12 + '%'; later(() => f.remove(), 900); }), q * 60);
+        spots[i].style.opacity = 0; hits++;
+        if (hits < need) { if (k === 3) { me.style.height = 26 - hits * 6 + '%'; sfx.shrink(); } hop(); }   // ускользнул на другой зубик
+      }), 460);
+      later(guard(() => {
+        br.classList.remove('rub');
+        const st = el('div', 'shine pop', '✦'); st.style.left = x + (i % 2 ? 1.6 : -1.6) + '%'; st.style.top = y - 2 + '%'; later(() => st.remove(), 1300);
+        if (hits < need) { busy = false; tease(); return; }
+        me.classList.remove('wiggle2'); poof(me); later(() => me.remove(), 750);
+        const b = bar.children[k++]; b.textContent = k; b.classList.add('on', 'pop'); sfx.ok();
+        if (k < 4) return later(guard(() => { rest(); out(); }), 1000);
+        rest(); spots.forEach(d => { d.style.opacity = 0; });
+        P.forEach(([px, py], q) => later(guard(() => { const z = el('div', 'shine pop', '✦'); z.style.left = px + (q % 2 ? 1.6 : -1.6) + '%'; z.style.top = py - 2 + '%'; sfx.magic(); }), 250 + q * 220));
+        over('teeth');
+      }), 1250);
+    }
+    const rest = () => { br.src = U('brush'); br.style.left = '88%'; br.style.top = '36%'; turn(0); };
+    const step = () => { hit(); c.steps.push(step); };
+    c.steps = [step]; later(guard(out), 700);
+  }
+  // 2. Снежки в микробов: у микроба украденная вещь; ребёнок называет её — пингвинёнок кидает снежок из лапки
+  function balls() {
+    setBg('snow_meadow');
+    const X = [[32, 64], [47, 70], [63, 62], [77, 68]], MASK = 5;      // MASK — нижний край окошка: прячется за снегом
+    const RD = roundsBar(8), ME = [11, 70, 32], me = pengAt('p_jump', ...ME);
+    pengAt('d_fly', 92, 34, 24, 'bob', true);
+    const ws = [...shuffle(Object.keys(WORDS)), ...shuffle(Object.keys(WORDS))];
+    let r = 0, cur = null, lastX = -1, ball = null;
+    X.forEach(([x, y], i) => { const m = sp(i % 2 ? 'mound2' : 'mound1', x, y + 6, 16); m.style.zIndex = 3; });
+    // где кончик правой лапки, если пингвинёнка наклонить на a градусов (доли картинки p_jump: .95, .45)
+    const paw = a => {
+      const h = ME[2] * 9, w = h * 432 / 471, dx = (.95 - .5) * w, dy = (.45 - .5) * h, q = a * Math.PI / 180;   // сцена 1600×900
+      return [ME[0] + (dx * Math.cos(q) - dy * Math.sin(q)) / 16, ME[1] + (dx * Math.sin(q) + dy * Math.cos(q)) / 9];
+    };
+    const hold = () => { const [x, y] = paw(0); ball = sph('snowball', x, y - 1.5, 7, 'pop'); ball.style.zIndex = 9; ball.style.filter = 'drop-shadow(0 0 3px #3f86c4) drop-shadow(0 2px 3px rgba(40,90,150,.5))'; };
+    function up() {
+      let i; do i = Math.random() * 4 | 0; while (i === lastX); lastX = i;
+      const [x, y] = X[i], g = el('div', 'hole'); g.style.left = x + '%'; g.style.top = y + MASK + '%';
+      g.innerHTML = `<img class="g" src="${U(GERMS[r % 4])}" alt=""><div class="chipin"><img src="${U(WORDS[ws[r]])}" alt=""></div>`;
+      requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add('up')));
+      snowBurst(x, y - 2, .25, 7); sfx.pop(); cur = { g, x, y: y - 8 };
+      later(guard(() => { g.classList.add('show'); g.onclick = hit; }), 420);
+    }
+    function hit() {
+      if (!cur || cur.busy || !ball || !cur.g.classList.contains('show')) return; const t = cur, b = ball; t.busy = true; ball = null;
+      b.classList.remove('pop'); const live = guard(() => 1), t0 = performance.now(), WIND = 300, SW = 130, FLY = 460;
+      let rel = null;
+      (function f(now) {
+        if (!b.isConnected) { me.style.rotate = ''; return; }
+        const d = now - t0;
+        if (d < WIND + SW) {                                        // замах назад — и вперёд
+          const a = d < WIND ? -20 * Math.sin(d / WIND * Math.PI / 2) : -20 + 32 * (d - WIND) / SW;
+          me.style.rotate = a + 'deg'; const [px, py] = paw(a); b.style.left = px + '%'; b.style.top = py - 1.5 + '%';
+          return requestAnimationFrame(f);
+        }
+        if (!rel) { rel = [parseFloat(b.style.left), parseFloat(b.style.top)]; sfx.jump(); }
+        const k = Math.min(1, (d - WIND - SW) / FLY);
+        me.style.rotate = 12 * (1 - k) + 'deg';
+        b.style.left = rel[0] + (t.x - rel[0]) * k + '%'; b.style.top = rel[1] + (t.y - rel[1]) * k - Math.sin(Math.PI * k) * 20 + '%';
+        if (k < 1) return requestAnimationFrame(f);
+        b.remove(); me.style.rotate = ''; if (!t.g.isConnected) return;
+        snowBurst(t.x, t.y, 1, 16); sfx.ok(); say(ws[r]); RD.tick(); t.g.classList.remove('show', 'up'); later(() => t.g.remove(), 600);
+        cur = null; r++; if (r < 8) { later(guard(hold), 450); later(guard(up), 1150); } else over('balls');
+      })(t0);
+    }
+    const step = () => { hit(); c.steps.push(step); };
+    c.steps = [step]; later(guard(hold), 200); later(guard(up), 700);
+  }
+  // 3. Найди пару: четыре вещи и два друга
+  function pairs() {
+    setBg('snow_meadow');
+    const kinds = ['tooth', 'toothbrush', 'toothpaste', 'cup', 'peng', 'drag'], pic = { peng: 'p_wave', drag: 'd_wave' };
+    const deck = shuffle([...kinds, ...kinds]); let open = [], got = 0, lock = false;
+    const cs = deck.map((w, i) => {
+      const q = el('div', 'mem', `<div class="in"><div class="bk"><img src="${U('snowball')}" alt=""></div><div class="fr"><img src="${U(pic[w] || WORDS[w])}" alt=""></div></div>`);
+      q.style.left = 20 + (i % 6) * 12 + '%'; q.style.top = (i < 6 ? 37 : 65) + '%'; q.dataset.w = w; q.onclick = () => flip(q); return q;
+    });
+    function flip(q) {
+      if (lock || q.classList.contains('on')) return;
+      q.classList.add('on'); sfx.tick(); open.push(q); if (open.length < 2) return;
+      const [a, b] = open; open = []; lock = true;
+      if (a.dataset.w === b.dataset.w) later(guard(() => { [a, b].forEach(e => e.classList.add('ok')); sfx.ok(); if (AW.has(a.dataset.w)) say(a.dataset.w); lock = false; if (++got === 6) over('pairs'); }), 500);
+      else later(guard(() => { [a, b].forEach(e => e.classList.remove('on')); lock = false; }), 1300);
+    }
+    // Next: открывает одну пару
+    const step = () => { if (!lock) { const a = open[0] || cs.find(q => !q.classList.contains('on')); const b = a && cs.find(q => q !== a && q.dataset.w === a.dataset.w); if (b) { if (!open[0]) flip(a); flip(b); } } c.steps.push(step); };
+    c.steps = [step];
+  }
+  later(menu, 0);
+} };
+const AW = new Set(Object.keys(WORDS)), TEETH = [[.447, .486], [.535, .486], [.464, .520], [.518, .520]];   // центры зубов на d_open, доли картинки
+
+// 29. Сертификат
+S[29] = { bg: 'castle_lights', go(n) {
+  const cd = el('div', 'cert pop', `<h2>Защитник Зубного замка</h2><h3>Tooth Castle Hero</h3><input placeholder="Имя героя" maxlength="22"><p>прогнал всех микробов и выучил слова<br>tooth · toothbrush · toothpaste · cup</p>`);
+  const pi = el('img', 'peng', null, cd); pi.src = U('ph_jump');
+  const di = el('img', 'peng dr', null, cd); di.src = U('d_happy');
+  const lg = el('div', 'logo', '<span class="sk"><b>SPLAT</b><i>KIDS</i></span><span class="x">×</span><span class="ws">WowSpeak</span>', cd);   // тот же общий логотип
+  lg.style.cssText = 'justify-content:center;margin-top:calc(var(--u)*1.6)';
+  sfx.win();
+} };
+
+// 29. Обратная связь: на экране только пингвинёнок — варианты, что понравилось, учитель предлагает устно
+S[30] = { bg: 'castle_lights', go(n) { pengAt('ph_stand', ...FIN); pengAt('d_hold_v2', ...FIND); } };
+// 31. Прощание и рисунок (карточку «7 дней» Анна убрала 22.12.2026: никого пока не зазываем)
+S[31] = { bg: 'castle_lights', go(n) {
+  pengAt('p_wave', 39, 67, 40, 'bob'); pengAt('d_wave', 62, 67, 40, 'bob');
+  const b = el('div', 'card pop draw', `<div class="sheet"><img src="${U('p_wave')}" alt=""><img src="${U('d_wave')}" alt=""></div>
+    <svg class="pen" viewBox="0 0 120 30"><path d="M4 15 26 5v20z" fill="#f6cfa0"/><path d="M4 15l8-3.6v7.2z" fill="#e3262f"/><path d="M26 5h74v20H26z" fill="#ff5a5f"/><path d="M26 12h74v6H26z" fill="#ff8a8d"/><path d="M100 5h8v20h-8z" fill="#c9d3df"/><path d="M108 5h4a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-4z" fill="#ffb3c1"/></svg>
+    <b>Нарисуй пингвинёнка<br>и Дракошу</b>`);
+  b.style.left = '83%'; b.style.top = '48%';
+  sfx.win();
+} };
+
+/* ---------- навигация ---------- */
+const TOTAL = 31;
+const GAME = new Set([2, 28, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16, 17, 18, 19, 21, 23, 24, 25, 27]);
+let cur = 0, bgFront = 1;
+function setBg(name) {
+  const a = $('#bg' + bgFront), b = $('#bg' + (3 - bgFront));
+  if (a.dataset.n === name) return;
+  b.src = U(name); b.dataset.n = name; b.style.opacity = 1; a.style.opacity = 0; bgFront = 3 - bgFront; $('#bdrop').style.backgroundImage = `url(${U(name)})`;
+}
+function go(n) {
+  if (n < 1 || n > TOTAL) return;
+  timers.splice(0).forEach(t => { clearTimeout(t); clearInterval(t); });
+  // плавный переход: старый слой гаснет, новый проявляется
+  const old = layer;
+  old.id = ''; old.classList.add('fade'); old.style.pointerEvents = 'none'; setTimeout(() => old.remove(), 550);
+  layer = document.createElement('div'); layer.className = 'layer fade'; layer.id = 'slide';
+  stage.insertBefore(layer, $('#top'));
+  // земля (льдинки, сугробы) — отдельный слой под пингвинёнком, чтобы он стоял на льдинке, а не за ней
+  const oldG = ground; oldG.id = ''; oldG.classList.add('fade'); setTimeout(() => oldG.remove(), 550);
+  ground = document.createElement('div'); ground.className = 'layer fade'; ground.id = 'ground';
+  stage.insertBefore(ground, PL);
+  requestAnimationFrame(() => requestAnimationFrame(() => { layer.classList.remove('fade'); ground.classList.remove('fade'); }));
+  cur = n;
+  killed = GATES.filter(g => g < n).length;     // сколько микробов уже прогнано к этому слайду
+  drawGermbar(n < 25);
+  $('#germbar').style.opacity = n < 4 || n > 25 ? 0 : 1;   // до завязки и после победы над микробами — не показываем
+  const s = S[n];
+  setBg(s.bg);
+  ctx = newCtx(n);
+  [...PL.children].forEach(e => { if (!e.dataset.gone) e.dataset.stale = 1; });
+  s.go(n, ctx);
+  [...PL.children].forEach(e => { if (e.dataset.stale) { delete e.dataset.stale; fadeOut(e); } });
+  // «Next ▶» на каждом слайде: один шаг вперёд — следующее действие задания, а если шагов нет — следующий слайд
+  // на последнем слайде Next — праздничный звук и прыжок пингвинёнка (дальше слайдов нет)
+  { const nb = btn('Next ▶', 92, 91, 'sun', n < TOTAL ? forward : () => { sfx.win(); PL.querySelectorAll('img.peng').forEach(wobble); }); nb.classList.add('next'); ctx.nb = nb;
+    // Skip — задание пропускается целиком; из бонус-игры возвращает к выбору игр
+    if (n < TOTAL) btn('Skip', 82.5, 91, 'skip', () => { ac(); if (ctx.skip && ctx.skip()) return; go(cur + 1); }); }
+  // слайд без игры: дальше можно и нажатием на пингвинёнка
+  if (!GAME.has(n) && n < TOTAL)
+    PL.querySelectorAll('img.peng').forEach(pi => { if (pi.dataset.stale) return; pi.classList.add('click'); pi.onclick = () => go(n + 1); });
+  $('#pageno span').textContent = `${n} / ${TOTAL}`;
+}
+// ▶: пока у задания есть шаги — выполняет следующий шаг; когда шагов нет — следующий слайд
+let fwdLock = 0;
+function forward() {
+  // пока идёт анимация предыдущего шага (прыжок, полёт) — повторное нажатие не съедает следующий шаг
+  const now = performance.now(); if (now < fwdLock) return;
+  ac(); const st = ctx && ctx.steps.shift();
+  if (st) { st(); fwdLock = now + 750; } else go(cur + 1);
+}
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); forward(); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(cur - 1);
+});
+stage.addEventListener('pointerdown', () => ac(), { once: true });
+$('#bPrev').onclick = () => go(cur - 1); 
+const PLAN = "<!DOCTYPE html><html lang=\"ru\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>План урока — Healthy Smile — «Пингвинёнок и Дракоша» (4–6)<\/title><\/head><body style=\"margin:0;background:#f6f8fc;color:#1d2a50;font:15px/1.5 'Segoe UI',Arial,sans-serif\"><div style=\"max-width:1240px;margin:0 auto;padding:20px 16px\"><h3 style=\"margin:0 0 2px;color:#2c4fa8;font-size:22px\">📋 Healthy Smile — «Пингвинёнок и Дракоша» (4–6)<\/h3>\n<!--dl--><div style=\"margin:6px 0 8px\"><a href=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/lessons/splat/plans/splat_healthy_smile_4-6_v1.docx\" download style=\"display:inline-block;margin:0 8px 6px 0;padding:7px 14px;border-radius:10px;background:#2c6bed;color:#fff;text-decoration:none;font-weight:700;font-size:14px\">⬇ Скачать план (Word)<\/a><a href=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/lessons/splat/plans/splat_healthy_smile_4-6_v1.pdf\" download style=\"display:inline-block;margin:0 8px 6px 0;padding:7px 14px;border-radius:10px;background:#e8403b;color:#fff;text-decoration:none;font-weight:700;font-size:14px\">⬇ Скачать план (PDF)<\/a><\/div><!--/dl-->\n<div style=\"color:#7a86a8;margin:0 0 10px\">SPLAT Kids × WowSpeak · урок-игра: прогоняем микробов из Зубного замка и учимся чистить зубы<\/div>\n<table style=\"width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 10px\"><tr>\n<td style=\"width:52%;vertical-align:top;background:#fff;border:1px solid #e3e9f5;border-radius:12px;padding:10px 12px\"><div style=\"font-size:12px;font-weight:700;color:#7a86a8;text-transform:uppercase;letter-spacing:.04em\">🎯 Цель<\/div><div style=\"margin-top:4px\"><span style=\"display:inline-block;background:#eef3fb;color:#2c4fa8;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;font-weight:600\">tooth<\/span><span style=\"display:inline-block;background:#eef3fb;color:#2c4fa8;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;font-weight:600\">toothbrush<\/span><span style=\"display:inline-block;background:#eef3fb;color:#2c4fa8;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;font-weight:600\">toothpaste<\/span><span style=\"display:inline-block;background:#eef3fb;color:#2c4fa8;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;font-weight:600\">cup<\/span><div style=\"font-size:13px;margin-top:4px\">повторяем: one – four, yes / no, stop, happy / sad · <i>What is it? · Brush, brush, brush! · Smile!<\/i><\/div><\/div><\/td>\n<td style=\"width:16%;vertical-align:top;background:#fff;border:1px solid #e3e9f5;border-radius:12px;padding:10px 12px\"><div style=\"font-size:12px;font-weight:700;color:#7a86a8;text-transform:uppercase;letter-spacing:.04em\">⏱ Длительность<\/div><div style=\"margin-top:4px\"><b style=\"font-size:18px\">20–25 мин<br><span style=\"font-size:13px;font-weight:400\">с бонусами 30<\/span><\/b><\/div><\/td>\n<td style=\"width:16%;vertical-align:top;background:#fff;border:1px solid #e3e9f5;border-radius:12px;padding:10px 12px\"><div style=\"font-size:12px;font-weight:700;color:#7a86a8;text-transform:uppercase;letter-spacing:.04em\">👥 Уровень<\/div><div style=\"margin-top:4px\"><b style=\"font-size:15px\">4–6, нулевой — ученик не читает<\/b><\/div><\/td>\n<td style=\"width:16%;vertical-align:top;background:#fff;border:1px solid #e3e9f5;border-radius:12px;padding:10px 12px\"><div style=\"font-size:12px;font-weight:700;color:#7a86a8;text-transform:uppercase;letter-spacing:.04em\">🧭 Экранов<\/div><div style=\"margin-top:4px\"><b style=\"font-size:18px\">31<\/b><\/div><\/td>\n<\/tr><\/table>\n<div style=\"background:#fff;border:1px solid #e3e9f5;border-radius:12px;padding:10px 14px;margin:0 0 10px\"><div style=\"font-size:12px;font-weight:700;color:#7a86a8;text-transform:uppercase;letter-spacing:.04em\">📖 Сюжет<\/div><div style=\"margin-top:4px\">Микробы захватили Зубной замок, где живёт пингвинёнок. На помощь прилетает его друг Дракоша. Вместе они находят четыре вещи: волшебный зубик, щётку, пасту и стаканчик. Каждая прогоняет по микробу, а главного микроба прогоняют все вместе. В финале ребёнок учит друзей чистить зубы и получает сертификат. Историю рассказываем по-русски, слова — по-английски.<\/div><\/div>\n<div style=\"background:#fff6d8;border-left:5px solid #f2b705;border-radius:10px;padding:10px 14px;margin:0 0 14px\"><b>⏳ Не успеваете?<\/b> <b>Skip<\/b> внизу пропускает задание целиком, <b>Next<\/b> делает один шаг за ученика. Легче всего пропустить слайды 7, 12, 17 и 22 и бонусы. Ворота (8, 13, 18, 23) и чистку зубов (27) лучше оставить.<\/div>\n<div style=\"background:#fff;border:1px solid #e3e9f5;border-left:5px solid #8a6cff;border-radius:10px;padding:10px 14px;margin:0 0 14px\"><div style=\"font-size:12px;font-weight:700;color:#7a86a8;text-transform:uppercase;letter-spacing:.04em\">🔊 Проверьте произношение<\/div><div style=\"margin-top:4px\"><span style=\"display:inline-block;min-width:31%;margin:2px 1% 2px 0;white-space:nowrap\"><b>tooth<\/b> <span style=\"color:#5b6890;font-family:'Segoe UI','Lucida Sans Unicode',Arial,sans-serif\">/tuːθ/<\/span><\/span><span style=\"display:inline-block;min-width:31%;margin:2px 1% 2px 0;white-space:nowrap\"><b>toothbrush<\/b> <span style=\"color:#5b6890;font-family:'Segoe UI','Lucida Sans Unicode',Arial,sans-serif\">/ˈtuːθbrʌʃ/<\/span><\/span><span style=\"display:inline-block;min-width:31%;margin:2px 1% 2px 0;white-space:nowrap\"><b>toothpaste<\/b> <span style=\"color:#5b6890;font-family:'Segoe UI','Lucida Sans Unicode',Arial,sans-serif\">/ˈtuːθpeɪst/<\/span><\/span><span style=\"display:inline-block;min-width:31%;margin:2px 1% 2px 0;white-space:nowrap\"><b>penguin<\/b> <span style=\"color:#5b6890;font-family:'Segoe UI','Lucida Sans Unicode',Arial,sans-serif\">/ˈpeŋɡwɪn/<\/span><\/span><span style=\"display:inline-block;min-width:31%;margin:2px 1% 2px 0;white-space:nowrap\"><b>dragon<\/b> <span style=\"color:#5b6890;font-family:'Segoe UI','Lucida Sans Unicode',Arial,sans-serif\">/ˈdræɡən/<\/span><\/span><span style=\"display:inline-block;min-width:31%;margin:2px 1% 2px 0;white-space:nowrap\"><b>germs<\/b> <span style=\"color:#5b6890;font-family:'Segoe UI','Lucida Sans Unicode',Arial,sans-serif\">/dʒɜːmz/<\/span><\/span><\/div><\/div>\n<table style=\"width:100%;border-collapse:collapse;font-size:13px;line-height:1.4\">\n<tr style=\"background:#2c6bed;color:#fff\"><th style=\"padding:8px 8px;text-align:left;font-size:12px;font-weight:700;vertical-align:bottom;width:34px\">№<\/th><th style=\"padding:8px 8px;text-align:left;font-size:12px;font-weight:700;vertical-align:bottom;width:24%\">Что делаем<\/th><th style=\"padding:8px 8px;text-align:left;font-size:12px;font-weight:700;vertical-align:bottom;width:15%\">🗣 Слова учителя<\/th><th style=\"padding:8px 8px;text-align:left;font-size:12px;font-weight:700;vertical-align:bottom;width:15%\">💬 Suggested answers<\/th><th style=\"padding:8px 8px;text-align:left;font-size:12px;font-weight:700;vertical-align:bottom;width:14%\">💡 Комментарий<\/th><th style=\"padding:8px 8px;text-align:left;font-size:12px;font-weight:700;vertical-align:bottom;width:12%\">⏳ Если мало времени<\/th><th style=\"padding:8px 8px;text-align:left;font-size:12px;font-weight:700;vertical-align:bottom;width:12%\">👥 В группе<\/th><\/tr>\n<tr><td colspan=\"7\" style=\"padding:10px 12px;background:#eef3fb;color:#2c4fa8;font-weight:700;border-bottom:1px solid #e3e9f5\">👋 Знакомство и история<span style=\"font-weight:400;color:#5b6890\"> — слайды 1–4, 2–3 минуты<\/span><\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">1<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/01.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Привет, пингвинёнок!<\/b><br>Пингвинёнок машет лапкой. Знакомимся, спрашиваем, как дела.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Hello! I'm … What's your name?<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Are you happy or sad?<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Say: Hello, Penguin!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">I'm Masha.<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Happy!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Hello, Penguin!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Жесты: happy — широко улыбаемся, руки вверх; sad — трём глаза кулачками. Не понял — повторите вопрос по-русски.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Один вопрос и Next.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Каждый говорит своё имя, пингвинёнку машем вместе.<\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">2<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/02.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Прилетает Дракоша<\/b><br>Next (или нажать на пингвинёнка) — прилетает друг Дракоша. <i>«Смотри, кто прилетел в гости! Это Дракоша, друг пингвинёнка».<\/i><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Look! Who is it?<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Say: Hello, Dragon!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Дракоша!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Hello, Dragon!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Второй Next — следующий слайд.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Просто поздороваться.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Здороваемся хором.<\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">3<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/03.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Зубной замок<\/b><br>На экране только замок. <i>«Что это? Замок! Обычный или зубной? Здесь живёт пингвинёнок».<\/i><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Look! What is it?<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Замок!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Зубной!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">История — по-русски, английское — короткими фразами.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Объединить со слайдом 4.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\"><\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">4<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/04.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Замок захватили микробы<\/b><br>Перед воротами микробы, друзья грустят. <i>«Микробы захватили замок и не пускают пингвинёнка домой. Поможем их прогнать?»<\/i><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Are they happy or sad?<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Let's help!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Sad!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Да!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Микробы сверху экрана — счётчик: сколько осталось прогнать.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Не сокращать: это завязка урока.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\"><\/td><\/tr>\n<tr><td colspan=\"7\" style=\"padding:10px 12px;background:#eef3fb;color:#2c4fa8;font-weight:700;border-bottom:1px solid #e3e9f5\">🦷 Tooth<span style=\"font-weight:400;color:#5b6890\"> — слайды 5–8, 3 минуты<\/span><\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">5<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/05.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Прыгаем по льдинкам<\/b><br>Дракоша с неба показывает на сундук. На каждый счёт — нажать на льдинку (или Next), пингвинёнок прыгает. <i>«Ой, что-то блестит! Допрыгаем?»<\/i><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">One, two, three, four!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">One, two, three, four!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Цифра появляется на каждом прыжке. Показываем пальцы.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\"><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Считаем по очереди: один ребёнок — одно число.<\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">6<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/06.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Сундук: tooth<\/b><br>Нажать на сундук: вылетает волшебный зубик, открывается карточка.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">What is it?<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Tooth! Say: tooth!<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Whisper: tooth. Loud: TOOTH!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">tooth (шёпотом, громко)<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Слово на карточке <b>само не звучит<\/b> — его говорит учитель; кнопка с динамиком — запись. Жест: пальчик на свои зубки.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Повторить один раз.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Хором, потом по одному.<\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">7<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/07.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Обратно к замку<\/b><br>Прыгаем по льдинкам назад.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">One, two, three, four!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">One, two, three, four!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\"><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Skip — сразу к воротам.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\"><\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">8<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/08.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Ворота: прогоняем микроба<\/b><br>Внизу кружки с найденными вещами. Ребёнок называет вещь, учитель нажимает на неё: она летит в микроба. Названы все — микроб исчезает. <i>«Возвращаемся к замку! Назовём всё, что нашли, и микроб убежит!»<\/i><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">What is it?<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Louder! Tooth!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">TOOTH!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Слово звучит в тот момент, когда вещь летит, — после ответа ребёнка. <\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Не сокращать: это повтор слов, 20–30 секунд.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Каждый называет по одной вещи.<\/td><\/tr>\n<tr><td colspan=\"7\" style=\"padding:10px 12px;background:#eef3fb;color:#2c4fa8;font-weight:700;border-bottom:1px solid #e3e9f5\">🪥 Toothbrush<span style=\"font-weight:400;color:#5b6890\"> — слайды 9–13, 4–5 минут<\/span><\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">9<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/09.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Что в сугробах?<\/b><br>Нажимать на сугробы по одному: Дракоша дует тёплым воздухом, снег тает. Внутри ботинок, рыбка, сосулька и щётка. <i>«Что нам поможет прогнать микробов?»<\/i><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Look! Yes or no?<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">No!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">No!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">No!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Yes!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Отметок «верно / неверно» нет: ребёнок решает сам. Вместе подуем: ф-ф-ф!<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Открыть два сугроба, второй — самый правый, там щётка.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Каждый выбирает свой сугроб.<\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">10<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/10.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Карточка: toothbrush<\/b><br>Знакомимся со словом.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">What is it? Toothbrush!<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Say: toothbrush!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">toothbrush + жест<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Жест: чистим зубы. Само не звучит, запись — по кнопке с динамиком.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\"><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\"><\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">11<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/11.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Послушай и выбери<\/b><br>Урок называет слово, ребёнок показывает картинку, учитель нажимает. Три раунда.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Listen!<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Circle!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">показывает или обводит картинку<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Обводить можно инструментом «Комментировать» в Zoom. Карточки меняются местами.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Сделать один раунд и Skip.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Раунд — одному ребёнку, остальные показывают «класс».<\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">12<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/12.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Микроб обманывает<\/b><br>Микроб называет картинку — иногда неверно. Ребёнок решает, учитель нажимает ✓ или ✗. Три раунда. <i>«Микроб хочет нас обмануть!»<\/i><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Tooth? Yes or no?<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">No! What is it?<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Yes!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">No! Toothbrush!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Одна правда и два обмана, порядок каждый раз разный.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Можно пропустить.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Все отвечают жестом: киваем или мотаем головой.<\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">13<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/13.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Ворота: прогоняем микроба<\/b><br>Внизу кружки с найденными вещами. Ребёнок называет вещь, учитель нажимает на неё: она летит в микроба. Названы все — микроб исчезает. <i>«Возвращаемся к замку! Назовём всё, что нашли, и микроб убежит!»<\/i><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">What is it?<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Say it louder!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Tooth!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Toothbrush!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Слово звучит в тот момент, когда вещь летит, — после ответа ребёнка. <\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Не сокращать: это повтор слов, 20–30 секунд.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Каждый называет по одной вещи.<\/td><\/tr>\n<tr><td colspan=\"7\" style=\"padding:10px 12px;background:#eef3fb;color:#2c4fa8;font-weight:700;border-bottom:1px solid #e3e9f5\">🧴 Toothpaste<span style=\"font-weight:400;color:#5b6890\"> — слайды 14–18, 4–5 минут<\/span><\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">14<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/14.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Рыбалка<\/b><br>Под водой плавает тень. Ребёнок кричит «Stop!», когда она под крючком, — учитель нажимает Stop. <i>«Кто-то плывёт…»<\/i><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Look!<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Say: stop!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Stop!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Мимо — кнопка вздрагивает, пробуем ещё. Next ловит сразу.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Next.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\"><\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">15<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/15.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Карточка: toothpaste<\/b><br>Пингвинёнок ловил рыбку, а выловил пасту!<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">What is it? Toothpaste!<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Say: toothpaste!<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Show me toothpaste!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">toothpaste + жест<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Жест: выдавливаем пасту на щётку.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\"><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\"><\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">16<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/16.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Что под снежком?<\/b><br>Микроб накрывает снежком одну из трёх вещей. Ребёнок вспоминает какую, учитель нажимает на снежок — Дракоша его растапливает. Три раунда.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">What is it?<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Remember!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Toothpaste!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Tooth!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Toothbrush!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Дайте посмотреть на карточки две секунды — потом микроб прячет.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Один раунд и Skip.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Кто первый вспомнил, тот и называет.<\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">17<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/17.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Плитки<\/b><br>Квадратики исчезают сами, ребёнок угадывает как можно раньше. Нажать на картинку — открыть сразу. Три картинки.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">What is it? Guess!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Toothbrush!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Next тоже открывает картинку.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Можно пропустить.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Угадываем наперегонки.<\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">18<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/18.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Ворота: прогоняем микроба<\/b><br>Внизу кружки с найденными вещами. Ребёнок называет вещь, учитель нажимает на неё: она летит в микроба. Названы все — микроб исчезает. <i>«Возвращаемся к замку! Назовём всё, что нашли, и микроб убежит!»<\/i><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">What is it?<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Say it louder!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Tooth!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Toothbrush!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Toothpaste!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Слово звучит в тот момент, когда вещь летит, — после ответа ребёнка. <\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Не сокращать: это повтор слов, 20–30 секунд.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Каждый называет по одной вещи.<\/td><\/tr>\n<tr><td colspan=\"7\" style=\"padding:10px 12px;background:#eef3fb;color:#2c4fa8;font-weight:700;border-bottom:1px solid #e3e9f5\">🥤 Cup<span style=\"font-weight:400;color:#5b6890\"> — слайды 19–23, 4 минуты<\/span><\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">19<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/19.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Подуем!<\/b><br>Дракоша дует вместе с ребёнком, снег слетает с горки — под ним стаканчик.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Let's blow!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">дует: ф-ф-ф!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Нажать, когда ребёнок подул.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\"><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Дуем все вместе.<\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">20<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/20.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Карточка: cup<\/b><br>Знакомимся со словом.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">What is it? Cup!<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Say: cup!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">cup + жест<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Жест: держим стаканчик и пьём.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\"><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\"><\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">21<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/21.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Лента: Stop!<\/b><br>Звучит слово. Вещи едут по ленте; когда <b>именно эта<\/b> вещь в красной рамке, ребёнок кричит «Stop!», учитель нажимает. Четыре слова, каждое по разу.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Listen! Cup!<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Is it a cup?<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">What is it?<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">No!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Stop!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Cup!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Динамик повторяет слово. В рамке другая вещь — остановка не засчитывается, лента едет дальше. Next сам дожидается нужной вещи: лента едет быстрее.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Поймать две вещи и Skip.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Слово — одному ребёнку, потом следующему.<\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">22<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/22.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Show me<\/b><br>Учитель называет — ребёнок показывает жест.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Show me tooth! Show me cup!<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Faster!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">показывает жесты<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Живая игра: на экране карточки-подсказки. Нажать на карточку — она прозвучит.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Можно пропустить.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Меняемся: теперь командует ребёнок.<\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">23<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/23.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Ворота: прогоняем микроба<\/b><br>Внизу кружки с найденными вещами. Ребёнок называет вещь, учитель нажимает на неё: она летит в микроба. Названы все — микроб исчезает. <i>«Возвращаемся к замку! Назовём всё, что нашли, и микроб убежит!»<\/i><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">What is it?<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Say it louder!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Tooth!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Toothbrush!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Toothpaste!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Cup!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Слово звучит в тот момент, когда вещь летит, — после ответа ребёнка. <\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Не сокращать: это повтор слов, 20–30 секунд.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Каждый называет по одной вещи.<\/td><\/tr>\n<tr><td colspan=\"7\" style=\"padding:10px 12px;background:#eef3fb;color:#2c4fa8;font-weight:700;border-bottom:1px solid #e3e9f5\">👑 Главный микроб и победа<span style=\"font-weight:400;color:#5b6890\"> — слайды 24–27, 3–4 минуты<\/span><\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">24<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/24.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Полезное или вредное?<\/b><br>Вещи появляются по одной: полезное — в рюкзак пингвинёнка, сладости — в мешок микроба. Нажать на рюкзак или мешок. Потом называем четыре вещи, они летят в микроба, и он уменьшается. <i>«Он хитрый: подсовывает сладости!»<\/i><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Good for teeth? Yes or no?<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">What is it?<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Yes!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">No!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Tooth! Toothbrush! Toothpaste! Cup!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Сладость в рюкзак — микроб подрастает. Названия сладостей не учим.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Next сам кладёт вещь куда надо.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Вещь — ребёнку по очереди.<\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">25<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/25.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Микроб убегает<\/b><br>Совсем маленький микроб убегает, друзья радуются.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Hooray! Bye-bye, germs!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Ура!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Bye-bye!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\"><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\"><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\"><\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">26<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/26.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Замок свободен<\/b><br>В замке зажглись огни. <i>«Пингвинёнок дома! А чтобы микробы не вернулись, научим друзей чистить зубки».<\/i><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Are they happy?<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Yes! Happy!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\"><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Сразу Next.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\"><\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">27<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/27.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Чистим зубки вместе<\/b><br>Четыре нажатия: берём щётку, берём пасту, чистим, улыбаемся. Герои меняют позу, ребёнок повторяет движения.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Take a toothbrush!<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Take some toothpaste!<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Brush, brush, brush!<\/div><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Smile!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">повторяет движения<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Brush, brush, brush!<\/div><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Smile!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Фразы на экране не написаны — их говорит учитель. Можно взять настоящую щётку.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Не сокращать: главное действие урока.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Чистим зубы все вместе.<\/td><\/tr>\n<tr><td colspan=\"7\" style=\"padding:10px 12px;background:#eef3fb;color:#2c4fa8;font-weight:700;border-bottom:1px solid #e3e9f5\">🎁 Если осталось время<span style=\"font-weight:400;color:#5b6890\"> — слайд 28, 5–8 минут; времени нет — сразу Skip или Next<\/span><\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">28<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/28.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Три бонус-игры<\/b><br>Выбор из трёх игр, описание — ниже в «Бонусах». Кнопка «← Games» или Skip возвращают к выбору, Next в меню — к сертификату.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Which game?<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">показывает картинку<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Next внутри игры делает один шаг за ученика.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Весь слайд можно пропустить.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Ходим по очереди.<\/td><\/tr>\n<tr><td colspan=\"7\" style=\"padding:10px 12px;background:#eef3fb;color:#2c4fa8;font-weight:700;border-bottom:1px solid #e3e9f5\">🏅 Финал<span style=\"font-weight:400;color:#5b6890\"> — слайды 29–31, 2 минуты<\/span><\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">29<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/29.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Сертификат<\/b><br>Впишите имя ребёнка. Скажите, что получилось лучше всего.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Well done! You are a hero!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Ура!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Имя вписывается нажатием на строку.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\"><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\">Впишите имена через запятую.<\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">30<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/30.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Что понравилось?<\/b><br>Обсуждаем урок по-русски: <i>«Было легко или сложно? Что понравилось больше всего?»<\/i><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Easy or difficult?<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Понравилось …<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Затрудняется — предложите: льдинки, рыбалка, лента, снежки.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\">Один вопрос.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\"><\/td><\/tr>\n<tr><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;font-weight:700;color:#e8403b;text-align:center\">31<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><img src=\"https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/splat/plan/4-6/31.webp\" alt=\"\" width=\"180\" style=\"width:100%;max-width:180px;height:auto;border-radius:8px;display:block;margin:0 0 6px;border:1px solid #e3e9f5\"><b>Пока!<\/b><br>Друзья машут на прощание. <i>«Чисти зубки утром и вечером! И нарисуй пингвинёнка с Дракошей».<\/i><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#eaf7ee;color:#1a7a3a;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Goodbye!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top\"><div style=\"background:#e9f1ff;color:#1f5fbf;border-radius:10px;padding:4px 8px;margin:0 0 4px;font-style:italic\">Goodbye!<\/div><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fbf7ee;font-size:12.5px\">Рисунок — по желанию.<\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#fff6e0;font-size:12.5px\"><\/td><td style=\"padding:8px 8px;border-bottom:1px solid #e3e9f5;vertical-align:top;color:#6b6255;background:#f3f0fb;font-size:12.5px\"><\/td><\/tr>\n<\/table>\n<div style=\"background:#fff;border:1px solid #e3e9f5;border-radius:12px;padding:10px 14px;margin:12px 0 0\"><div style=\"font-size:12px;font-weight:700;color:#7a86a8;text-transform:uppercase;letter-spacing:.04em\">Слова урока<\/div><div style=\"margin-top:4px\"><span style=\"display:inline-block;background:#eef3fb;color:#2c4fa8;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;font-weight:600\">tooth<\/span><span style=\"display:inline-block;background:#eef3fb;color:#2c4fa8;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;font-weight:600\">toothbrush<\/span><span style=\"display:inline-block;background:#eef3fb;color:#2c4fa8;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;font-weight:600\">toothpaste<\/span><span style=\"display:inline-block;background:#eef3fb;color:#2c4fa8;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;font-weight:600\">cup<\/span><\/div><\/div>\n<div style=\"background:#fff;border:1px solid #e3e9f5;border-radius:12px;padding:10px 14px;margin:12px 0 0\"><div style=\"font-size:12px;font-weight:700;color:#7a86a8;text-transform:uppercase;letter-spacing:.04em\">Фразы учителя<\/div><div style=\"margin-top:4px\"><span style=\"display:inline-block;background:#eef3fb;color:#2c4fa8;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;font-weight:600\">What is it?<\/span><span style=\"display:inline-block;background:#eef3fb;color:#2c4fa8;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;font-weight:600\">Say: …!<\/span><span style=\"display:inline-block;background:#eef3fb;color:#2c4fa8;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;font-weight:600\">Look!<\/span><span style=\"display:inline-block;background:#eef3fb;color:#2c4fa8;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;font-weight:600\">Listen!<\/span><span style=\"display:inline-block;background:#eef3fb;color:#2c4fa8;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;font-weight:600\">Show me …!<\/span><span style=\"display:inline-block;background:#eef3fb;color:#2c4fa8;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;font-weight:600\">Yes or no?<\/span><span style=\"display:inline-block;background:#eef3fb;color:#2c4fa8;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;font-weight:600\">Brush, brush, brush!<\/span><span style=\"display:inline-block;background:#eef3fb;color:#2c4fa8;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;font-weight:600\">Smile!<\/span><\/div><\/div>\n<div style=\"background:#fff;border:1px solid #e3e9f5;border-radius:12px;padding:10px 14px;margin:12px 0 0\"><div style=\"font-size:12px;font-weight:700;color:#7a86a8;text-transform:uppercase;letter-spacing:.04em\">Бонусы — если осталось время<\/div><div style=\"margin-top:4px\"><div style=\"margin:3px 0\">🎁 <b>🦷 Микробы на зубках<\/b> — микробы по одному выскакивают на зубики Дракоши. Говорим «Brush, brush, brush!» и нажимаем на микроба — щётка его счищает. Некоторые успевают перепрыгнуть на другой зуб. Считаем one – four, последний — главный микроб: его чистим три раза. В конце — «Smile!»<\/div><div style=\"margin:3px 0\">🎁 <b>❄️ Снежки в микробов<\/b> — из-за сугроба выглядывает микроб с вещью. «What is it?» — ребёнок называет, учитель нажимает на микроба, пингвинёнок кидает снежок; 8 микробов<\/div><div style=\"margin:3px 0\">🎁 <b>🃏 Найди пару<\/b> — 12 карточек: четыре слова, пингвинёнок и Дракоша. Открываем по две и называем<\/div><\/div><\/div>\n<div style=\"background:#fff;border:1px solid #e3e9f5;border-radius:12px;padding:10px 14px;margin:12px 0 0\"><div style=\"font-size:12px;font-weight:700;color:#7a86a8;text-transform:uppercase;letter-spacing:.04em\">Кнопки<\/div><div style=\"margin-top:4px\"><div style=\"margin:3px 0\"><span style=\"display:inline-block;background:#1d2a50;color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700\">Next ▶<\/span> один шаг: следующее действие в игре, а когда игра закончена — следующий слайд; после игры урок сам листает дальше через 3 секунды<\/div><div style=\"margin:3px 0\"><span style=\"display:inline-block;background:#1d2a50;color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700\">Skip<\/span> пропустить слайд целиком; в бонус-игре — вернуться к выбору<\/div><div style=\"margin:3px 0\"><span style=\"display:inline-block;background:#1d2a50;color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700\">←<\/span> назад на один слайд (рядом с номером слайда)<\/div><div style=\"margin:3px 0\"><span style=\"display:inline-block;background:#1d2a50;color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700\">План<\/span> этот план, открывается отдельным окном<\/div><div style=\"margin:3px 0\"><span style=\"display:inline-block;background:#1d2a50;color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700\">⛶<\/span> урок на весь экран<\/div><\/div><\/div><\/div><\/body><\/html>";
+$('#bPlan').onclick = () => {
+  const W = Math.min(1250, screen.availWidth - 80), H = Math.min(900, screen.availHeight - 80);
+  const w = window.open('', 'splat_plan', `popup=yes,width=${W},height=${H},left=${screen.availWidth - W - 20},top=30,resizable=yes,scrollbars=yes`);
+  if (!w) { alert('Разрешите всплывающие окна, чтобы открыть план урока.'); return; }
+  w.document.write(PLAN); w.document.close();
+  // в файле для проверки план вшит целиком — отдаём его с нормальным именем
+  w.document.querySelectorAll('a[href^="data:"]').forEach(x => fetch(x.href).then(r => r.blob()).then(b => { x.href = URL.createObjectURL(b); }));
+};
+$('#bFull').onclick = () => document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen?.();
+
+// все картинки заранее в кэш — чтобы на слайдах ничего не «доезжало» после показа
+const ALL = ['d_wave','d_happy','d_sad','d_wow','d_fly','d_blow','d_think','d_hold_v2','d_brush_v2','d_open','castle_dark','castle_lights','ice_sea','snow_meadow','ice_fishing','ice_hill','p_wave','p_jump','p_happy','p_sad','p_point','p_surprised','pb_stand','pb_jump','pb_fishing','ph_stand','ph_jump','ph_brush','brush_back',
+  'magic_tooth','brush','tube','cup','boot','fish','icicle','cake','candy','soda','snowball','floe1','floe2','mound1','mound2','chest_closed','chest_open','germ_green','germ_purple','germ_orange','germ_blue','boss','boss_scared','backpack','germ_sack'];
+{ let ok = 0; const all = [...ALL.map(U), M + 'logo_splat.webp', M + 'logo_wowspeak.webp'].filter(x => !(IMG && x.startsWith(M)));
+  const bar = $('#load .bar i');
+  Promise.all([...all.map(u => new Promise(r => { const i = new Image(), t = setTimeout(r, 20000); i.onload = i.onerror = () => { clearTimeout(t); r(); }; i.src = u; (window._keep ||= []).push(i); })),
+    ...Object.keys(WORDS).map(w => new Promise(r => { const a = audio[w] = new Audio(AUD ? AUD[w] : A + w + '.mp3'); a.preload = 'auto'; a.oncanplaythrough = a.onerror = r; setTimeout(r, 6000); a.load(); }))
+  ].map(p => p.then(() => { bar.style.width = ++ok / (all.length + 4) * 100 + '%'; }))).then(() => { go(1); const l = $('#load'); l.style.opacity = 0; setTimeout(() => l.remove(), 550); }); }
+</script>
+</body>
+</html>
