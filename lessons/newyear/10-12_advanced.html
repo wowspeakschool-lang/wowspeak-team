@@ -953,12 +953,13 @@ const TOUR=[["the living room",[35,49.5,67,87]],["the kitchen",[67,49.5,89.5,87]
 SETUP.look=()=>{const s=stageBg($("lookStage"),"s2_house_lit");showScreen("look");let i=-1;setDots(TOUR.length,0);
   const hl=el("div","room-hl");s.appendChild(hl);
   const cap=el("div","plate room-cap");cap.innerHTML="🏠 <span class='gold'>What can you see?</span>";s.parentNode.appendChild(cap);stopper.push(()=>{cap.remove();s.style.transform="";});
-  const zoom=r=>{const b=s.getBoundingClientRect();const k=Math.min(1.3,1916*1.15/b.width*1);   /* never more than ~1.15 screen px per picture px */
+  /* measure the picture at rest: it may still be moving from the last room */
+  const zoom=r=>{const old=getComputedStyle(s).transform;s.style.transition="none";s.style.transform="none";const b=s.getBoundingClientRect();s.style.transform=old;void s.offsetWidth;s.style.transition="";const k=Math.min(1.3,1916*1.15/b.width*1);   /* never more than ~1.15 screen px per picture px */
     const cx=b.width*(r[0]+r[2])/200,cy=b.height*(r[1]+r[3])/200;const tx=window.innerWidth/2-b.left-k*cx,ty=(window.innerHeight/2+30)-b.top-k*cy;
     const mx=Math.max(Math.min(tx,-b.left),window.innerWidth-b.left-k*b.width),my=Math.max(Math.min(ty,-b.top+0),window.innerHeight-b.top-k*b.height);
     s.style.transform=k>1.01?"translate("+mx+"px,"+my+"px) scale("+k+")":"";};
   const go=()=>{if(i>=TOUR.length-1){s.style.transform="";hl.style.opacity=0;cap.innerHTML="🏠 <span class='gold'>What a beautiful house!</span>";setDots(TOUR.length,TOUR.length);markStepDone();return;}
-    i++;const [nm,r]=TOUR[i];hl.style.opacity=1;hl.style.left=r[0]+"%";hl.style.top=r[1]+"%";hl.style.width=(r[2]-r[0])+"%";hl.style.height=(r[3]-r[1])+"%";s.style.transform="";requestAnimationFrame(()=>zoom(r));setDots(TOUR.length,i);sWhoosh(.4);
+    i++;const [nm,r]=TOUR[i];hl.style.opacity=1;hl.style.left=r[0]+"%";hl.style.top=r[1]+"%";hl.style.width=(r[2]-r[0])+"%";hl.style.height=(r[3]-r[1])+"%";requestAnimationFrame(()=>zoom(r));setDots(TOUR.length,i);sWhoosh(.4);
     cap.innerHTML=(READ?"<span class='gold'>"+nm+"</span> — ":"🔍 ")+(ADV?"What can you see? <span class='gold'>There is… / There are…</span>":"What can you see?");};
   later(go,700);s.onclick=()=>{if(!stepComplete)go();};
   roundNext=()=>{clearGameTimers();go();};};
