@@ -104,13 +104,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events
 .pan p{margin:0;font-size:14px;text-align:center;color:#5b5670;min-height:1.4em}
 @media(prefers-reduced-motion:reduce){canvas{display:none}.world{transition:none}.a,.g,.f,.bulb,.globe,.halo,.P.on .globe,.P.on .halo,.on .a,.P.on .g,.P.on .f,.on .box .f,.P.on .bulb{animation:none;opacity:1;transform:none}.sway,.hop{animation:none}}
 #lo{position:absolute;inset:0;z-index:30;background:#2A0CB8;color:#fff;display:grid;align-content:center;justify-items:center;gap:14px;text-align:center;padding:30px;transition:opacity .6s}
-#lo.off{opacity:0;pointer-events:none}#lo img{width:46%;animation:fl 2.4s ease-in-out infinite alternate}#lo b{font:800 26px/1.15 var(--head);text-transform:uppercase}#lo p{margin:0;font:500 17px/1.4 var(--text);color:#DCD5FF;max-width:300px}
-@keyframes fl{to{transform:translateY(-8px)}}@media(prefers-reduced-motion:reduce){#lo img{animation:none}}
+#lo.off{opacity:0;pointer-events:none}#lo>img{width:46%}#lg{position:relative;width:58%;max-width:270px;aspect-ratio:300/360;transform-origin:50% 95%;animation:fl 2.4s ease-in-out infinite alternate}#lg img{position:absolute;left:0;top:0;width:100%}#lc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#lo.shk #lg{animation:shk .95s ease-in-out}#lo b{font:800 26px/1.15 var(--head);text-transform:uppercase}#lo p{margin:0;font:500 17px/1.4 var(--text);color:#DCD5FF;max-width:300px}
+@keyframes fl{to{transform:translateY(-8px)}}@keyframes shk{0%,100%{transform:rotate(0)}12%{transform:rotate(-9deg)}28%{transform:rotate(9deg)}44%{transform:rotate(-8deg)}60%{transform:rotate(7deg)}78%{transform:rotate(-3deg)}}@media(prefers-reduced-motion:reduce){#lg{animation:none}}
 </style>
 </head><body><button class="side" id="pv" aria-label="Назад">←</button>
 <main class="phone" id="ph" aria-label="Сторис: итоги 2026 года">
 <div class="world far" id="far"></div><div class="world" id="near"></div><canvas id="cv"></canvas>
-<div id="lo"><img src="art/globeIn.webp" alt=""><b>Собираем твой год</b></div>
+<div id="lo"><div id="lg"><img src="art/globeIn.webp" alt=""><img src="art/globeOut.webp" alt=""></div><b>Встряхиваем шар…</b><canvas id="lc"></canvas></div>
 <div class="bars" id="bars"></div>
 <img class="logo w" src="art/logo_white.webp" alt="WowSpeak"><img class="logo c" src="art/logo.webp" alt="">
 <button class="pause" id="pa" aria-label="Пауза"></button>
@@ -254,7 +254,17 @@ new ResizeObserver(size).observe(ph);size();btn();show(0);requestAnimationFrame(
  if(!ok)return say('Не получилось загрузить','Проверьте интернет и обновите страницу.');
  if(!d)return say('История не нашлась','Напишите куратору, и мы пришлём новую ссылку.');
  const im=u=>new Promise(r=>{const i=new Image;i.onload=i.onerror=r;i.src=`art/${u}.webp`}),nap=ms=>new Promise(r=>setTimeout(r,ms));
- await Promise.race([Promise.all([...['far','town','moon','g0','g1','logo_white','mount'].map(im),document.fonts.load("800 40px 'Fira Sans Condensed'",'ТВОЙ 2026'),document.fonts.load("500 16px Jost",'год'),document.fonts.load("700 30px Caveat",'привет')]),nap(7000)]);
- START(d);lo.classList.add('off');setTimeout(()=>lo.remove(),700)})();
+ await Promise.race([Promise.all([...['far','town','moon','g0','g1','logo_white','mount','globeIn','globeOut'].map(im),document.fonts.load("800 40px 'Fira Sans Condensed'",'ТВОЙ 2026'),document.fonts.load("500 16px Jost",'год'),document.fonts.load("700 30px Caveat",'привет')]),nap(7000)]);
+ // шар встряхивается, из него поднимается метель — и начинается история
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!document.hidden)await new Promise(done=>{
+  const c=document.getElementById('lc'),g=document.getElementById('lg'),B=lo.getBoundingClientRect(),G=g.getBoundingClientRect(),q=Math.min(2,devicePixelRatio||1),W=c.width=B.width*q,H=c.height=B.height*q,x=c.getContext('2d');
+  const cx=(G.left-B.left+G.width/2)*q,cy=(G.top-B.top+G.width*.49)*q,R0=G.width*.4*q,F=[...Array(260)].map(()=>{const a=Math.random()*6.283,r=Math.sqrt(Math.random())*R0;return{x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r,a,v:.25+Math.random(),s:(1.2+Math.random()*3.4)*q,w:(Math.random()-.5)*3}});
+  const dot=document.createElement('canvas');dot.width=dot.height=64;{const y=dot.getContext('2d'),r=y.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.45,'rgba(255,255,255,.9)');r.addColorStop(1,'rgba(255,255,255,0)');y.fillStyle=r;y.fillRect(0,0,64,64)}
+  lo.classList.add('shk');const t0=performance.now(),far=Math.hypot(W,H)*.75;let fin=0;const end=()=>{if(!fin){fin=1;done()}};setTimeout(end,3200);
+  const f=n=>{if(fin)return;const t=(n-t0)/1000;x.clearRect(0,0,W,H);const k=Math.max(0,t-.45)/1.35,e=k*k*(3-2*Math.min(1,k));x.fillStyle='#fff';
+   for(const p of F){const d=e*far*p.v,b=p.a+p.w*e;x.globalAlpha=Math.min(1,t*3)*.95;const z=p.s*(1+e*5)*1.35;x.drawImage(dot,p.x+Math.cos(b)*d+Math.sin(t*9+p.a)*3*q-z,p.y+Math.sin(b)*d-Math.sin(Math.min(1,t)*3.14)*R0*.5*p.v-z,z*2,z*2)}
+   if(k>.45){x.globalAlpha=Math.min(1,(k-.45)/.5);x.fillRect(0,0,W,H)}
+   if(k>=1)return end();requestAnimationFrame(f)};requestAnimationFrame(f)});
+ START(d);lo.classList.add('off');setTimeout(()=>lo.remove(),900)})();
 </script>
 </body></html>
