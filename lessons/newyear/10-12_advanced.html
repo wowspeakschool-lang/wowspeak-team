@@ -1154,7 +1154,8 @@ const WINS=[[33.3,32.5],[50.5,31.5],[67.3,32.5],[33.2,64],[67.4,64]];
 const WIN_BOX=[[30.2,24.6,36.6,40],[47.2,23.8,53.8,39],[64.2,24.6,70.6,40],[30,55.5,36.5,72.5],[64.2,55.5,70.8,72.5]];
 SETUP.lights=()=>{const s=stageBg($("litStage"),"s3_front_dark");showScreen("lights");
   const ws=shuffle(LIGHT_WORDS).slice(0,5);const order=shuffle([0,1,2,3,4]);let i=0;setDots(5,0);
-  const ask=el("div","plate top");s.parentNode.appendChild(ask);stopper.push(()=>{ask.remove();showSay(false);});
+  const ask=el("div","plate top");ask.style.top="auto";ask.style.bottom="max(13%,96px)";s.parentNode.appendChild(ask);   /* under the windows, on the path: at the top it covered the middle window */
+  const rd=$("roundDots");rd.classList.add("top");stopper.push(()=>{ask.remove();showSay(false);rd.classList.remove("top");});
   const lits=WIN_BOX.map(b=>{const l=pic("s4_front_party","lit-win");l.style.clipPath="inset("+b[1]+"% "+(100-b[2])+"% "+(100-b[3])+"% "+b[0]+"%)";s.appendChild(l);return l;});
   const tags=WINS.map((p,k)=>{const t=el("div","win-tag");t.style.left=p[0]+"%";t.style.top=p[1]+"%";t.appendChild(pic(PIC[ws[k]]));t.dataset.w=ws[k];s.appendChild(t);
     t.onclick=()=>{if(stepComplete||t.classList.contains("done"))return;if(ws[k]!==ws[order[i]]){bump(t);return;}hit(k);};return t;});
