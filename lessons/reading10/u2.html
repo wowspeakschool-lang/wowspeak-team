@@ -146,6 +146,11 @@ main{padding:2px 18px 6px}.card{padding:22px 40px 22px}
 /* Навигация: ← и → по краям — соседнее задание; Next посередине — следующее действие (03.12.2026) */
 .nav{position:relative;justify-content:space-between}.mid{display:flex;flex-direction:column;align-items:center;gap:6px}
 .nb.go{min-width:200px;height:58px}.dots i{cursor:pointer}
+/* вычитка 25.12.2026: ключ — одной строкой; длинная скороговорка не рвёт строки; слово не вылезает из карточки */
+@media (min-width:701px){.keybar{flex-wrap:nowrap}.keybar .k{flex:1 1 46px;min-width:0;max-width:46px}.keybar .k img{width:100%;max-width:34px}}
+.keybar{overflow:hidden}
+.chant{white-space:nowrap}.chant.long{font-size:clamp(24px,3.3vw,42px)}
+.dw .word{font-size:clamp(36px,4.2vw,56px)}
 
 /* уроки 1–2: новые механики тренировки (Анна 09.12.2026, «50 ок») */
 .chip{border-radius:18px;padding:12px 22px;background:#FAF8FE;border:2.5px solid var(--line);font-family:Lexend;font-weight:800;font-size:32px;color:var(--ink)}
@@ -243,7 +248,7 @@ if (D.n === 1) {
  add({ t: 'Tricky words', html: () => `${lab('Tricky words')}<h1>Read.</h1>
  <div class="row" style="gap:20px">${D.trickyOld.map(w => `<button class="tile word" data-step style="min-width:170px;padding:26px" onclick="say('${w}')">${w}</button>`).join('')}</div>` });
  add({ t: 'Chant', html: () => `${lab('Chant')}<h1>Read. Slow… then fast!</h1>
- <div class="chant" id="ch2">${D.chantOld}</div>${chantBtns('ch2')}` });
+ <div class="chant${D.chantOld.split('<br>').some(l => l.length > 32) ? ' long' : ''}" id="ch2">${D.chantOld}</div>${chantBtns('ch2')}` });
  const SR = D.speed;
  add({ t: 'Speed run', plus: true, html: () => `${lab('+ Speed run', 'plus')}<h1>Read fast!</h1>
  <div class="tile" style="max-width:520px;margin:0 auto;padding:24px"><div class="big" id="sr" style="min-height:120px">⏱</div><div class="timer" id="srt">0.0 s</div>
@@ -253,7 +258,7 @@ if (D.n === 1) {
   let best = null; try { best = +localStorage.getItem('rc10_best_u' + D.n) || null; } catch (e) {} if (best) f.textContent = '🏆 Best: ' + best.toFixed(1) + ' s';
   b.onclick = () => { if (n < 0) { b.dataset.step = 'r'; t0 = Date.now(); window._tm = setInterval(() => tt.textContent = ((Date.now() - t0) / 1000).toFixed(1) + ' s', 100); b.textContent = 'Next'; }
    n++; if (n < SR.length) { w.textContent = SR[n]; return; }
-   clearInterval(window._tm); const sec = (Date.now() - t0) / 1000; w.textContent = '🏁';
+   clearInterval(window._tm); const sec = Math.round((Date.now() - t0) / 100) / 10; tt.textContent = sec.toFixed(1) + ' s'; w.textContent = '🏁';
    if (!best || sec < best) { best = sec; try { localStorage.setItem('rc10_best_u' + D.n, sec); } catch (e) {} f.innerHTML = `<span class="good">🏆 New record: ${sec.toFixed(1)} s!</span>`; } else f.textContent = `${sec.toFixed(1)} s · best ${best.toFixed(1)} s`;
    b.style.display = 'none'; ag.style.display = ''; n = -1; };
   ag.onclick = () => { ag.style.display = 'none'; b.style.display = ''; b.textContent = 'Start'; b.dataset.step = 'r'; w.textContent = '⏱'; tt.textContent = '0.0 s'; }; } });
@@ -265,7 +270,7 @@ NEW.forEach((l, n) => add({ t: 'New code · ' + l, newl: l, html: () => `${lab(`
   <div class="nc-safe"><div class="nc-lock"><div class="lk">🔒</div><div class="qq">?</div></div>
    <div class="nc-op"><div class="nc-big">${l.toUpperCase()}<span>${l}</span></div>
     <div class="nc-say">Big <b>${l.toUpperCase()}</b>, small <b>${l}</b>. Sound <b>/${ANCHOR[l][2]}/</b>.</div>
-    <div class="word" style="font-size:clamp(40px,4.6vw,60px)"><span style="color:var(--red)">${ANCHOR[l][0][0]}</span>${ANCHOR[l][0].slice(1)}</div>
+    <div class="word" style="font-size:${ANCHOR[l][0].length > 8 ? '44px' : 'clamp(40px,4.6vw,60px)'}"><span style="color:var(--red)">${ANCHOR[l][0][0]}</span>${ANCHOR[l][0].slice(1)}</div>
     <button class="btn soft" style="margin-top:8px" onclick="event.stopPropagation();sound('${l}')">🔊 /${ANCHOR[l][2]}/</button></div></div>
  </div>`, after: () => { const nc = document.getElementById('nc'); nc.onclick = () => { if (nc.classList.contains('open')) return; nc.classList.add('open'); document.getElementById('sym').classList.add('unlock'); sound(l); opened.add(l); flyToKey(l); }; } }));
 function flyToKey(l) {
@@ -325,7 +330,7 @@ if (D.n === 1) {
  trickyRead();
  // Bingo: учитель (или кнопка 🔊) называет слово, ученик находит его в сетке 3×3
  add({ t: 'Bingo', html: () => `${lab('Bingo')}<h1>Listen. Find it. Bingo!</h1>
- <div class="row" style="gap:34px;align-items:center"><div id="bg" style="display:grid;grid-template-columns:repeat(3,160px);gap:12px">${D.bingo.map(w => `<button class="chip" data-w="${w}" style="height:96px;font-size:40px">${w}</button>`).join('')}</div>
+ <div class="row" style="gap:34px;align-items:center"><div id="bg" style="display:grid;grid-template-columns:repeat(3,160px);gap:12px">${D.bingo.map(w => `<button class="chip" data-w="${w}" style="height:96px;font-size:40px;padding:0">${w}</button>`).join('')}</div>
  <div style="width:250px;text-align:center"><button class="btn" id="bgc" data-step="r" style="font-size:24px;padding:14px 26px">🔊 Call</button><div class="row" style="margin-top:10px"><button class="btn soft" id="bgr">🔁 Again</button></div><div class="fb" id="bgf" style="margin-top:14px;min-height:70px"></div></div></div>`,
   after: () => { const g = document.getElementById('bg'), f = document.getElementById('bgf'), c = document.getElementById('bgc'); const order = [...D.bingo].sort(() => Math.random() - .5); let k = -1, bingo = false;
    const cell = w => g.querySelector(`[data-w="${w}"]`);
@@ -390,7 +395,7 @@ if (D.n === 1) {
  dictation();
 }
 // ===== сюжет — одинаковый во всех уроках =====
-add({ t: 'Decode', html: () => `${lab('🔐 Decode')}<h1>Tap the new code. Read!</h1>
+add({ t: 'Decode', html: () => `${lab('🔐 Decode')}<h1>${D.n > 5 ? 'Tap the code. Read!' : 'Tap the new code. Read!'}</h1>
  <div class="tile" style="padding:30px;background:var(--pur-s);border-color:#DCD3FF">${coded(D.message, 'msg', 58, OLD)}</div><div class="fb" id="msgf"></div>`,
  after: () => { const left = () => document.querySelectorAll('#msg .gl.nw:not(.done)').length;
   document.querySelectorAll('#msg .gl.nw').forEach(g => g.dataset.step = ''); document.querySelectorAll('#msg .gl.nw').forEach(g => g.onclick = () => { g.querySelector('.lt').textContent = g.dataset.c; g.classList.add('done'); sound(g.dataset.l); if (!left()) document.getElementById('msgf').innerHTML = '<span class="good" style="font-size:26px">🔓 Read the message!</span>'; }); } });
@@ -399,7 +404,7 @@ add({ t: 'Story', html: () => `${lab('Story')}<h1>${D.n === 1 ? 'Read the note f
  <div class="story" style="flex:1;min-width:280px${D.n === 1 ? ';background:#FFFDF6;border:2px dashed #D9C9A8;border-radius:18px;padding:18px 24px;transform:rotate(-1deg)' : ''}">${D.story.map(tw).join('<br>')}${D.n === 1 ? '<div style="text-align:right;font-size:.7em;color:var(--mute);margin-top:6px">— Agent X</div>' : ''}</div></div>` });
 add({ t: 'True or false?', html: () => `${lab('Story')}<h1>True or false?</h1><div class="tfwrap"><div class="story tfstory">${D.story.map(tw).join('<br>')}</div><div class="tfq">
  ${D.tf.map(([q, y]) => `<div class="tf"><span>${q}</span><button class="btn ok" ${y ? 'data-step' : ''} onclick="tfAns(this,${y},1)">True</button><button class="btn no" ${y ? '' : 'data-step'} onclick="tfAns(this,${y},0)">False</button></div>`).join('')}</div></div>` });
-add({ t: 'Chant', html: () => `${lab('Chant')}<h1>Read. Slow… then fast!</h1><div class="chant" id="ch3">${D.chant.split('<br>').slice(0, 2).join('<br>')}</div>${chantBtns('ch3')}` });
+add({ t: 'Chant', html: () => `${lab('Chant')}<h1>Read. Slow… then fast!</h1><div class="chant${D.chant.split('<br>').slice(0, 2).some(l => l.length > 32) ? ' long' : ''}" id="ch3">${D.chant.split('<br>').slice(0, 2).join('<br>')}</div>${chantBtns('ch3')}` });
 add({ t: 'Now I can', html: () => `${lab('✔ Mission complete', 'ok')}<h1>Now I can…</h1>
  <div class="row" style="gap:26px;align-items:center">
   <div style="max-width:560px;width:100%">${['read ' + NEW.join(', '), ...D.can, 'write new letters and words', 'decode a secret message'].map(t => `<button class="tile" data-step style="display:flex;align-items:center;gap:14px;width:100%;margin:8px 0;text-align:left;font-size:24px;font-weight:700" onclick="this.querySelector('.ck').textContent='✅'"><span class="ck" style="font-size:30px">⬜</span>I can ${t}</button>`).join('')}</div>
@@ -455,7 +460,7 @@ function fixAns(b, k, w, bad) { const row = b.closest('.tf'); if (w[k] !== bad[k
 
 function hearAns(b, y, a, w) { b.closest('.tile').querySelector('.fb').innerHTML = y === a ? `<span class="good">✔ ${w}</span>` : `<span class="bad">✘ ${w}</span>`; }
 function tfAns(b, y, a) { b.parentElement.querySelectorAll('button').forEach(x => x.classList.add('stepped')); b.parentElement.querySelectorAll('button').forEach(x => x.style.opacity = .35); b.style.opacity = 1; b.textContent = (y === a ? '✔ ' : '✘ ') + b.textContent.replace(/^[✔✘] /, ''); }
-function rfAns(a) { if (rfN >= RF.length || window.rfBusy) return; window.rfBusy = true; if (rfN === RF.length - 1) document.getElementById('rfa').disabled = true; const [w, y] = RF[rfN]; if (a === y) rfOk++; document.getElementById('rff').innerHTML = (a === y ? '<span class="good">✔ ' : '<span class="bad">✘ ') + w + (y ? ' — real' : ' — fake') + '</span>'; rfN++; setTimeout(() => { window.rfBusy = false; if (rfN < RF.length) document.getElementById('rf').textContent = RF[rfN][0]; else { document.getElementById('rf').textContent = '🏁'; document.getElementById('rfa').disabled = true; document.getElementById('rfa').style.visibility = 'hidden'; document.getElementById('rff').innerHTML = `<span class="good">${rfOk} / ${RF.length}</span>`; } }, 900); }
+function rfAns(a) { if (rfN >= RF.length || window.rfBusy) return; window.rfBusy = true; if (rfN === RF.length - 1) document.getElementById('rfa').disabled = true; const [w, y] = RF[rfN]; if (a === y) rfOk++; document.getElementById('rff').innerHTML = (a === y ? '<span class="good">✔ ' : '<span class="bad">✘ ') + w + (y ? ' — real' : ' — fake') + '</span>'; rfN++; setTimeout(() => { window.rfBusy = false; if (!document.getElementById('rf')) return; if (rfN < RF.length) document.getElementById('rf').textContent = RF[rfN][0]; else { document.getElementById('rf').textContent = '🏁'; document.getElementById('rfa').disabled = true; document.getElementById('rfa').style.visibility = 'hidden'; document.getElementById('rff').innerHTML = `<span class="good">${rfOk} / ${RF.length}</span>`; } }, 900); }
 function mlAns(b, o, a, w) { const row = b.closest('.tf'); if (o === a) { row.querySelector('.word').textContent = w; say(w); row.querySelectorAll('button').forEach(x => x.disabled = true); b.style.background = 'var(--ok-s)'; } else b.style.background = 'var(--red-s)'; }
 function wsInit() { const G = D.ws.g; const el = document.getElementById('ws'); el.style.gridTemplateColumns = 'repeat(5,52px)'; let first = null, found = new Set();
  el.innerHTML = G.map((r, y) => [...r].map((c, x) => `<button data-x="${x}" data-y="${y}">${c}</button>`).join('')).join('');
@@ -477,7 +482,7 @@ function fit() {
  const cs = getComputedStyle(sc), avail = sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
  let z = +(f.dataset.z || 1.5);
  const set = k => kids.forEach(c => c.style.zoom = k);
- set(z); while (z > 1 && f.scrollHeight > avail - 50) { z = Math.max(1, +(z - .05).toFixed(2)); set(z); }
+ set(z); while (z > 1 && (f.scrollHeight > avail - 50 || f.scrollWidth > f.clientWidth + 1)) { z = Math.max(1, +(z - .05).toFixed(2)); set(z); }
  f.dataset.z = z;
  const h = f.scrollHeight;
  if (h > avail) { const k = Math.max(.55, avail / h); f.style.transform = `scale(${k})`; f.style.marginBottom = `${-(h * (1 - k))}px`; }

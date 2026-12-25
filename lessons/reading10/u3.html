@@ -146,6 +146,11 @@ main{padding:2px 18px 6px}.card{padding:22px 40px 22px}
 /* Навигация: ← и → по краям — соседнее задание; Next посередине — следующее действие (03.12.2026) */
 .nav{position:relative;justify-content:space-between}.mid{display:flex;flex-direction:column;align-items:center;gap:6px}
 .nb.go{min-width:200px;height:58px}.dots i{cursor:pointer}
+/* вычитка 25.12.2026: ключ — одной строкой; длинная скороговорка не рвёт строки; слово не вылезает из карточки */
+@media (min-width:701px){.keybar{flex-wrap:nowrap}.keybar .k{flex:1 1 46px;min-width:0;max-width:46px}.keybar .k img{width:100%;max-width:34px}}
+.keybar{overflow:hidden}
+.chant{white-space:nowrap}.chant.long{font-size:clamp(24px,3.3vw,42px)}
+.dw .word{font-size:clamp(36px,4.2vw,56px)}
 </style>
 </head>
 <body>
@@ -223,7 +228,7 @@ add({ t: 'Speed run', plus: true, html: () => `${lab('+ Speed run', 'plus')}<h1>
   let best = null; try { best = +localStorage.getItem('rc10_best_u3') || null; } catch (e) {} if (best) f.textContent = '🏆 Best: ' + best.toFixed(1) + ' s';
   b.onclick = () => { if (n < 0) { b.dataset.step = 'r'; t0 = Date.now(); window._tm = setInterval(() => tt.textContent = ((Date.now() - t0) / 1000).toFixed(1) + ' s', 100); b.textContent = 'Next'; }
    n++; if (n < SR.length) { w.textContent = SR[n]; return; }
-   clearInterval(window._tm); const sec = (Date.now() - t0) / 1000; w.textContent = '🏁';
+   clearInterval(window._tm); const sec = Math.round((Date.now() - t0) / 100) / 10; tt.textContent = sec.toFixed(1) + ' s'; w.textContent = '🏁';
    if (!best || sec < best) { best = sec; try { localStorage.setItem('rc10_best_u3', sec); } catch (e) {} f.innerHTML = `<span class="good">🏆 New record: ${sec.toFixed(1)} s!</span>`; } else f.textContent = `${sec.toFixed(1)} s · best ${best.toFixed(1)} s`;
    b.style.display = 'none'; ag.style.display = ''; n = -1; };
   ag.onclick = () => { ag.style.display = 'none'; b.style.display = ''; b.textContent = 'Start'; b.dataset.step = 'r'; w.textContent = '⏱'; tt.textContent = '0.0 s'; }; } });
@@ -342,12 +347,12 @@ X.push({ t: 'Code breaker', html: () => `${lab('⭐ Extra', 'x')}<h1>Code breake
   const show = () => { document.getElementById('cbw').innerHTML = coded(W[n], 'cbx', 58); const inp = document.getElementById('cbi'); inp.value = ''; inp.focus(); };
   document.getElementById('cbi').oninput = e => { if (e.target.value.trim().toLowerCase() === W[n]) { say(W[n]); n++; if (n >= W.length) { clearInterval(window._tm); document.getElementById('cbw').innerHTML = '<div class="big">🏁</div>'; document.getElementById('cbf').innerHTML = '<span class="good">6 / 6 — cracked!</span>'; } else show(); } }; show(); } });
 X.push({ t: 'Missing letter', html: () => `${lab('⭐ Extra', 'x')}<h1>What's missing?</h1><div style="max-width:720px;margin:0 auto">
- ${[['c_t', 'a', 'cat'], ['s_n', 'u', 'sun'], ['r_d', 'e', 'red'], ['p_n', 'e', 'pen'], ['k_d', 'i', 'kid']].map(([m, a, w]) => `<div class="tf" style="grid-template-columns:200px 1fr"><span class="word" style="font-size:40px">${m.replace('_', '<span style="color:var(--pink)">_</span>')}</span><span class="row" style="justify-content:flex-start;gap:8px">${['a', 'e', 'i', 'o', 'u'].map(o => `<button class="btn soft" style="padding:10px 16px" onclick="mlAns(this,'${o}','${a}','${w}')">${o}</button>`).join('')}</span></div>`).join('')}</div>` });
+ ${[['c_t', 'a', 'cat'], ['s_n', 'u', 'sun'], ['r_d', 'e', 'red'], ['p_n', 'e', 'pen'], ['k_d', 'i', 'kid']].map(([m, a, w]) => `<div class="tf" style="grid-template-columns:110px 170px 1fr;margin:4px 0;padding-top:0;padding-bottom:0"><span><img src="${IMG}${w === 'red' ? 'red_paint' : w}.webp" alt="" style="max-height:62px;max-width:90px;object-fit:contain"></span><span class="word" style="font-size:40px">${m.replace('_', '<span style="color:var(--pink)">_</span>')}</span><span class="row" style="justify-content:flex-start;gap:8px">${['a', 'e', 'i', 'o', 'u'].map(o => `<button class="btn soft" style="padding:10px 16px" onclick="mlAns(this,'${o}','${a}','${w}')">${o}</button>`).join('')}</span></div>`).join('')}</div>` });
 X.push({ t: 'Word search', html: () => `${lab('⭐ Extra', 'x')}<h1>Find 5 words!</h1><div class="row" style="gap:30px"><div class="ws" id="ws"></div><div class="word" style="font-size:28px;line-height:1.5" id="wsl">cat<br>sun<br>red<br>cup<br>pen</div></div><div class="fb" id="wsf"></div>`, after: () => wsInit() });
 
 function hearAns(b, y, a, w) { b.closest('.tile').querySelector('.fb').innerHTML = y === a ? `<span class="good">✔ ${w}</span>` : `<span class="bad">✘ ${w}</span>`; }
 function tfAns(b, y, a) { b.parentElement.querySelectorAll('button').forEach(x => x.classList.add('stepped')); b.parentElement.querySelectorAll('button').forEach(x => x.style.opacity = .35); b.style.opacity = 1; b.textContent = (y === a ? '✔ ' : '✘ ') + b.textContent.replace(/^[✔✘] /, ''); }
-function rfAns(a) { if (rfN >= RF.length || window.rfBusy) return; window.rfBusy = true; if (rfN === RF.length - 1) document.getElementById('rfa').disabled = true; const [w, y] = RF[rfN]; if (a === y) rfOk++; document.getElementById('rff').innerHTML = (a === y ? '<span class="good">✔ ' : '<span class="bad">✘ ') + w + (y ? ' — real' : ' — fake') + '</span>'; rfN++; setTimeout(() => { window.rfBusy = false; if (rfN < RF.length) document.getElementById('rf').textContent = RF[rfN][0]; else { document.getElementById('rf').textContent = '🏁'; document.getElementById('rfa').disabled = true; document.getElementById('rfa').style.visibility = 'hidden'; document.getElementById('rff').innerHTML = `<span class="good">${rfOk} / ${RF.length}</span>`; } }, 900); }
+function rfAns(a) { if (rfN >= RF.length || window.rfBusy) return; window.rfBusy = true; if (rfN === RF.length - 1) document.getElementById('rfa').disabled = true; const [w, y] = RF[rfN]; if (a === y) rfOk++; document.getElementById('rff').innerHTML = (a === y ? '<span class="good">✔ ' : '<span class="bad">✘ ') + w + (y ? ' — real' : ' — fake') + '</span>'; rfN++; setTimeout(() => { window.rfBusy = false; if (!document.getElementById('rf')) return; if (rfN < RF.length) document.getElementById('rf').textContent = RF[rfN][0]; else { document.getElementById('rf').textContent = '🏁'; document.getElementById('rfa').disabled = true; document.getElementById('rfa').style.visibility = 'hidden'; document.getElementById('rff').innerHTML = `<span class="good">${rfOk} / ${RF.length}</span>`; } }, 900); }
 function mlAns(b, o, a, w) { const row = b.closest('.tf'); if (o === a) { row.querySelector('.word').textContent = w; say(w); row.querySelectorAll('button').forEach(x => x.disabled = true); b.style.background = 'var(--ok-s)'; } else b.style.background = 'var(--red-s)'; }
 function wsInit() { const G = ['catpo', 'mupen', 'cupso', 'sunig', 'redmt']; const el = document.getElementById('ws'); el.style.gridTemplateColumns = 'repeat(5,52px)'; let first = null, found = new Set();
  el.innerHTML = G.map((r, y) => [...r].map((c, x) => `<button data-x="${x}" data-y="${y}">${c}</button>`).join('')).join('');
@@ -369,7 +374,7 @@ function fit() {
  const cs = getComputedStyle(sc), avail = sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
  let z = +(f.dataset.z || 1.5);
  const set = k => kids.forEach(c => c.style.zoom = k);
- set(z); while (z > 1 && f.scrollHeight > avail - 50) { z = Math.max(1, +(z - .05).toFixed(2)); set(z); }
+ set(z); while (z > 1 && (f.scrollHeight > avail - 50 || f.scrollWidth > f.clientWidth + 1)) { z = Math.max(1, +(z - .05).toFixed(2)); set(z); }
  f.dataset.z = z;
  const h = f.scrollHeight;
  if (h > avail) { const k = Math.max(.55, avail / h); f.style.transform = `scale(${k})`; f.style.marginBottom = `${-(h * (1 - k))}px`; }
