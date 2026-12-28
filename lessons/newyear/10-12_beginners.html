@@ -270,6 +270,7 @@ body{background:#0e1a3a}
 .stage.fitw{z-index:1;width:100vw;height:42.85vw;max-height:100vh;left:0;top:auto;bottom:0;transform:none}
 .stage.fitw .room-bg{border-radius:0}
 #pips{position:fixed;left:18px;bottom:24px;max-width:28vw;z-index:41}
+#pips{max-width:32vw}#pips .pip{width:14px;height:14px;cursor:pointer}#pips .pip:hover{background:#fff}
 .topbar .topbtns{margin-left:auto}
 .st-abs{position:absolute;pointer-events:none}
 .hero-r{position:absolute;filter:drop-shadow(2px 8px 10px rgba(0,0,0,.35))}
@@ -922,6 +923,7 @@ function goStep(i){
   if(st.id.startsWith("video"))stopMusic();else playMusic();
   (SETUP[st.id]||(()=>{}))(st);}
 function nextStep(){goStep(stepIdx+1);}function prevStep(){goStep(stepIdx-1);}
+$("pips").onclick=e=>{const i=[...$("pips").children].indexOf(e.target);if(i>=0)goStep(i);};
 function bgScreen(id,key,dim){$(id).style.background="linear-gradient(rgba(10,20,50,"+(dim||.35)+"),rgba(10,20,50,"+(dim||.35)+")),url("+img(key)+") center/cover";}
 /* the word to find: a non-reader hears it (Listen), a reader sees it written, no sound */
 function askWord(host,w,lead){showSay(false);host.innerHTML="";if(lead){const s=el("span");s.textContent=lead;host.appendChild(s);}
@@ -1320,7 +1322,7 @@ function startSnow(){const s=stageBg($("bonusStage"),"s4_front_party");const NEE
 const DIFF_SPOTS=[[25,54],[89.5,6.5],[52,10],[26.5,83.5],[46,34.4],[69,53.7],[60,75.3]];
 function startDiff(){$("bonusStage").style.display="none";const body=$("bonusBody");body.style.pointerEvents="auto";bgScreen("bonus-screen","s1_house_dark",.6);
   const w=el("div","diff-wrap");body.appendChild(w);const A=el("div","diff-pic"),B=el("div","diff-pic");A.appendChild(pic("diff_a","bg"));B.appendChild(pic("diff_b","bg"));w.appendChild(A);w.appendChild(B);
-  const D=DIFF_SPOTS.map(p=>({x:p[0],y:p[1],found:false}));let n=0;setDots(D.length,0);$("roundDots").classList.add("top");
+  const D=DIFF_SPOTS.map(p=>({x:p[0],y:p[1],found:false}));let n=0;setDots(D.length,0);$("roundDots").classList.add("top");stopper.push(()=>$("roundDots").classList.remove("top"));
   w.style.visibility="hidden";const ld=el("div","plate diff-loading");ld.textContent="⏳ Loading…";body.appendChild(ld);
   Promise.all([A,B].map(p=>{const im=p.querySelector("img");return im.complete&&im.naturalWidth?1:new Promise(r=>{im.onload=im.onerror=r;});})).then(()=>{ld.remove();w.style.visibility="visible";});
   const tap=(ev,p)=>{const r=p.getBoundingClientRect();const x=(ev.clientX-r.left)/r.width*100,y=(ev.clientY-r.top)/r.height*100;

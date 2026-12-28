@@ -266,6 +266,7 @@ body{background:#0e1a3a}
 .stage.fit .room-bg{border-radius:0}
 /* the progress dots live bottom-left, so the star on the tree top is never covered */
 #pips{position:fixed;left:18px;bottom:24px;max-width:28vw;z-index:41}
+#pips .pip{width:14px;height:14px;cursor:pointer}#pips .pip:hover{background:#fff}
 .topbar .topbtns{margin-left:auto}
 .star-q{position:absolute;transform:translate(-50%,-100%);animation:qglow 1.4s ease-in-out infinite;pointer-events:none}
 @keyframes qglow{0%,100%{filter:drop-shadow(0 0 6px rgba(255,255,255,.7))}50%{filter:drop-shadow(0 0 18px #fff6a8) drop-shadow(0 0 30px #ffd84d)}}
@@ -589,6 +590,7 @@ function goStep(i){
     pairs:setupPairs,finale:setupFinale,iftime:setupIfTime,finish:setupFinish}[st.id]||(()=>{}))(st);
 }
 function nextStep(){goStep(stepIdx+1);}function prevStep(){goStep(stepIdx-1);}
+$("pips").onclick=e=>{const i=[...$("pips").children].indexOf(e.target);if(i>=0)goStep(i);};
 
 /* ---- backgrounds ---- */
 /* the room scenes use the wide (21:9) pictures: full height, the sides may be cropped */
