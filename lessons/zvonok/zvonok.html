@@ -45,10 +45,11 @@ p{font-size:clamp(17px,2.4vh,21px);line-height:1.35;max-width:24em}
 #stage{position:absolute;left:50%;top:env(safe-area-inset-top);translate:-50% 0;height:min(var(--h),177.78vw);aspect-ratio:9/16}
 #cv{width:100%;height:100%;display:block;border-radius:0 0 18px 18px}
 .bar{position:absolute;left:0;right:0;bottom:0;height:var(--bar);padding:0 16px env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center;gap:16px}
-/* очередь ребёнка говорить: ладошка — для тех, кто не читает, слово — для тех, кто читает */
-#ask{display:none;align-items:center;gap:10px;background:var(--pink);border-radius:999px;padding:9px 26px 9px 18px;box-shadow:0 6px 18px rgba(0,0,0,.3);white-space:nowrap}
-#ask.on{display:flex;animation:in .3s cubic-bezier(.3,1.6,.5,1)}
-#ask i{font-style:normal;font-size:36px;line-height:1;transform-origin:70% 90%;animation:wv .7s ease-in-out infinite alternate}#ask b{font:900 30px/1 "Fira Sans Condensed"}
+/* реплика ребёнка: белое облачко с хвостиком к нему; нажал — ладошка полетела к героям (Анна, 29.12.2026: «вариант 1, но как в варианте 3») */
+#ask{display:none;position:relative;align-items:center;gap:10px;background:#fff;color:var(--ind);border-radius:26px;padding:11px 22px 11px 15px;box-shadow:0 7px 0 #cfc3f7,0 16px 30px rgba(0,0,0,.3);white-space:nowrap;margin-top:8px;transition:transform .15s,box-shadow .15s}
+#ask::before{content:"";position:absolute;left:50%;top:-20px;border:12px solid transparent;border-bottom:22px solid #fff;border-top:0;margin-left:-26px;transform:skewX(-14deg)}
+#ask.on{display:flex;animation:in .35s cubic-bezier(.3,1.6,.5,1)}#ask:active{transform:translateY(5px);box-shadow:0 2px 0 #cfc3f7}
+#ask i{font-style:normal;font-size:clamp(30px,9vw,38px);line-height:1;transform-origin:70% 90%;animation:wv .6s ease-in-out infinite alternate}#ask b{font:900 clamp(22px,6.6vw,29px)/1 "Fira Sans Condensed"}
 @keyframes wv{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}@keyframes in{from{transform:scale(.6);opacity:0}}
 #snd{display:none;font-size:16px;padding:14px 18px;white-space:nowrap}#snd.on{display:block}#snd.on~#ready,.bar:has(#snd.on) #ready{padding:14px 16px;font-size:15px}
 #ready{display:none;font-size:clamp(16px,4.6vw,19px);padding:16px 24px;white-space:nowrap}
@@ -77,7 +78,7 @@ p{font-size:clamp(17px,2.4vh,21px);line-height:1.35;max-width:24em}
 </section>
 <section class="scr" id="call"><div id="stage"><canvas id="cv" width="720" height="1280"></canvas></div>
   <div class="bar"><button class="cta" id="ready">🪥 Щётка у меня!</button>
-  <div id="ask" role="status"><i></i><b></b></div>
+  <button id="ask"><i></i><b></b></button>
   <button class="cta" id="snd">🔊 Включить звук</button>
   <button id="hang" aria-label="Завершить звонок"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1z"/></svg></button></div></section>
 <section class="scr" id="err"><h2>Камера не включилась</h2>
@@ -161,15 +162,20 @@ function bottom() {
   g.fillStyle = '#fff'; g.fillRect(0, 636, W, 8);
 }
 /* звёздочки: щётка, вверх-вниз, по кругу; летят от героев в угол окошка ребёнка и лица не закрывают */
-let stars = [], conf = null;
+let stars = [], conf = null, wave = null;
 function star(x, y, r, a, full) { g.beginPath(); for (let i = 0; i < 10; i++) { const q = a + i * Math.PI / 5 - Math.PI / 2, k = i % 2 ? r * .5 : r; g.lineTo(x + Math.cos(q) * k, y + Math.sin(q) * k); } g.closePath(); g.lineJoin = 'round';
   g.fillStyle = full ? '#FBE12F' : 'rgba(255,255,255,.28)'; g.fill(); if (full) { g.lineWidth = r * .14; g.strokeStyle = '#fff'; g.stroke(); } }
 function prize() { const n = performance.now(), slot = i => [54 + i * 50, 687];
   g.fillStyle = 'rgba(28,15,110,.62)'; g.beginPath(); if (g.roundRect) g.roundRect(24, 660, 160, 54, 27); else g.rect(24, 660, 160, 54); g.fill();
   for (let i = 0; i < 3; i++) star(...slot(i), 19, 0, false);
   stars.forEach((s0, i) => { const k = Math.min(1, (n - s0) / 900), e = 1 - Math.pow(1 - k, 3), [x, y] = slot(i), pop = k < 1 ? 0 : Math.max(0, 1 - (n - s0 - 900) / 260); star(360 + (x - 360) * e, 430 + (y - 430) * e, 19 + 62 * (1 - e) * Math.min(1, k * 6) + 9 * Math.sin(pop * Math.PI), (1 - e) * 5, true); });
+  // ладошка летит от ребёнка к героям сбоку, лица не закрывает, и рассыпается сердечками
+  if (wave) { const t = (n - wave.t) / 1000; if (t < .85) { const k = t / .85, e = 1 - Math.pow(1 - k, 2); g.save(); g.translate(360 + 40 * e + Math.sin(e * Math.PI) * 270, 1290 + (500 - 1290) * e); g.rotate(Math.sin(t * 16) * .3); g.globalAlpha = Math.min(1, (1 - k) * 6); g.fillStyle = '#000'; g.font = '110px sans-serif'; g.textAlign = 'center'; g.fillText(wave.h, 0, 40); g.restore(); }
+    for (let i = 0; i < 9; i++) { const q = (t - .65 - i * .05) / 1.3; if (q <= 0 || q >= 1) continue; const e = 1 - Math.pow(1 - q, 3), r = 17 + (i * 7 % 5) * 3; g.save(); g.translate(86 + 68 * i + Math.sin(q * 6 + i) * 10, 600 - (i % 2 ? 300 : 220) * e); g.rotate(Math.sin(q * 5 + i) * .25); g.scale(r / 10, r / 10); g.globalAlpha = Math.min(1, (1 - q) * 4);
+      g.beginPath(); g.moveTo(0, 9); g.bezierCurveTo(-16, -2, -9, -13, 0, -5); g.bezierCurveTo(9, -13, 16, -2, 0, 9); g.fillStyle = ['#FBE12F', '#F772C8', '#8f5bff'][i % 3]; g.fill(); g.lineWidth = 1.6; g.strokeStyle = '#fff'; g.stroke(); g.restore(); } if (t > 2.6) wave = null; }
   if (conf) { const t = (n - conf.t) / 1000; conf.p.forEach(c => { const y = c.y + c.v * t; if (t < c.d || y > H + 20) return; g.save(); g.translate(c.x + Math.sin(t * c.w + c.a) * 26, y); g.rotate(t * c.w + c.a); g.globalAlpha = Math.max(0, Math.min(1, 4.6 - t)); g.fillStyle = c.c; g.fillRect(-9, -5 * Math.abs(Math.cos(t * c.w)) - 1.5, 18, 10 * Math.abs(Math.cos(t * c.w)) + 3); g.restore(); }); if (t > 4.6) conf = null; } }
-function win() { stars.push(performance.now()); spk2.src = url.star || M + 'star.mp3'; spk2.play().catch(() => {}); tone([988], 0, .14, .1); tone([1319], .12, .3, .1); }
+const ding = () => { spk2.src = url.star || M + 'star.mp3'; spk2.play().catch(() => {}); tone([988], 0, .14, .1); tone([1319], .12, .3, .1); };
+function win() { stars.push(performance.now()); ding(); }
 function party() { const cs = ['#FBE12F', '#F772C8', '#fff', '#6c4bff', '#38d6c4']; conf = { t: performance.now(), p: Array.from({ length: 80 }, (_, i) => ({ x: Math.random() * W, y: -30 - Math.random() * 420, v: 380 + Math.random() * 260, w: 3 + Math.random() * 4, a: Math.random() * 6, d: 0, c: cs[i % 5] })) }; }
 let raf = 0;
 function frame() { raf = requestAnimationFrame(frame); const t = (performance.now() - t0) / 1000; top_(t); bottom(); if (state === 'talk') { if (!own) prize(); pill(t); } }
@@ -204,7 +210,7 @@ async function start() {
   ac.resume().catch(() => {}); // после вопроса о камере звук записи мог встать на паузу
   try { lock = await navigator.wakeLock.request('screen'); } catch (e) {}
   if (my !== tok) return;
-  show('call'); state = 'ring'; good = false; stars = []; conf = null; t0 = performance.now(); cancelAnimationFrame(raf); frame();
+  show('call'); state = 'ring'; good = false; stars = []; conf = wave = null; t0 = performance.now(); cancelAnimationFrame(raf); frame();
   record(cam && cam.getAudioTracks().length ? cam.getAudioTracks() : null);
   play(my);
 }
@@ -215,9 +221,11 @@ async function play(my) {
     hear('pick'); tone([660, 880], 0, .16, .1); state = 'talk'; t0 = performance.now();
     if (own) { clip(own); own.onended = () => { if (ok()) finish(); }; return; } // свой ролик: играем целиком, со своим звуком
     // герои сказали — теперь очередь ребёнка (Анна, 29.12.2026: «чтобы ребёнок тоже сказал и hello, и bye-bye»)
-    const ask = async (hand, word, sec) => { const a = $('ask'); a.children[0].textContent = hand; a.children[1].textContent = word; a.classList.add('on'); try { await W8(sec); } finally { a.classList.remove('on'); } };
-    clip('hi'); await W8(.25); act('hi'); await W8(2.4); await ask('👋', 'Hello!', 3.4); // сначала сигнал «сняли трубку», потом голос
-    act('ready'); await W8(1.25); await ask('👍', 'Yes!', 2.8);
+    const ask = (hand, word) => new Promise((r, j) => { const a = $('ask'); a.children[0].textContent = hand; a.children[1].textContent = word; a.classList.add('on');
+      const end = f => { clearInterval(iv); a.classList.remove('on'); a.onclick = null; f('stop'); }, iv = setInterval(() => { if (!ok()) end(j); }, 200);
+      a.onclick = () => { wave = { t: performance.now(), h: hand }; ding(); end(r); }; }).then(() => W8(1.5)); // ждём, сколько нужно
+    clip('hi'); await W8(.25); act('hi'); await W8(2.4); await ask('👋', 'Поздоровайся!'); // сначала сигнал «сняли трубку», потом голос
+    act('ready'); await W8(1.25); await ask('👍', 'Да, начинаем!');
     // пингвинёнок показывает — ребёнок повторяет и жмёт кнопку (Анна, 24.12.2026: «сделал пару раз, и пауза, как со щёткой»)
     const btn = (text, every, auto) => new Promise((r, j) => { const b = $('ready'); b.textContent = text; b.classList.add('on'); const s0 = performance.now(); let said = s0;
       const end = f => { clearInterval(iv); b.classList.remove('on'); b.onclick = null; f('stop'); };
@@ -227,7 +235,7 @@ async function play(my) {
     act('up'); await W8(4.2); await btn('✓ Готово!', 0, 10); win(); await W8(.9); // руки заняты щёткой — через 10 секунд идём дальше сами
     act('rnd'); await W8(4.6); await btn('✓ Готово!', 0, 10); win(); await W8(.9);
     act('great'); party(); await W8(2.2);
-    act('bye1'); await W8(1.4); await ask('👋', 'Bye-bye!', 3);
+    act('bye1'); await W8(1.4); await ask('👋', 'Попрощайся!');
     act('bye2'); await W8(1.7);
     finish();
   } catch (e) { if (e !== 'stop') console.error(e); }
