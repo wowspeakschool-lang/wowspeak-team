@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Позвони пингвинёнку</title>
+<title>Позвони пингвинёнку и дракоше</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@800;900&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -21,7 +21,7 @@ body[data-s=start] #start,body[data-s=err] #err,body[data-s=end] #end{display:fl
 body[data-s=call] #call{display:block}
 .logos{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 14px}
 .logos img{height:28px;display:block}.logos b{color:#8a83b8}
-.ava{width:min(52vw,30vh);aspect-ratio:1;border-radius:50%;background:#cfe3ff;overflow:hidden;border:6px solid #fff;box-shadow:0 18px 44px rgba(0,0,0,.35);flex:none}
+.ava{width:min(50vw,27vh);aspect-ratio:1;border-radius:50%;background:#cfe3ff;overflow:hidden;border:6px solid #fff;box-shadow:0 18px 44px rgba(0,0,0,.35);flex:none}
 .ava img{width:100%;height:100%;object-fit:cover;display:block}
 h1,h2{font:900 clamp(34px,9vw,60px)/1 "Fira Sans Condensed";text-transform:uppercase}
 h2{font-size:clamp(30px,7vw,46px)}
@@ -45,6 +45,7 @@ p{font-size:clamp(17px,2.4vh,21px);line-height:1.35;max-width:24em}
 #stage{position:absolute;left:50%;top:env(safe-area-inset-top);translate:-50% 0;height:min(var(--h),177.78vw);aspect-ratio:9/16}
 #cv{width:100%;height:100%;display:block;border-radius:0 0 18px 18px}
 .bar{position:absolute;left:0;right:0;bottom:0;height:var(--bar);padding:0 16px env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center;gap:16px}
+#snd{display:none;font-size:16px;padding:14px 18px;white-space:nowrap}#snd.on{display:block}#snd.on~#ready,.bar:has(#snd.on) #ready{padding:14px 16px;font-size:15px}
 #ready{display:none;font-size:clamp(16px,4.6vw,19px);padding:16px 24px;white-space:nowrap}
 #ready.on{display:block;animation:p 1.2s ease-in-out infinite}
 @keyframes p{50%{transform:scale(1.04)}}
@@ -54,23 +55,24 @@ p{font-size:clamp(17px,2.4vh,21px);line-height:1.35;max-width:24em}
 #vids{position:fixed;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none}
 #vids video{width:2px;height:2px;position:absolute}
 #out{height:min(52vh,560px);max-width:86vw;aspect-ratio:9/16;border-radius:20px;background:#0f0840;box-shadow:0 18px 44px rgba(0,0,0,.35);flex:none}
-@media(max-height:620px){.ava{width:24vh}.logos{display:none}}
+@media(max-height:620px){.ava{width:21vh}h1{font-size:32px}#start{gap:9px}.logos{display:none}}
 </style>
 </head>
 <body data-s="start">
 <section class="scr" id="start">
   <div class="logos"><img src="v5/splat_kids_logo.png" alt="SPLAT Kids"><b>×</b><img src="v5/wowspeak_logo.png" alt="WowSpeak"></div>
   <div class="ava"><img src="v5/ava.webp" alt="Пингвинёнок со щёткой и дракоша"></div>
-  <h1>Позвони<br><span class="plq">пингвинёнку</span></h1>
+  <h1>Позвони<br><span class="plq">пингвинёнку</span><br>и дракоше</h1>
   <p>Возьми щётку — почистим зубки вместе!</p>
   <button class="cta" id="go">📞 Позвонить</button>
   <label class="sw"><input type="checkbox" id="mic"><i></i>Записать голос ребёнка</label>
   <p class="sm">Видео остаётся на вашем устройстве.</p>
-  <button class="own" id="own">Подставить свой ролик с пингвинёнком</button>
+  <button class="own" id="own">Подставить свой ролик</button>
   <input type="file" id="file" accept="video/*" hidden>
 </section>
 <section class="scr" id="call"><div id="stage"><canvas id="cv" width="720" height="1280"></canvas></div>
   <div class="bar"><button class="cta" id="ready">🪥 Щётка у меня!</button>
+  <button class="cta" id="snd">🔊 Включить звук</button>
   <button id="hang" aria-label="Завершить звонок"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1z"/></svg></button></div></section>
 <section class="scr" id="err"><h2>Камера не включилась</h2>
   <p>Разрешите камеру для этой страницы. Если открыли ссылку из Инстаграма или Телеграма — откройте её в Safari или Chrome.</p>
@@ -88,7 +90,7 @@ const crisp = (c, x, w, h) => { c.width = w * Q; c.height = h * Q; x.setTransfor
 // сцены собраны из двух роликов генератора: tools/cut_zvonok.py; в конце каждой — спокойный кусочек, пока ребёнок повторяет
 const CLIPS = ['hello', 'show', 'up', 'rnd', 'great', 'bye'], SAY = CLIPS;
 const V = {}, raw = {}, buf = {};
-CLIPS.forEach(n => { const v = V[n] = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
+CLIPS.forEach(n => { const v = V[n] = document.createElement('video'); v.muted = true; v.loop = !['hello', 'great', 'bye'].includes(n); /* короткие сцены замирают на последнем кадре */ v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
   v.innerHTML = `<source src="${M}${n}.mp4" type="video/mp4"><source src="${M}${n}.webm" type="video/webm">`; $('vids').appendChild(v); });
 SAY.forEach(n => { raw[n] = fetch(M + n + '.mp3').then(r => r.arrayBuffer()).catch(() => null); });
 const ava = new Image(); ava.src = 'v5/ava.webp';
@@ -96,20 +98,28 @@ const logo = new Image(); logo.src = 'v5/splat_kids_logo.png';
 
 let ac, master, dest, cam = null, camV = null, rec = null, chunks = [], cur = null, state = 'idle', t0 = 0, tok = 0, own = null, blob = null, lock = null, srcs = [];
 
-function audio() {
+/* Звук идёт двумя путями. Слышит ребёнок — обычный плеер <audio>: ему не мешают ни беззвучный режим айфона, ни включение камеры.
+   В запись звонка — тот же звук через WebAudio (Анна, 29.12.2026: «с телефона без звука»: раньше оба пути шли через WebAudio, айфон его глушит). */
+const SFX = ['ring', 'pick', 'end'], url = {}, spk = new Audio(); spk.preload = 'auto'; spk.setAttribute('playsinline', '');
+[...SAY, ...SFX].forEach(n => { fetch(M + n + '.mp3').then(r => r.ok ? r.blob() : Promise.reject()).then(b => { url[n] = URL.createObjectURL(b); }).catch(() => {}); });
+function hear(n) { spk.src = url[n] || M + n + '.mp3'; const p = spk.play(); if (p) p.then(() => $('snd').classList.remove('on')).catch(e => { if (e.name === 'NotAllowedError') $('snd').classList.add('on'); }); }
+const SILENT = 'data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAAAAAAAAAA==';
+function audio(unlock) {
+  if (unlock) { spk.src = SILENT; const p = spk.play(); if (p) p.catch(() => {}); } // «разбудить» плеер, пока браузер помнит нажатие
   if (!ac) {
-    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} // звук и при беззвучном режиме айфона
-    ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.connect(ac.destination);
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain();
     dest = ac.createMediaStreamDestination ? ac.createMediaStreamDestination() : null;
     if (dest) { master.connect(dest); const c = ac.createOscillator(), z = ac.createGain(); z.gain.value = 0; c.connect(z); z.connect(dest); c.start(); } // дорожка звука не прерывается
+    ac.onstatechange = () => { if (state !== 'idle' && ac.state !== 'running') ac.resume().catch(() => {}); }; // камера может поставить звук записи на паузу
     SAY.forEach(async n => { const a = await raw[n]; if (a) ac.decodeAudioData(a.slice(0), b => { buf[n] = b; }, () => {}); });
   }
-  ac.resume();
+  ac.resume().catch(() => {});
 }
-function say(n) { if (!buf[n]) return; const s = ac.createBufferSource(); s.buffer = buf[n]; s.connect(master); s.start(); srcs.push(s); }
+function say(n) { hear(n); if (!buf[n]) return; const s = ac.createBufferSource(); s.buffer = buf[n]; s.connect(master); s.start(); srcs.push(s); }
 function tone(fs, at, len, vol = .12) { fs.forEach(f => { const o = ac.createOscillator(), a = ac.createGain(); o.frequency.value = f; o.connect(a); a.connect(master); const t = ac.currentTime + at;
   a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(vol, t + .03); a.gain.setValueAtTime(vol, t + len - .05); a.gain.linearRampToValueAtTime(0, t + len); o.start(t); o.stop(t + len + .02); srcs.push(o); }); }
-const hush = () => { srcs.forEach(s => { try { s.stop(); } catch (e) {} }); srcs = []; };
+const hush = () => { spk.pause(); srcs.forEach(s => { try { s.stop(); } catch (e) {} }); srcs = []; };
 const wait = s => new Promise(r => setTimeout(r, s * 1000));
 
 function clip(n) { const v = typeof n === 'string' ? V[n] : n, prev = cur; if (good) { og.drawImage(keep, 0, 0, W, 640); sw = performance.now(); } try { v.currentTime = 0; } catch (e) {} const p = v.play(); if (p) p.catch(() => {}); cur = v; if (prev && prev !== v) prev.pause(); }
@@ -129,7 +139,7 @@ function top_(t) {
   if (state === 'ring') for (let i = 0; i < 3; i++) { const k = (t / 1.8 + i / 3) % 1; g.beginPath(); g.arc(360, 262, 150 + k * 130, 0, 7); g.strokeStyle = `rgba(255,255,255,${.5 * (1 - k)})`; g.lineWidth = 5; g.stroke(); }
   g.save(); g.beginPath(); g.arc(360, 262, 150, 0, 7); g.fillStyle = '#cfe3ff'; g.fill(); g.clip(); if (ava.complete && ava.naturalWidth) g.drawImage(ava, 210, 112, 300, 300); g.restore();
   g.beginPath(); g.arc(360, 262, 150, 0, 7); g.lineWidth = 9; g.strokeStyle = '#fff'; g.stroke();
-  g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '900 64px "Fira Sans Condensed",sans-serif'; g.fillText('PENGUIN', 360, 512);
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '900 64px "Fira Sans Condensed",sans-serif'; g.fillText('PENGUIN & DRAGON', 360, 512);
   g.font = '500 34px Jost,sans-serif'; g.fillText(state === 'ring' ? 'Calling' + '.'.repeat(1 + Math.floor(t * 2) % 3) : state === 'bye' ? 'Bye-bye!' : '', 360, 566);
 }
 function pill(t) { const s = Math.max(0, Math.floor(t)), tx = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
@@ -157,7 +167,7 @@ let micN = null;
 /* ---------- звонок ---------- */
 let useCam = true;
 async function start() {
-  audio(); master.gain.value = 0; const my = ++tok; // без щелчка, пока «будим» ролики
+  audio(true); const my = ++tok;
   // «разбудить» все клипы, пока браузер помнит нажатие: иначе на айфоне они не запустятся
   [...Object.values(V), ...(own ? [own] : [])].forEach(v => { const p = v.play(); if (p) p.then(() => { if (v !== cur) v.pause(); }).catch(() => {}); });
   if (useCam) {
@@ -169,6 +179,7 @@ async function start() {
     camV = document.createElement('video'); camV.muted = true; camV.playsInline = true; camV.setAttribute('playsinline', ''); camV.srcObject = cam; $('vids').appendChild(camV); camV.play().catch(() => {});
     for (let i = 0; i < 20 && camV.readyState < 2; i++) await wait(.1); // чтобы ребёнок был в записи с первого кадра
   }
+  ac.resume().catch(() => {}); // после вопроса о камере звук записи мог встать на паузу
   try { lock = await navigator.wakeLock.request('screen'); } catch (e) {}
   if (my !== tok) return;
   show('call'); state = 'ring'; good = false; t0 = performance.now(); cancelAnimationFrame(raf); frame();
@@ -178,10 +189,10 @@ async function start() {
 async function play(my) {
   const ok = () => my === tok, W8 = async s => { await wait(s); if (!ok()) throw 'stop'; };
   try {
-    master.gain.value = 1; tone([425], .3, 1); tone([425], 2.4, 1); await W8(4);
-    tone([660, 880], 0, .16, .1); state = 'talk'; t0 = performance.now();
+    hear('ring'); tone([425], .3, 1); tone([425], 2.4, 1); await W8(4);
+    hear('pick'); tone([660, 880], 0, .16, .1); state = 'talk'; t0 = performance.now();
     if (own) { clip(own); own.onended = () => { if (ok()) finish(); }; return; } // свой ролик: играем целиком, со своим звуком
-    act('hello'); await W8(3.6);
+    clip('hello'); await W8(.25); act('hello'); await W8(3.8); // сигнал «сняли трубку», потом голос
     // пингвинёнок показывает — ребёнок повторяет и жмёт кнопку (Анна, 24.12.2026: «сделал пару раз, и пауза, как со щёткой»)
     const btn = (text, every, auto) => new Promise((r, j) => { const b = $('ready'); b.textContent = text; b.classList.add('on'); const s0 = performance.now(); let said = s0;
       const end = f => { clearInterval(iv); b.classList.remove('on'); b.onclick = null; f('stop'); };
@@ -190,14 +201,14 @@ async function play(my) {
     act('show'); await W8(2.4); await btn('🪥 Щётка у меня!', 7.5);
     act('up'); await W8(4.2); await btn('✓ Готово!', 0, 10); // руки заняты щёткой — через 10 секунд идём дальше сами
     act('rnd'); await W8(4.6); await btn('✓ Готово!', 0, 10);
-    act('great'); await W8(1.45);
-    act('bye'); await W8(2.55);
+    act('great'); await W8(1.7);
+    act('bye'); await W8(2.8);
     finish();
   } catch (e) { if (e !== 'stop') console.error(e); }
 }
 async function finish() {
   if (state === 'idle' || state === 'bye') return; tok++; const my = tok; hush(); $('ready').classList.remove('on'); if (cur) cur.pause(); cur = null;
-  state = 'bye'; tone([480], 0, .18); tone([480], .3, .18); await wait(.9);
+  state = 'bye'; hear('end'); tone([480], 0, .18); tone([480], .3, .18); await wait(.9);
   const done = () => { if (my !== tok) return; state = 'idle'; cancelAnimationFrame(raf); if (micN) { micN.disconnect(); micN = null; } if (cam) cam.getTracks().forEach(t => t.stop()); if (camV) camV.remove(); cam = camV = null; if (lock) lock.release().catch(() => {}); lock = null;
     const has = chunks.length; $('out').style.display = $('save').style.display = has ? '' : 'none';
     if (has) { const ty = (rec.mimeType || chunks[0].type || 'video/mp4').split(';')[0]; blob = new Blob(chunks, { type: ty }); if ($('out').src) URL.revokeObjectURL($('out').src); $('out').src = URL.createObjectURL(blob);
@@ -211,9 +222,10 @@ $('redo').onclick = () => { $('out').pause(); start(); }; $('hang').onclick = fi
 $('save').onclick = async () => { if (!blob) return; const f = new File([blob], 'penguin-call.' + (blob.type.includes('mp4') ? 'mp4' : 'webm'), { type: blob.type });
   if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   const a = document.createElement('a'); a.href = $('out').src; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); };
+$('snd').onclick = () => { $('snd').classList.remove('on'); ac.resume().catch(() => {}); if (spk.src) spk.play().catch(() => {}); };
 $('own').onclick = () => $('file').click();
 $('file').onchange = e => { const f = e.target.files[0]; if (!f) return; audio(); if (own) own.remove(); own = document.createElement('video'); own.playsInline = true; own.setAttribute('playsinline', ''); own.preload = 'auto'; own.src = URL.createObjectURL(f); $('vids').appendChild(own);
-  ac.createMediaElementSource(own).connect(master); $('own').textContent = '✓ Ролик выбран — жмите «Позвонить»'; };
+  { const o = ac.createMediaElementSource(own); o.connect(master); o.connect(ac.destination); } $('own').textContent = '✓ Ролик выбран — жмите «Позвонить»'; };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && state !== 'idle') { ac && ac.resume(); if (cur) cur.play().catch(() => {}); if (camV) camV.play().catch(() => {}); } });
 </script>
 </body>
