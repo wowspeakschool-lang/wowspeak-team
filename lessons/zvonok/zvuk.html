@@ -17,12 +17,12 @@ video{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01}
 const M = 'v5/', $ = i => document.getElementById(i), res = {}, note = {}; let cam, camV, ac, rec, timer, buf, busy = 0;
 const el = new Audio(), vid = document.createElement('video'); vid.playsInline = true; vid.setAttribute('playsinline', ''); document.body.append(vid);
 const SILENT = 'data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAAAAAAAAAA==';
-const raw = fetch(M + 'hello.mp3').then(r => r.arrayBuffer());
+const raw = fetch(M + 'hello_zvuk.mp3').then(r => r.arrayBuffer());
 const ses = t => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) {} };
 function off() { el.pause(); vid.pause(); if (rec && rec.state !== 'inactive') rec.stop(); rec = null; if (cam) cam.getTracks().forEach(t => t.stop()); cam = null; if (camV) camV.remove(); camV = null; if (ac) ac.close().catch(() => {}); ac = null; clearInterval(timer); ses('auto'); }
 async function camOn() { cam = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false }); camV = document.createElement('video'); camV.muted = true; camV.playsInline = true; camV.setAttribute('playsinline', ''); camV.srcObject = cam; document.body.append(camV); await camV.play().catch(() => {}); }
 const wake = async () => { el.src = SILENT; el.play().catch(() => {}); };
-async function plain() { el.src = M + 'hello.mp3'; await el.play(); }
+async function plain() { el.src = M + 'hello_zvuk.mp3'; await el.play(); }
 function web() { ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); }
 async function webPlay() { if (!buf) { const a = await raw; buf = await new Promise((r, j) => ac.decodeAudioData(a.slice(0), r, j)); } await ac.resume(); const s = ac.createBufferSource(); s.buffer = buf; s.connect(ac.destination); s.start(); }
 const T = [
