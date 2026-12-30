@@ -403,12 +403,12 @@ const D = { n: 10, title: 'Agent X', old: 'satpinmdogckeurhbfljvwxyzq', new: '',
  parts: [['sceny/u9_story', ['The teen in the green car is Agent X!', '“You did it!” she said.']], ['geroi/agx_card', ['“You can crack my code.', 'Come to the club!”']], ['sceny/u10_final', ['Sam and Dan get a card: “Code Club”.', 'Sam and Dan are in the club!']]],
  preload: ['geroi/agx_arms', 'geroi/agx_card', 'sceny/u1_story', 'sceny/u2_story', 'u3t/scene_cup', 'sceny/u4_story', 'sceny/u5_story', 'sceny/u6_story', 'sceny/u7_story', 'sceny/u8_story', 'obj/car', 'obj/book'],
  can: ['I can read all the code', 'I can spell my name', 'I can write in code', 'I can read a story'], words: '300+', show: ['sh', 'ch', 'ee', 'ar'] };
-const WAIT = ["frazy/fish_chips", "frazy/fox_box", "rekv/phone", "rekv/tetrad"];
+const WAIT = [];
 // Каркас уроков Reading Club 10+, версия 2 (замечания Анны 1–19, 30.12.2026). До него — `const D = {…}` урока.
 // Описание для сборщиков — README.md рядом.
 const MED = 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/reading10/';
 const SNDURL = 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/reading10/zvuki_v2/';
-const VOX = 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/reading10/slova/v3/';
+const VOX = 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/reading10/slova/v4/';
 const CIP = MED + 'cipher/';
 const ALPHA = 'abcdefghijklmnopqrstuvwxyz'.split('');
 const OLD = (D.old || '').split(''), NEW = (D.new || '').split('');
@@ -534,7 +534,7 @@ const C = {
   after: () => $$('.cgp').forEach(b => b.onclick = () => { b.style.color = 'var(--pink)'; }) }); },
  nowICan(ls = D.can) { add({ t: 'Now I can', html: () => `${lab('Now I can', 'ok')}<h1>Now I can…</h1><div class="row" style="gap:26px;align-items:center"><div style="max-width:560px;width:100%">${ls.map(t => `<button class="tile" data-step style="display:flex;align-items:center;gap:14px;width:100%;margin:8px 0;text-align:left;font-size:26px;font-weight:700" onclick="this.querySelector('.ck').textContent='✅'"><span class="ck" style="font-size:30px">⬜</span>${t}</button>`).join('')}</div>
   <div class="tile" style="padding:26px 40px;text-align:center"><div class="big" style="color:var(--pur)">${D.words}</div><div class="row" style="margin-top:12px;gap:6px">${(D.show || NEW).map(l => l.length > 1 && l !== 'qu' ? `<span class="dg">${[...l].map(c => glyph(c, 40)).join('')}</span>` : glyph(l[0], 44)).join('')}</div></div></div>` }); },
- homework() { add({ t: 'Homework', html: () => `${lab('Homework')}${ins('look')}<div class="row" style="gap:30px;align-items:center">${prop('rekv/phone', 'height:240px', '<div style="font-size:150px">📲</div>')}<div class="tile" style="padding:28px 40px;font:800 34px Lexend">Homework ${D.n}</div></div>` }); },
+ homework() { add({ t: 'Homework', html: () => `${lab('Homework')}${ins('look')}<div class="row" style="align-items:center">${has('rekv/phone') ? `<div style="position:relative">${img('rekv/phone', 'height:360px')}<div style="position:absolute;inset:13% 11% 9%;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;font:800 21px/1.2 Lexend"><span style="font-size:64px;line-height:1">📝</span><span>Homework<br><b style="font-size:52px;line-height:1.1">${D.n}</b></span></div></div>` : `<div style="font-size:150px">📲</div><div class="tile" style="padding:28px 40px;font:800 34px Lexend">Homework ${D.n}</div>`}</div>` }); },
  feedback() { add({ t: 'Feedback', html: () => `${lab('Feedback')}<div class="row" style="gap:12px;margin:10px 0 26px" id="stars">${[1, 2, 3, 4, 5].map(k => `<button style="font-size:72px;filter:grayscale(1);opacity:.45" onclick="[...this.parentElement.children].forEach((b,j)=>{b.style.filter=j<${k}?'none':'grayscale(1)';b.style.opacity=j<${k}?1:.45})">⭐</button>`).join('')}</div>
   <div class="row" style="gap:18px">${['😎', '🙂', '🤯'].map(e => `<button class="tile" style="width:150px;font-size:68px" onclick="[...this.parentElement.children].forEach(b=>b.style.borderColor='');this.style.borderColor='var(--pur)'">${e}</button>`).join('')}</div>
   <div class="row" style="gap:40px;margin-top:22px;align-items:flex-end">${img('u3t/sam_wave', 'height:180px')}${img('u3t/dan_wave', 'height:180px')}</div>` }); },
