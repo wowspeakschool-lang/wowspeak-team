@@ -151,6 +151,196 @@ main{padding:2px 18px 6px}.card{padding:22px 40px 22px}
 .keybar{overflow:hidden}
 .chant{white-space:nowrap}.chant.long{font-size:clamp(24px,3.3vw,42px)}
 .dw .word{font-size:clamp(36px,4.2vw,56px)}
+
+/* уроки 1–2: новые механики тренировки (Анна 09.12.2026, «50 ок») */
+.chip{border-radius:18px;padding:12px 22px;background:#FAF8FE;border:2.5px solid var(--line);font-family:Lexend;font-weight:800;font-size:32px;color:var(--ink)}
+.chip.sel{border-color:var(--pur);background:var(--pur-s)}
+.chip.on{background:#fff;border-color:var(--pur)}
+.chip.hit,.sbtn.hit,.mem.hit{background:var(--ok-s);border-color:var(--ok)}
+.chip.shown{background:var(--pink-s);border-color:var(--pink)}
+.chip.miss,.sbtn.miss,.ssc.miss{background:var(--red-s);border-color:var(--red)}
+.sl{display:flex;justify-content:center;align-items:flex-end;gap:54px;min-height:160px;transition:gap .7s ease}
+.sl.join{gap:2px}
+.sll{display:flex;flex-direction:column;align-items:center;font:800 120px/1 Lexend;color:#CFC8E4;transition:color .3s}
+.sll.on{color:var(--ink)}.sl.join .sll{color:var(--pur)}
+.sll i{font-style:normal;font-size:34px;color:var(--pink);visibility:hidden}.sll.cur i{visibility:visible}
+.train{display:flex;align-items:flex-end;min-height:130px;width:560px;overflow:hidden}
+.eng{font-size:104px;line-height:1}
+.wag{display:inline-grid;place-items:center;width:96px;height:96px;margin-left:6px;background:#EFEAFB;border:4px dashed #CFC8E4;border-radius:16px;font:800 64px Lexend;color:#B8B0D4;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.wag.on{background:#fff;border:4px solid var(--pur);color:var(--ink)}
+.mem{height:150px;border-radius:20px;background:var(--pur-s);border:2.5px solid #DCD3FF;font-size:46px;display:grid;place-items:center}
+.mem.on{background:#fff}
+.rh .mem{height:104px}
+
+/* урок 4: Blending «лифт»; урок 5: Blending «кодовый замок», Sentence fixer */
+.lift{display:flex;justify-content:center;gap:14px;height:250px;align-items:flex-start;border-top:6px solid var(--pur);padding-top:16px;width:560px;max-width:100%;margin:0 auto}
+.lift .lc{width:100px;display:flex;flex-direction:column;align-items:center}
+.lift .lb{font:800 104px/1 Lexend;color:#CFC8E4;transform:translateY(118px);transition:transform .7s cubic-bezier(.3,1.25,.5,1),color .3s}
+.lift .lb.up{transform:translateY(0);color:var(--ink)}
+.lift.read .lb{color:var(--pur)}
+.lock{display:flex;justify-content:center;gap:12px;padding:18px 22px;background:#2B2540;border-radius:24px;box-shadow:inset 0 4px 12px rgba(0,0,0,.4)}
+.lock .lw{width:104px;height:124px;border-radius:16px;background:#14111F;display:grid;place-items:center;font:800 70px Lexend;color:#5E5680;transition:background .3s}
+.lock .lw.on{background:#fff;color:var(--ink);animation:roll .45s}
+.lock.open .lw{background:var(--ok-s);color:var(--ok)}
+@keyframes roll{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.chip.swp{border-color:var(--or);background:var(--or-s)}
+.sbtn.chg{border-color:var(--pink);background:var(--pink-s);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.ac.sm{width:88px;padding:6px 4px}
+.htile{width:150px;cursor:pointer;position:relative}
+.tfstory.long{white-space:normal;flex:0 1 60%;font-size:clamp(16px,1.75vw,22px);line-height:1.45}.tfq{min-width:380px}
+.story.long{font-size:clamp(19px,2.1vw,26px);line-height:1.42}
+.htile .mk{position:absolute;top:6px;right:10px;font-size:34px}
+/* урок 6: имя и звук, поезд «имя → звук → слово»; урок 7: волшебная e, плитки + e */
+.nmb{padding:8px 18px;font-size:24px}
+.lsb{padding:8px 14px;font-size:20px}
+.wag.nm{background:var(--pink-s);border:4px solid var(--pink);color:var(--pink)}
+.wag.rd{background:var(--ok-s);border-color:var(--ok);color:var(--ok)}
+.me{display:flex;justify-content:center;align-items:center;gap:4px;font:800 128px/1.1 Lexend;color:var(--ink)}
+.me .mv{transition:color .4s}.me.on .mv{color:var(--red)}
+.me .mee{display:inline-flex;align-items:center;gap:6px;color:var(--pur);max-width:0;opacity:0;overflow:hidden;transition:max-width .6s,opacity .6s}
+.me.on .mee{max-width:260px;opacity:1}.me.dim .mee{opacity:.22}
+.tli{width:104px;height:124px;border-radius:18px;background:#fff;border:3px solid var(--line);display:grid;place-items:center;font:800 76px Lexend;color:#B8B0D4;transition:all .4s}
+.tli.on{color:var(--ink);border-color:var(--pur)}
+.tli.nm{color:var(--red);border-color:var(--red);background:var(--red-s)}
+.tli.te{opacity:0;transform:scale(.3);width:0;margin-left:-12px;border-width:0}
+.tl.mge .tli.te{opacity:1;transform:none;width:104px;margin-left:0;border-width:3px;color:var(--pur);border-color:var(--pur);background:var(--pur-s)}
+.tl.mge .tli.te.dim{opacity:.22}
+
+/* урок 10: ключ по миссиям, штамп, лестница, Агент X, сертификат */
+.tile.wsm{font:800 36px Lexend;color:var(--ink);cursor:pointer}
+.crg{display:grid;grid-template-columns:repeat(4,250px);gap:12px;justify-content:center}
+.crc{padding:10px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.crm{font:800 15px Lexend;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.crl{font:800 21px Lexend;color:var(--pur);padding:0 3px}
+.crt{font:800 22px Lexend;color:var(--ink);opacity:0;transition:opacity .4s}.crc.open .crt{opacity:1}.crc.open{border-color:var(--ok)}
+.spu{min-width:100px;height:124px;padding:0 10px;border:4px dashed #D8CFE8;border-radius:16px;display:grid;place-items:center;font:800 72px Lexend;color:transparent;transition:color .2s}
+.spu.on{color:var(--red);border:4px solid var(--red);background:#FFF3F1;transform:rotate(-4deg);animation:stamp .35s}
+.spu.mute{color:#C9C2D9;border:4px solid #E4DFEE}
+.stp.read .spu.on{color:var(--ink);border-color:var(--pur);background:#fff;transform:none}
+@keyframes stamp{0%{transform:scale(1.7) rotate(-14deg);opacity:0}100%{transform:scale(1) rotate(-4deg);opacity:1}}
+.ldr{display:flex;flex-direction:column-reverse;gap:4px;border-left:7px solid #C08A2E;border-right:7px solid #C08A2E;padding:4px 10px;min-height:330px;width:170px;justify-content:flex-start}
+.ldr div{font:800 24px/1.2 Lexend;border-bottom:4px solid #C08A2E;text-align:center;color:var(--mute);padding:2px 0}
+.ldr div.now{color:var(--pur)}
+.sbtn.wide{min-width:96px}
+.axr{position:relative;padding:12px;cursor:pointer}.axr img{height:330px;filter:brightness(0) opacity(.75);transition:filter 1.2s}
+.axr .axq{position:absolute;inset:0;display:grid;place-items:center;font:800 150px Lexend;color:#fff;transition:opacity .6s}
+.axr.open img{filter:none}.axr.open .axq{opacity:0}
+.cert{position:relative;display:flex;align-items:center;gap:24px;max-width:900px;margin:0 auto;padding:22px 30px;background:linear-gradient(135deg,#FFF8E8,#EFE6FF);border:8px double var(--pur);border-radius:22px;text-align:left}
+.cimg{height:230px;order:2}.cbody{flex:1}
+.ct1{font:700 20px Lexend;color:var(--pur)}.ct2{font:800 48px/1.1 Lexend;color:var(--ink);text-transform:uppercase}
+.ct3{font:700 30px Lexend;margin-top:8px}.ct3 input{font:800 30px Lexend;width:300px;border:0;border-bottom:3px dashed var(--pur);background:transparent;padding:2px 6px}
+.ct4{font:800 40px Lexend;color:var(--red)}.ct5{font:600 19px/1.5 Lexend;color:var(--mute);margin-top:6px}
+.cstamp{position:absolute;right:16px;bottom:12px;font:800 30px Lexend;color:var(--red);border:4px solid var(--red);padding:2px 12px;transform:rotate(-10deg);opacity:.8}
+
+/* уроки 8–9: сочетания — два значка склеены; Double code; Blending «магнит» (8) и «камни» (9) */
+.dg{display:inline-flex;gap:0;align-items:flex-end;border:2.5px solid var(--pur);border-radius:12px;padding:2px 3px;background:rgba(255,255,255,.75)}
+.dgx{display:flex;justify-content:center;align-items:flex-end;gap:110px;padding:20px 40px;margin:0 auto;width:max-content;border:4px dashed #CFC8E4;border-radius:30px;cursor:pointer;transition:gap .6s cubic-bezier(.3,1.3,.5,1),border-color .4s,background .4s}
+.dgx .dgl{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dgx .dgl b{font:800 56px Lexend;color:var(--ink)}
+.dgx.on{gap:6px;border:4px solid var(--pur);background:var(--pur-s)}
+.dgx.on .dgl b{color:var(--red)}
+.dgo{opacity:0;transition:opacity .5s;text-align:center;margin-top:14px}.dgo.on{opacity:1}
+.mg .mgu{display:inline-flex;gap:30px;transition:gap .6s cubic-bezier(.3,1.3,.5,1)}
+.mg .mgl{width:96px;height:118px;border-radius:18px;background:#fff;border:3px solid var(--line);display:grid;place-items:center;font:800 74px Lexend;color:#B8B0D4;transition:all .4s}
+.mg .mgu.on .mgl{color:var(--ink);border-color:var(--pur)}
+.mg .mgu.two .mgl{border-style:dashed}
+.mg .mgu.two.on{gap:0}
+.mg .mgu.two.on .mgl{border-style:solid;border-color:var(--red);background:var(--red-s);color:var(--red)}
+.mg .mgu.two.on .mgl:first-child{border-radius:18px 0 0 18px;border-right-width:0}
+.mg .mgu.two.on .mgl:last-child{border-radius:0 18px 18px 0;border-left-width:0}
+.mg.read .mgl{color:var(--ok)!important;border-color:var(--ok)!important;background:var(--ok-s)!important}
+.stn{display:flex;gap:16px;align-items:flex-end;padding:56px 18px 18px;min-width:560px;justify-content:center;background:linear-gradient(transparent 62%,#D7ECF7 62%);border-radius:18px}
+.sto{position:relative;min-width:100px;padding:0 12px;height:88px;border-radius:50% 50% 44% 44%;background:#E4DFF1;display:grid;place-items:center;font:800 62px Lexend;color:#9C94B8;box-shadow:0 8px 0 #B9B1D2;transition:all .35s}
+.sto.on{background:#fff;color:var(--ink);box-shadow:0 8px 0 var(--pur)}
+.sto.two.on{color:var(--red)}
+.sto .ag{position:absolute;top:-50px;left:50%;margin-left:-22px;font-size:40px;font-style:normal;opacity:0}
+.sto.here .ag{opacity:1;animation:hop .45s}
+@keyframes hop{0%{transform:translateY(18px)}50%{transform:translateY(-16px)}100%{transform:none}}
+.stn.read .sto{background:var(--ok-s);color:var(--ok);box-shadow:0 8px 0 var(--ok)}
+.mag.wide{width:110px}
+.ssl .chip{font-size:22px;padding:6px 12px}
+.chip.cdc{padding:8px 12px;background:#fff}.chip.cdc .coded{gap:10px}.chip.cdc .gl .lt{height:0;font-size:0}.chip.cdc .gl.nw{outline:none}
+.rkt{height:190px;border-left:4px dashed var(--line);margin:0 auto 6px;width:90px;position:relative}
+.rkt #rk{position:absolute;bottom:0;left:6px;transition:bottom .35s}
+.rkc.hit{background:var(--ok-s);border-color:var(--ok)}
+/* Каркас v2 (30.12.2026): замечания Анны 1–19. Поверх baza.css */
+/* 1: вместо текста — значки действий; подпись раздела мелкая, она для учителя */
+.ins{display:flex;gap:12px;align-items:center;margin:4px 0 10px;min-height:58px}
+.ins .ic{width:58px;height:58px;border-radius:16px;background:#fff;box-shadow:0 4px 12px rgba(60,35,10,.16);display:grid;place-items:center;color:var(--pur)}
+.ins .ic svg{width:38px;height:38px}.ins .ar{font:800 26px Lexend;color:var(--mute)}
+.ins b.tx{font:800 34px Lexend;color:var(--ink);margin-left:6px}
+#fit>.ins+*{margin-top:auto}
+.lab,#fit>.lab{font-size:12px;padding:4px 10px;opacity:.85}
+/* 17: одно слово на экран */
+.sq{display:grid;place-items:center;width:100%;min-height:200px;flex:none}
+.sqn{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:16px;min-height:48px;flex:none}
+#fit>*{flex-shrink:0}
+.sqc{display:flex;gap:7px}.sqc i{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--or)}.sqc i.d{background:var(--ok);border-color:var(--ok)}.sqc i.on{background:var(--or)}
+.bigw{font:800 clamp(72px,9vw,124px)/1.1 Lexend;color:var(--ink);text-align:center}
+.midw{font:800 clamp(44px,5vw,68px)/1.2 Lexend;color:var(--ink);text-align:center}
+/* 9: звучащее слово подсвечено */
+.spk{background:#FFE9A8!important;box-shadow:0 0 0 5px #E8B93A,0 8px 22px rgba(192,138,46,.4)!important;transition:background .15s}
+/* звук: круглая кнопка */
+.snd{width:92px;height:92px;border-radius:50%;background:var(--pur);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(31,51,82,.32)}
+.snd svg{width:50px;height:50px}.snd.s{width:60px;height:60px}.snd.s svg{width:32px;height:32px}
+/* плитка буквы/кода, карточка, цель перетаскивания */
+.ltr{min-width:88px;height:100px;padding:0 14px;border-radius:20px;background:#fff;border:3px solid var(--line);display:inline-grid;place-items:center;font:800 60px Lexend;color:var(--ink);cursor:pointer;touch-action:none;user-select:none}
+.cell{min-width:88px;height:100px;border-radius:20px;border:3px dashed #BFA97C;background:rgba(255,255,255,.55);display:inline-grid;place-items:center;font:800 60px Lexend;color:var(--ink);padding:0 12px}
+.cell.full{border-style:solid;border-color:var(--ok);background:var(--ok-s)}
+.pcard{background:#fff;border:3px solid var(--line);border-radius:24px;padding:18px;display:grid;place-items:center;box-shadow:0 6px 18px rgba(60,35,10,.12);cursor:pointer}
+.hit{background:var(--ok-s)!important;border-color:var(--ok)!important}.missd{background:var(--red-s)!important;border-color:var(--red)!important;animation:shk .35s}
+@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.over{outline:5px solid var(--or);outline-offset:3px}.pick{outline:5px solid var(--pur);outline-offset:3px}
+.drg{position:fixed!important;z-index:90;pointer-events:none;margin:0!important;opacity:.95}
+.ghost{opacity:.25}
+/* 13: True or false, вид D */
+.tfd{display:flex;gap:26px;align-items:center;justify-content:center;width:100%;max-width:1160px;margin:0 auto}
+.tfd .story{background:#FFFDF6;border:2px solid #EFE3C8;border-radius:18px;padding:18px 22px;flex:0 1 52%;font-size:28px;line-height:1.5}
+.tfd .q{flex:1;background:#fff;border:3px solid #E3DDF2;border-radius:22px;padding:30px 26px;box-shadow:0 5px 14px rgba(60,35,10,.12);text-align:center}
+.tfd .q .s{font:800 38px/1.25 Lexend;margin-bottom:24px}.tfd .q .btn{font-size:26px;padding:16px 34px;margin:0 6px}
+/* 14: история по кусочкам, не больше четырёх строк */
+.stp2{display:flex;gap:34px;align-items:center;justify-content:center;width:100%}
+.stp2 img{width:440px;max-width:42%;border-radius:22px;box-shadow:var(--sh)}
+.stp2 .story{font-size:36px;line-height:1.55;font-weight:700;max-width:620px}
+/* 2: прописи по одной букве */
+.w1 img{height:360px;border-radius:16px;background:#fff}
+/* место на доске: значки слева, ярлык раздела — справа в той же строке */
+.card{padding:14px 40px 12px}#fit{position:relative}#fit>.lab{position:absolute;right:0;top:12px;align-self:auto}
+.ins{margin:0 0 6px;min-height:52px}.ins .ic{width:52px;height:52px}
+.sqn{margin-top:10px;min-height:40px}#sqb{padding:8px 20px}
+.stp2 img{max-height:330px;object-fit:contain}.w1 img{height:330px}
+#fit>.lab.ok+h1{margin-top:0}
+.stamp.top{top:6px;right:150px;font-size:26px;padding:4px 14px;border-width:4px}
+.stp2 .pic{max-width:470px;width:100%;aspect-ratio:auto;border-radius:22px}.stp2 .pic[src*='/geroi/'],.stp2 .pic[src*='/obj/']{max-height:300px;width:auto;margin:0 auto}
+.stp2{gap:26px}.stp2 .pic{max-width:400px}.stp2 .story{max-width:760px;font-size:34px}
+.a3w{--p:0;position:relative;width:320px;height:320px;margin-top:26px;border-radius:50%;background:radial-gradient(circle,#fff 0 58%,transparent 58.500%),conic-gradient(#C08A2E calc(var(--p)*360deg),#E9DCC0 0);background:radial-gradient(circle,#fff 0 128px,transparent 129px),conic-gradient(var(--or) calc(var(--p)*360deg),#E9DCC0 0);box-shadow:0 0 0 10px #1F3352,0 14px 30px rgba(31,51,82,.35)}
+.a3w span{position:relative;font:800 96px/1 Lexend;color:var(--ink)}.a3w i{position:absolute;background:#1F3352;border-radius:8px;z-index:-1}.a3w .k1{width:46px;height:36px;left:137px;top:-42px}.a3w .k2{width:34px;height:26px;right:32px;top:8px;transform:rotate(42deg)}
+.a3b{font:800 30px Lexend;color:var(--mute);min-height:40px;border-radius:14px}.a3b.new{background:#FFE9A8;color:var(--ink)}
+.a3d{position:relative;width:220px;height:320px;perspective:900px;border-radius:16px 16px 0 0;background:#2A2018;border:10px solid #7A5230;border-bottom-width:0;cursor:pointer}.a3in{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#FFF4CF,#E8C987)}
+.a3lf{position:absolute;inset:0;background:linear-gradient(90deg,#2F6E7A,#3B8593);display:grid;place-items:center;transform-origin:left;transition:transform .6s;box-shadow:inset 0 0 0 8px rgba(255,255,255,.12)}.a3lf i{position:absolute;right:14px;top:54%;width:20px;height:20px;border-radius:50%;background:#F1C75B}.a3d.open .a3lf{transform:rotateY(-100deg);pointer-events:none}.a3d.open .a3lf .snd{visibility:hidden}
+.a3say{width:120px;height:120px;background:var(--or)}.a3say svg{width:66px;height:66px}
+.a3m{position:relative;display:flex;padding:26px;min-width:300px;height:290px;align-items:center;justify-content:center;cursor:pointer;border-radius:26px}
+.a3pn{position:relative;width:54px;height:210px;display:grid;place-items:center;overflow:hidden;background:repeating-linear-gradient(0deg,#C9B78E 0 16px,#BFAA7C 16px 32px);transform:skewY(8deg);transition:width .45s,transform .45s,background .2s;box-shadow:inset -8px 0 12px rgba(80,60,20,.25),0 8px 16px rgba(60,35,10,.2)}.a3pn:nth-child(even){transform:skewY(-8deg)}
+.a3pn b{font:800 112px/1 Lexend;color:var(--ink);opacity:0;margin-top:-26px}.a3pn.on{width:158px;background:radial-gradient(circle at 20% 24%,#CBE3B4 0 26px,transparent 27px),radial-gradient(circle at 84% 78%,#BFDCEB 0 30px,transparent 31px),#F6EDD2;transform:skewY(3deg)}.a3pn.on:nth-child(even){transform:skewY(-3deg)}.a3pn.on b{opacity:1;transition:opacity .2s .25s}
+.a3m.all .a3pn{transform:none;box-shadow:inset -3px 0 5px rgba(80,60,20,.14)}.a3m .a3pn.spk{background:#FFE9A8!important}.a3m.spk{background:none!important;box-shadow:none!important}.a3m.spk .a3pn{background:#FFF0BE}
+.a3rt{position:absolute;left:40px;right:60px;bottom:52px;width:calc(100% - 110px);height:36px;opacity:0;pointer-events:none}.a3rt path{fill:none;stroke:#B8322A;stroke-width:7;stroke-linecap:round;stroke-dasharray:4 4}.a3m em{position:absolute;right:38px;bottom:42px;font:800 50px/1 Lexend;color:#B8322A;transform:scale(0);transition:transform .3s .5s cubic-bezier(.3,1.7,.5,1)}.a3m.all .a3rt{opacity:1;transition:opacity .4s .2s}.a3m.all em{transform:none}
+.a3p{width:220px;height:220px;flex:none;border:3px dashed #D8C9AA;border-radius:24px;display:grid;place-items:center;font:800 70px Lexend;color:#C9BBA3;background:rgba(255,255,255,.5)}
+.a3ch{display:flex;align-items:center;padding:10px;border-radius:30px}.a3ch u{width:44px;height:22px;margin:0 -8px;border:7px solid #8D97A6;border-radius:14px;z-index:1}.a3l{width:128px;height:138px;font-size:92px;cursor:default}.a3n{background:#FFE9A8;border-color:#E8B93A;height:112px;min-width:108px;font-size:76px;box-shadow:0 8px 16px rgba(192,138,46,.4);cursor:grab}
+.a3cs{display:flex;gap:34px;padding-top:104px;border-bottom:14px solid #A9763D;border-radius:0 0 16px 16px}.a3c{position:relative;width:220px;height:200px;cursor:pointer}.a3u{position:absolute;inset:36px 0 0;display:grid;place-items:end center}.a3cp{position:absolute;inset:0;transition:transform .5s cubic-bezier(.3,1.2,.5,1)}.a3cp svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 8px rgba(60,20,10,.25))}.a3cp b{position:absolute;left:0;right:0;top:65px;text-align:center;font:800 54px/62px Lexend;color:var(--ink)}
+.a3u img{opacity:0}.a3c.up .a3u img{opacity:1;transition:opacity .2s}.a3c.up .a3cp{transform:translateY(-152px) scale(.72)}.a3c.up .a3cp b{color:var(--ok)}.a3c.pk .a3cp{animation:a3pk .9s}@keyframes a3pk{35%,65%{transform:translateY(-60px) rotate(-7deg)}}
+.a3c.s0{animation:a3s0 1.1s ease}.a3c.s1{animation:a3s1 1.1s ease}.a3c.s2{animation:a3s2 1.1s ease}@keyframes a3s0{0%{transform:translateX(508px)}40%{transform:translateX(254px)}}@keyframes a3s1{0%{transform:translateX(-254px)}40%{transform:translateX(254px)}}@keyframes a3s2{0%{transform:translateX(-254px)}40%{transform:translateX(-508px)}}
+.a3gv{min-width:80px;font:800 84px/110px Lexend;text-align:center;color:var(--ink)}.a3g{width:104px;height:116px;font-size:76px}.a3g.now{border-color:var(--or);border-width:5px;background:#fff}
+.a3kb{display:flex;gap:10px;padding:18px 22px;border-radius:24px;background:#28354C}.a3kb button{width:84px;height:84px;border-radius:16px;background:#fff;box-shadow:0 6px 0 #9AA5B8;font:800 50px/1 Lexend}.a3kb button:active{transform:translateY(5px);box-shadow:0 1px 0 #9AA5B8}
+.a3sl{display:flex;align-items:center;gap:18px;padding:22px 24px 22px 34px;border-radius:8px;background:#FFFDF4;box-shadow:var(--sh);font:800 54px/1.2 Lexend;white-space:nowrap}.a3sp{min-width:190px;height:92px;display:grid;place-items:center;border-radius:12px;border:4px dashed #CBBFA4}.a3sp.ok{border:0;color:var(--ok)}
+.a3pc{min-width:190px;height:104px;padding:0 34px 0 46px;font:800 58px/1 Lexend;color:var(--ink);background:#FFFDF4;touch-action:none;cursor:grab;filter:drop-shadow(0 6px 8px rgba(60,35,10,.22));clip-path:polygon(0 0,100% 0,100% 100%,0 100%,16px 84%,2px 68%,18px 50%,4px 32%,16px 16%)}
+.a3ws{display:grid;gap:8px;touch-action:none;user-select:none}.a3ws span{height:64px;border-radius:14px;background:#fff;border:3px solid var(--line);display:grid;place-items:center;font:800 42px/1 Lexend;cursor:pointer}.a3ws .found{background:var(--ok-s);border-color:var(--ok);color:#2E6B43}.a3ws .sel{background:#FFE9A8;border-color:#E8B93A}
+.a3wl{display:grid;grid-template-columns:repeat(2,250px);gap:14px}.a3wl>div{display:flex;gap:12px;align-items:center;height:96px;padding:0 14px;border-radius:20px;background:rgba(255,255,255,.7);border:3px solid transparent}.a3wl b,.a3wl img{opacity:0;font:800 38px Lexend}.a3wl .on{background:var(--ok-s);border-color:var(--ok)}.a3wl .on b,.a3wl .on img{opacity:1}
+.a3bd{display:flex;align-items:center;gap:14px;padding:18px 40px;border-radius:20px;background:linear-gradient(#C99657,#B07C3E);box-shadow:0 10px 20px rgba(80,50,15,.35)}.a3bd b{font:800 108px/1 Lexend;color:#fff;min-width:80px;text-align:center}.a3ho{width:136px;height:136px;border-radius:50%;background:#5C3E19;box-shadow:inset 0 8px 14px rgba(0,0,0,.5);display:grid;place-items:center;font:800 90px/1 Lexend;color:var(--ink)}.a3ho.ok{background:#FFE9A8;box-shadow:none}
+.a3tk{width:124px;height:124px;border-radius:50%;background:#FFE9A8;box-shadow:0 8px 14px rgba(120,80,20,.35),inset 0 0 0 6px #E8B93A;font:800 80px/1 Lexend;touch-action:none;cursor:grab}
+.a3dm{display:flex;height:128px;width:330px;border-radius:22px;background:#FFFDF4;border:4px solid #1F3352;box-shadow:0 8px 16px rgba(31,51,82,.25);touch-action:none}.a3dm b{flex:1;display:grid;place-items:center;font:800 56px/1 Lexend;color:var(--ink)}.a3dm b+b{border-left:5px dotted #1F3352}.a3dm b svg{width:48px;height:48px;color:#9AA5B8}.a3dm.op{width:290px;height:116px;cursor:grab}.a3dm .snd svg{color:#fff;width:32px;height:32px}
+.a3dm.slot{background:rgba(255,255,255,.4);border:4px dashed #BFA97C;box-shadow:none}.a3dm.ok{border-color:var(--ok);background:var(--ok-s)}
+.stp2 img,.chant img,#stars+.row+.row img{margin:0}.stp2 img[src$="/u3t/cup.webp"]{box-shadow:none;width:320px}
 </style>
 </head>
 <body>
@@ -169,212 +359,243 @@ main{padding:2px 18px 6px}.card{padding:22px 40px 22px}
  </div>
 </div>
 <script>
-const SND = 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/reading10/zvuki/';
-const IMG = 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/reading10/u3t/';
-const CIP = 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/reading10/cipher/';
-const OLD = 'satpinmdog'.split(''), NEW = 'ckeur'.split(''), ALPHA = 'abcdefghijklmnopqrstuvwxyz'.split('');
-const ANCHOR = { c: ['cat', null, 'k'], k: ['key', null, 'k'], e: ['egg', null, 'e'], u: ['umbrella', null, 'ʌ'], r: ['rocket', null, 'r'] };
-const PIC = { red: 'red_paint' };
+const D = { n: 3, title: 'The Red Cup', old: 'satpinmdog', new: 'ckeur',
+ anchor: { c: ['cat'], k: ['key'], e: ['egg'], u: ['umbrella'], r: ['rocket'] },
+ trickyOld: ['I', 'the', 'a'], tricky: ['said', 'are', 'you'],
+ message: 'Run! Get the red cup.', sceneMsg: 'u3t/scene_phone',
+ pic: { cat: 'u3t/cat', kid: 'u3t/kid', pen: 'u3t/pen', ten: 'u3t/ten', sun: 'u3t/sun', cup: 'u3t/cup', red: 'u3t/red_paint', run: 'u3t/run', rat: 'u3t/rat', kit: 'u3t/kit', mat: 'u3t/mat', map: 'u3t/map', man: 'geroi/man_stand', pan: 'u3t/pan' },
+ parts: [['u3t/cup', ['“Run! Get the red cup!” said Sam.', 'The red cup sits on a mat.']], ['u3t/scene_cup', ['Dan gets it. In the cup — a map!', 'Sam and Dan run.']]],
+ can: ['I can read c, k, e, u, r', 'I can read cat, sun, red, cup', 'I can write new words', 'I can read a message'], words: '70+' };
+const WAIT = ["rekv/phone", "rekv/tetrad"];
+// Каркас уроков Reading Club 10+, версия 2 (замечания Анны 1–19, 30.12.2026). До него — `const D = {…}` урока.
+// Описание для сборщиков — README.md рядом.
+const MED = 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/reading10/';
+const SNDURL = 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/reading10/zvuki/';
+const VOX = 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/reading10/slova/amy/';
+const CIP = MED + 'cipher/';
+const ALPHA = 'abcdefghijklmnopqrstuvwxyz'.split('');
+const OLD = (D.old || '').split(''), NEW = (D.new || '').split('');
+const UP = l => l === 'q' ? 'Qu' : l.toUpperCase(), LO = l => l === 'q' ? 'qu' : l;
+const TRICKY = ['i', 'the', 'a', ...(D.trickyOld || []), ...(D.tricky || [])].map(w => w.toLowerCase());
+const DGS = D.dgAll || [];
+const THIS = ['this', 'that', 'then', 'them', 'than', 'the'], OOB = ['book', 'look', 'cook', 'good', 'took', 'foot', 'wood', 'hook', 'looks'];
 let mode = 40, extra = false, i = 0, opened = new Set(OLD);
 try { mode = +(localStorage.getItem('rc10_mode') || 40); } catch (e) {}
+const $ = id => document.getElementById(id), $$ = s => [...document.querySelectorAll('#scr ' + s)];
+const S = [], X = [], add = o => S.push(o), bonus = o => X.push(o);
 
-const glyph = (ch, s = 44) => `<img src="${CIP}${s <= 56 ? 'sm/' : ''}${ch.toLowerCase()}.webp" alt="" style="width:${s}px;height:${s}px;object-fit:contain">`;
-const TRICKY = ['i', 'the', 'a', 'said', 'are', 'you'];
-function coded(text, id, size = 46, known = []) {
-  return `<div class="coded" id="${id}">` + text.split(' ').map(w => TRICKY.includes(w.toLowerCase().replace(/[^a-z]/g, '')) ? `<span class="w"><span class="tw" style="font-family:Lexend;font-weight:800;font-size:${Math.round(size * .62)}px;background:#fff;border-radius:10px;padding:2px 10px;color:var(--pur-d)">${w}</span></span>` : `<span class="w">` + [...w].map(ch => /[a-z]/i.test(ch)
-    ? `<span class="gl ${known.includes(ch.toLowerCase()) ? 'kn' : 'nw'}" data-l="${ch.toLowerCase()}" data-c="${ch}"><span class="lt">${known.includes(ch.toLowerCase()) ? ch : ''}</span>${glyph(ch, size)}</span>` : `<span class="p">${ch}</span>`).join('') + `</span>`).join('') + `</div>`;
-}
-function renderKey(fresh = []) {
-  document.getElementById('key').innerHTML = ALPHA.map(ch => opened.has(ch)
-    ? `<div class="k ${fresh.includes(ch) ? 'new' : ''}">${glyph(ch, 28)}<b>${ch}</b></div>`
-    : `<div class="k off"><div class="q">?</div><b>&nbsp;</b></div>`).join('');
-}
-let cur;
-function play(src) { try { if (cur) cur.pause(); cur = new Audio(src); cur.play().catch(() => {}); } catch (e) {} }
-const sound = l => play(SND + (l === 'q' ? 'qu' : l) + '.mp3');
-function say(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = .85; const v = speechSynthesis.getVoices().find(v => /en-GB/.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {} }
-const pic = (w, st = '') => `<img class="pic" style="${st}" src="${IMG}${PIC[w] || w}.webp" alt="" onerror="this.outerHTML='<div class=&quot;ph&quot;>🖼️</div>'">`;
+// ---------- звук ----------
+let cur, spkEl;
+const VOICE = new Set();                                   // всё, что должно быть озвучено: vo('dog', …) при создании экрана
+const slug = t => t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+const vo = (...a) => { a.flat(9).filter(Boolean).forEach(t => VOICE.add(t)); };
+function play(src, el) { try { if (cur) cur.pause(); if (spkEl) spkEl.classList.remove('spk'); cur = new Audio(src); spkEl = el || null; if (el) { el.classList.add('spk'); const off = () => el.classList.remove('spk'); cur.onended = off; cur.onerror = off; } cur.play().catch(() => { if (el) setTimeout(() => el.classList.remove('spk'), 900); }); return cur; } catch (e) {} }
+const sound = (l, el) => play(SNDURL + (l === 'q' ? 'qu' : l) + '.mp3', el);           // ЗВУК буквы или сочетания (записи Анны)
+const say = (t, el) => { if (!VOICE.has(t)) console.error('нет vo(): ' + t); return play(VOX + slug(t) + '.mp3', el); };   // слово или фраза; el — что подсветить
+const nm = (l, el) => say('name ' + l.toLowerCase(), el);   // ИМЯ буквы: vo('name a')
+const voName = ls => vo([...ls].map(l => 'name ' + l.toLowerCase()));
+function spell(w, els = []) { let k = 0; const L = [...w.toLowerCase()], one = () => { if (k >= L.length) return; const a = nm(L[k], els[k]); k++; if (a) { const f = a.onended; a.onended = () => { f && f(); setTimeout(one, 160); }; } }; one(); }
+const units = w => w.toLowerCase().match(new RegExp((DGS.length ? DGS.join('|') + '|' : '') + 'qu|.', 'g'));   // c-a-t, sh-i-p, qu-i-z
+const unitSound = (u, w = '') => u === 'th' ? (THIS.includes(w.toLowerCase()) ? 'th_this' : 'th_thin') : u === 'oo' ? (OOB.includes(w.toLowerCase()) ? 'oo_book' : 'oo_moon') : u;
+
+// ---------- значки и мелочи ----------
+const IC = {
+ ear: '<path d="M7 9a5 5 0 0 1 10 0c0 4-4 4.500-4 8a2.500 2.500 0 0 1-4.500 1.500M10 9a2 2 0 0 1 4 0c0 1.500-1.500 2-2 3"/>',
+ tap: '<path d="M9 11V5.500a1.500 1.500 0 0 1 3 0V11m0-1.500a1.500 1.500 0 0 1 3 0V11m0-.500a1.500 1.500 0 0 1 3 0V15a6 6 0 0 1-6 6h-1c-2 0-3.500-1-4.500-2.500L4 14.500c-.8-1.500 1-2.500 2-1.500l3 2.500V9"/>',
+ read: '<path d="M12 6c-2-1.500-5-2-9-1.500V18c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500V4.500C17 4 14 4.500 12 6zM12 6v13.500"/>',
+ write: '<path d="M4 20l1-4L16.500 4.500a2 2 0 0 1 3 3L8 19l-4 1zM14.500 6.500l3 3"/>',
+ speak: '<path d="M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5"/>',
+ drag: '<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>',
+ look: '<path d="M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ snd: '<path d="M4 9.500v5h3.500L12 19V5L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',
+ order: '<path d="M4 6h3v3H4zM4 15h3v3H4zM11 7.500h9M11 16.500h9"/>',
+ fast: '<circle cx="12" cy="13.500" r="7.500"/><path d="M12 13.500V9M10 3h4M12 3v3"/>',
+};
+const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+// инструкция на экране — значками: ins('ear','tap'); третий вид — короткое слово, которое ребёнок уже читает: ins('ear','write','=Tap it!')
+const ins = (...a) => `<div class="ins">${a.map((k, n) => k[0] === '=' ? `<b class="tx">${k.slice(1)}</b>` : (n && a[n - 1][0] !== '=' ? '<span class="ar">→</span>' : '') + `<span class="ic">${svg(k)}</span>`).join('')}</div>`;
 const lab = (t, c = '') => `<span class="lab ${c}">${t}</span>`;
-function beat(id, ms) { const el = document.getElementById(id); if (!el.dataset.w) { el.innerHTML = el.innerHTML.split('<br>').map(l => l.split(' ').map(w => `<span>${w}</span>`).join(' ')).join('<br>'); el.dataset.w = 1; } const sp = [...el.querySelectorAll('span')]; let k = 0; clearInterval(window._bt); window._bt = setInterval(() => { sp.forEach(s => s.classList.remove('hl')); if (k >= sp.length) { clearInterval(window._bt); return; } sp[k++].classList.add('hl'); }, ms); }
-// 🐢/⚡ с подсветкой слов убраны (Анна 09.12.2026): сначала медленно, потом быстро — без караоке
-const chantBtns = id => '';
+const sndBtn = (js, c = '', st = '') => `<button class="snd ${c}" ${st} onclick="event.stopPropagation();${js}">${svg('snd')}</button>`;
+const glyph = (ch, s = 44) => `<img src="${CIP}${s <= 56 ? 'sm/' : ''}${ch.toLowerCase()}.webp" alt="" style="width:${s}px;height:${s}px;object-fit:contain">`;
+const img = (p, st = '') => `<img class="pic" draggable="false" style="${st}" src="${MED}${p}.webp" alt="">`;
+const has = p => !!p && !WAIT.includes(p);                 // картинка уже есть (WAIT — ждём от генератора)
+const prop = (p, st, alt) => has(p) ? img(p, st) : alt;     // реквизит: картинка или запасная вёрстка
+const PIC = D.pic || {};
+const pic = (w, st = 'max-height:220px') => { if (!PIC[w.toLowerCase()]) throw new Error('нет картинки: ' + w); return img(PIC[w.toLowerCase()], 'object-fit:contain;' + st); };
+const allPic = ws => ws.every(w => PIC[w.toLowerCase()]);
+const tw = t => t.split(' ').map(w => TRICKY.includes(w.toLowerCase().replace(/[^a-z]/g, '')) ? `<b style="color:var(--pur-d)">${w}</b>` : w).join(' ');
+const shuf = (a, seed = 7) => { a = [...a]; let s = seed * 9301 + 49297; for (let k = a.length - 1; k > 0; k--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+const hit = el => { el.classList.remove('missd', 'pick'); el.classList.add('hit'); }, miss = el => { el.classList.add('missd'); el.classList.remove('stepped'); setTimeout(() => el.classList.remove('stepped'), 0); setTimeout(() => el.classList.remove('missd'), 600); };
+const keep = b => b.classList.remove('stepped');            // Next нажмёт этот элемент ещё раз
 
-const S = [], add = o => S.push(o);
-// 1
-add({ t: 'Mission', html: () => `${lab('🔐 Mission 3')}<h1>New message from Agent X!</h1>
- <div class="row" style="gap:26px;align-items:center">
-  <img src="${IMG}scene_phone.webp" alt="" style="width:min(460px,100%);border-radius:24px;box-shadow:var(--sh)">
-  <div class="phone"><div class="from">Agent X · now</div><div class="bub">${coded('Run! Get the red cup.', 'brief', 34, OLD)}</div></div>
- </div>`, after: () => document.querySelectorAll('#brief .gl').forEach(g => { if (!OLD.includes(g.dataset.l)) { g.classList.add('dim'); g.classList.remove('nw'); } }) });
-// 2
-add({ t: 'Agent check', html: () => `${lab('⏱ Agent check')}<h1>Say the sounds!</h1>
- <div class="row" style="gap:14px">${OLD.map(l => `<button class="ac" data-step data-l="${l}">${glyph(l, 84)}<div class="lt"></div></button>`).join('')}</div>
- <div class="fb" id="acf"></div>`,
- after: () => { const upd = () => { const all = [...document.querySelectorAll('.ac')]; const ok = all.filter(b => b.classList.contains('ok')).length, er = all.filter(b => b.classList.contains('err')).length; document.getElementById('acf').innerHTML = ok + er ? `<span class="good">✔ ${ok}</span> &nbsp; <span class="bad">✘ ${er}</span>` : ''; };
-  document.querySelectorAll('.ac').forEach(b => b.onclick = () => { const l = b.dataset.l; if (!b.classList.contains('ok') && !b.classList.contains('err')) { b.classList.add('ok'); b.querySelector('.lt').textContent = l.toUpperCase() + l; sound(l); } else if (b.classList.contains('ok')) { b.classList.replace('ok', 'err'); } else { b.classList.remove('err'); b.querySelector('.lt').textContent = ''; } upd(); }); } });
-// 3
-add({ t: 'Tricky words', html: () => `${lab('Tricky words')}<h1>Read.</h1>
- <div class="row" style="gap:20px">${['I', 'the', 'a'].map(w => `<button class="tile word" data-step style="min-width:170px;padding:26px" onclick="say('${w}')">${w}</button>`).join('')}</div>` });
-// 4
-add({ t: 'Chant', html: () => `${lab('Chant')}<h1>Read. Slow… then fast!</h1>
- <div class="chant" id="ch2">A dog, a pot, a map, a pan —<br>Dig it, Sam! Dig it, Dan!</div>${chantBtns('ch2')}` });
-// + speed run
-const SR = ['sat', 'PIN', 'dog', 'MAP', 'top', 'DIG', 'tap', 'SIT', 'mop', 'PAN', 'nod', 'PIG', 'man', 'TIN', 'dot', 'GAP', 'sad', 'POT'];
-add({ t: 'Speed run', plus: true, html: () => `${lab('+ Speed run', 'plus')}<h1>Read fast!</h1>
- <div class="tile" style="max-width:520px;margin:0 auto;padding:24px"><div class="big" id="sr" style="min-height:120px">⏱</div><div class="timer" id="srt">0.0 s</div>
- <div class="row" style="margin-top:14px"><button class="btn" id="srb" data-step="r">Start</button></div><div class="fb" id="srf"></div></div>
- <div class="row" style="margin-top:34px"><button class="btn soft" id="sra" style="display:none;font-size:18px;padding:10px 20px">↺ Again</button></div>`,
- after: () => { let n = -1, t0; const b = document.getElementById('srb'), w = document.getElementById('sr'), tt = document.getElementById('srt'), f = document.getElementById('srf'), ag = document.getElementById('sra');
-  let best = null; try { best = +localStorage.getItem('rc10_best_u3') || null; } catch (e) {} if (best) f.textContent = '🏆 Best: ' + best.toFixed(1) + ' s';
-  b.onclick = () => { if (n < 0) { b.dataset.step = 'r'; t0 = Date.now(); window._tm = setInterval(() => tt.textContent = ((Date.now() - t0) / 1000).toFixed(1) + ' s', 100); b.textContent = 'Next'; }
-   n++; if (n < SR.length) { w.textContent = SR[n]; return; }
-   clearInterval(window._tm); const sec = Math.round((Date.now() - t0) / 100) / 10; tt.textContent = sec.toFixed(1) + ' s'; w.textContent = '🏁';
-   if (!best || sec < best) { best = sec; try { localStorage.setItem('rc10_best_u3', sec); } catch (e) {} f.innerHTML = `<span class="good">🏆 New record: ${sec.toFixed(1)} s!</span>`; } else f.textContent = `${sec.toFixed(1)} s · best ${best.toFixed(1)} s`;
-   b.style.display = 'none'; ag.style.display = ''; n = -1; };
-  ag.onclick = () => { ag.style.display = 'none'; b.style.display = ''; b.textContent = 'Start'; b.dataset.step = 'r'; w.textContent = '⏱'; tt.textContent = '0.0 s'; }; } });
-// 5
-add({ t: 'Homework', html: () => `${lab('Homework')}<h1>Homework check ✔</h1><div class="row"><div style="font-size:120px">📝</div></div>` });
-// 6–10 new code
-NEW.forEach((l, n) => add({ t: 'New code · ' + l, newl: l, html: () => `${lab(`New code · ${n + 1} / 5`)}<h1>Tap to unlock!</h1>
- <div class="nc2" id="nc" data-step>
-  <div class="tile nc-pic"><div class="sym" id="sym">${glyph(l, 230)}</div></div>
-  <div class="nc-safe"><div class="nc-lock"><div class="lk">🔒</div><div class="qq">?</div></div>
-   <div class="nc-op"><div class="nc-big">${l.toUpperCase()}<span>${l}</span></div>
-    <div class="nc-say">Big <b>${l.toUpperCase()}</b>, small <b>${l}</b>. Sound <b>/${ANCHOR[l][2]}/</b>.</div>
-    <div class="word" style="font-size:clamp(40px,4.6vw,60px)"><span style="color:var(--red)">${ANCHOR[l][0][0]}</span>${ANCHOR[l][0].slice(1)}</div>
-    <button class="btn soft" style="margin-top:8px" onclick="event.stopPropagation();sound('${l}')">🔊 /${ANCHOR[l][2]}/</button></div></div>
- </div>`, after: () => { const nc = document.getElementById('nc'); nc.onclick = () => { if (nc.classList.contains('open')) return; nc.classList.add('open'); document.getElementById('sym').classList.add('unlock'); sound(l); opened.add(l); flyToKey(l); }; } }));
-// Значок буквы перелетает на своё место в ключе внизу (Анна, 02.12.2026).
-function flyToKey(l) {
- const src = document.querySelector('#sym img'), slot = document.getElementById('key').children[ALPHA.indexOf(l)];
- if (!src || !slot) { renderKey([l]); return; }
- const a = src.getBoundingClientRect(), b = slot.getBoundingClientRect(), c = src.cloneNode();
- Object.assign(c.style, { position: 'fixed', left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px', zIndex: 50, transition: 'all .9s cubic-bezier(.5,-0.2,.3,1)', pointerEvents: 'none' });
- document.body.appendChild(c);
- setTimeout(() => Object.assign(c.style, { left: (b.left + b.width / 2 - 17) + 'px', top: (b.top + 4) + 'px', width: '34px', height: '34px', opacity: .9 }), 350);
- setTimeout(() => { c.remove(); renderKey([l]); }, 1300);
+// ---------- шифр ----------
+let coded = (text, id, size = 46, known = []) => `<div class="coded" id="${id}">` + text.split(' ').map(w => TRICKY.includes(w.toLowerCase().replace(/[^a-z]/g, '')) ? `<span class="w"><span class="tw" style="font-family:Lexend;font-weight:800;font-size:${Math.round(size * .62)}px;background:#fff;border-radius:10px;padding:2px 10px;color:var(--pur-d)">${w}</span></span>` : `<span class="w">` + [...w].map(ch => /[a-z]/i.test(ch)
+  ? `<span class="gl ${known.includes(ch.toLowerCase()) ? 'kn' : 'nw'}" data-l="${ch.toLowerCase()}" data-c="${ch}"><span class="lt">${known.includes(ch.toLowerCase()) ? ch : ''}</span>${glyph(ch, size)}</span>` : `<span class="p">${ch}</span>`).join('') + `</span>`).join('') + `</div>`;
+if (DGS.length) { const c0 = coded; coded = (...a) => { const t = document.createElement('template'); t.innerHTML = c0(...a);
+ t.content.querySelectorAll('.w').forEach(w => { const gs = [...w.children]; for (let k = 0; k < gs.length - 1; k++) { const p = gs[k], q = gs[k + 1]; if (p.classList.contains('gl') && q.classList.contains('gl') && DGS.includes(p.dataset.l + q.dataset.l)) { const s = document.createElement('span'); s.className = 'dg'; s.dataset.dg = p.dataset.l + q.dataset.l; p.before(s); s.append(p, q); k++; } } }); return t.innerHTML; }; }
+function renderKey(fresh = []) { $('key').innerHTML = ALPHA.map(ch => opened.has(ch) ? `<div class="k ${fresh.includes(ch) ? 'new' : ''}">${glyph(ch, 28)}<b>${ch}</b></div>` : `<div class="k off"><div class="q">?</div><b>&nbsp;</b></div>`).join(''); }
+
+// ---------- одно задание на экран ----------
+// seq({t, label, ins:[…], items, view(it,k) → html, on(it, box, k, done), plus, extra})
+// items показываются ПО ОДНОМУ; done() — пункт выполнен (точка зелёная). Next: сначала шаги data-step пункта, потом следующий пункт.
+function seq(o) {
+ (o.extra ? bonus : add)({ t: o.t, plus: o.plus, html: () => `${lab(o.label || o.t, o.extra ? 'x' : o.plus ? 'plus' : '')}${ins(...o.ins)}<div class="sq" id="sq"></div><div class="sqn"><div class="sqc">${o.items.length > 1 ? o.items.map(() => '<i></i>').join('') : ''}</div><button class="btn soft" id="sqb" data-step="r">→</button></div>`,
+  after: () => { let k = 0; const ds = $$('.sqc i');
+   const show = () => { const it = o.items[k], box = $('sq'); clearInterval(window._tm); delete $('fit').dataset.z; box.innerHTML = o.view(it, k); ds.forEach((d, j) => d.classList.toggle('on', j === k)); const last = k === o.items.length - 1; $('sqb').style.display = last ? 'none' : ''; if (last) delete $('sqb').dataset.step;
+    if (last && !o.on && ds[k]) ds[k].classList.add('d');
+    if (o.on) o.on(it, box, k, () => ds[k] && ds[k].classList.add('d')); };
+   $('sqb').onclick = () => { ds[k] && ds[k].classList.add('d'); if (k < o.items.length - 1) { k++; show(); } }; show(); } });
 }
-// 11
-add({ t: 'Hear it', html: () => { const W = [['pen', 1], ['pin', 0], ['ten', 1], ['tan', 0], ['net', 1], ['nut', 0]];
-  return `${lab('Hear it')}<h1>Catch the sound /e/!</h1>
- <div class="row">${W.map(([w, y], k) => `<div class="tile" style="width:150px"><button class="btn soft" data-step onclick="say('${w}')">🔊 ${k + 1}</button>
-  <div class="row" style="margin-top:10px;gap:8px"><button class="btn ok" style="padding:10px 14px" onclick="hearAns(this,${y},1,'${w}')">✔</button><button class="btn no" style="padding:10px 14px" onclick="hearAns(this,${y},0,'${w}')">✘</button></div><div class="fb"></div></div>`).join('')}</div>`; } });
-// 12
-add({ t: 'Write it', html: () => `${lab('Write it')}<h1>Look. Write.</h1>
- <div class="row" style="gap:12px">${NEW.map(l => `<div class="tile" style="padding:6px;width:min(220px,18.5%)"><img src="https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/reading10/write2/${l}.svg" alt="" style="width:100%;border-radius:10px"></div>`).join('')}</div>` });
-// 13
-// Copy: по одному слову (решение Анны 02.12.2026): прочитал → написал → нажал → следующее.
-const copyScreen = (t, plus, words, id) => add({ t, plus, html: () => `${lab(plus ? '+ Write it' : 'Write it', plus ? 'plus' : '')}<h1>Read. Write.</h1>
- <div class="tile" id="${id}" data-step style="max-width:420px;margin:0 auto;padding:22px;cursor:pointer"><div class="word" id="${id}w" style="font-size:clamp(56px,7vw,92px)"></div><div id="${id}p" style="min-height:170px;margin-top:8px;display:grid;place-items:center"><span class="fb">Tap to check</span></div></div>
- <div class="row"><button class="btn soft" id="${id}n" data-step="r">Next word →</button></div><div class="fb" id="${id}c"></div>`,
- after: () => { let n = 0; const $ = k => document.getElementById(id + k);
-  const show = () => { $('w').textContent = words[n]; $('p').innerHTML = '<span class="fb">Tap to check</span>'; document.getElementById(id).classList.remove('stepped'); $('c').textContent = `${n + 1} / ${words.length}`; if (n === words.length - 1) $('n').textContent = '✔ Done →'; };
-  document.getElementById(id).onclick = () => { $('p').innerHTML = pic(words[n].toLowerCase(), 'max-width:170px'); say(words[n].toLowerCase()); };
-  $('n').onclick = () => { if (n === words.length - 1) { go(i + 1); return; } n++; show(); }; show(); } });
-copyScreen('Copy', false, ['cat', 'red'], 'cp');
-copyScreen('Copy more', true, ['sun', 'kid', 'pen'], 'cm');
-const BW = ['cat', 'KID', 'pen', 'TEN', 'sun', 'CUP', 'red', 'RUN'];
-add({ t: 'Blending', html: () => `${lab('Blending')}<h1>Tap. Blend. Read.</h1>
- <div class="tile" style="max-width:860px;margin:0 auto;padding:24px 28px;display:flex;gap:28px;align-items:center;justify-content:center">
-  <div><div class="row" id="bl"></div><div class="row" style="margin-top:18px"><button class="btn ok" id="blr" data-step>✔ I can read it!</button><button class="btn soft" id="bln" data-step="r">Next word →</button></div><div class="fb" id="blc"></div></div>
-  <div id="blp" class="blp"></div></div>`,
- after: () => { let n = 0; const show = () => { document.getElementById('bl').innerHTML = [...BW[n]].map(l => `<button class="sbtn" data-step onclick="this.classList.add('hit');sound('${l.toLowerCase()}')">${l}</button>`).join(''); document.getElementById('blp').innerHTML = '?'; document.getElementById('blp').classList.remove('on'); document.getElementById('blr').classList.remove('stepped'); document.getElementById('blc').textContent = `${n + 1} / ${BW.length}`; };
-  document.getElementById('blr').onclick = () => { const bp = document.getElementById('blp'); bp.classList.add('on'); bp.innerHTML = pic(BW[n].toLowerCase(), 'max-width:180px'); say(BW[n].toLowerCase()); };
-  document.getElementById('bln').onclick = () => { if (n === BW.length - 1) { go(i + 1); return; } n++; show(); if (n === BW.length - 1) document.getElementById('bln').textContent = '✔ Done →'; }; show(); } });
-const CH = ['rat', 'cat', 'cut', 'cup', 'pup', 'pop', 'pot', 'pet', 'pen', 'ten'];
-add({ t: 'Word chain', html: () => `${lab('Word chain')}<h1>Change one letter. Read!</h1>
- <div class="tile" style="max-width:620px;margin:0 auto;padding:26px"><div class="big" id="wc" style="letter-spacing:.06em"></div><div class="fb" id="wcf"></div>
- <div class="row" style="margin-top:8px"><button class="btn" id="wcn" data-step="r">Next →</button></div></div>`,
- after: () => { let n = 0; const show = () => { const w = CH[n], pr = CH[n - 1]; document.getElementById('wc').innerHTML = [...w].map((c, k) => `<span style="color:${pr && pr[k] !== c ? 'var(--pink)' : 'var(--ink)'}">${c}</span>`).join(''); document.getElementById('wcf').textContent = `${n + 1} / ${CH.length}`; };
-  document.getElementById('wcn').onclick = () => { if (n === CH.length - 1) { go(i + 1); return; } n++; show(); if (n === CH.length - 1) document.getElementById('wcn').textContent = '✔ Done →'; }; show(); } });
-add({ t: 'Real or fake?', plus: true, html: () => `${lab('+ Real or fake?', 'plus')}<h1>Read. Real or fake?</h1>
- <div class="tile" style="max-width:520px;margin:0 auto;padding:24px"><div class="big" id="rf">—</div>
- <div class="row" style="margin-top:16px"><button class="btn ok" onclick="rfAns(1)">✔ Real</button><button class="btn no" onclick="rfAns(0)">✘ Fake</button><button class="btn soft" id="rfa" data-step="r" onclick="rfAns(RF[rfN][1])">👁 Answer</button></div><div class="fb" id="rff"></div></div>`,
- after: () => { window.RF = [['cup', 1], ['dut', 0], ['red', 1], ['kep', 0], ['sun', 1], ['mip', 0], ['ten', 1], ['gog', 0]]; window.rfN = 0; window.rfOk = 0; document.getElementById('rf').textContent = RF[0][0]; } });
-// 15
-add({ t: 'Word building', html: () => `${lab('Word building')}<h1>Make the word.</h1>
- <div class="row" style="gap:30px"><div id="wbp" style="width:220px"></div><div><div class="row" id="wbs"></div><div class="row" id="wbt" style="margin-top:16px"></div><div class="fb" id="wbf"></div>
- <div class="row"><button class="btn soft" id="wbn" data-step="r">Next →</button></div></div></div>`,
- after: () => { const W = ['cat', 'sun', 'red', 'kid'], C = ['#B8322A', '#1F3352', '#C08A2E', '#3C8A5A', '#2F6E7A']; let n = 0, got = [];
-  const draw = () => { const w = W[n]; document.getElementById('wbp').innerHTML = pic(w); got = [];
-   const pool = [...w, ...'mpo'.split('').filter(x => !w.includes(x)).slice(0, 2)].sort(() => Math.random() - .5);
-   document.getElementById('wbt').innerHTML = pool.map((l, k) => `<button class="mag" data-l="${l}" style="background:${C[k % 5]}">${l}</button>`).join('');
-   document.querySelectorAll('#wbt .mag').forEach(t => t.onclick = () => { if (got.length >= w.length) return; t.dataset.used = got.length; got.push(t.dataset.l); t.style.visibility = 'hidden'; sound(t.dataset.l); upd(); }); upd(); };
-  const upd = () => { const w = W[n]; document.getElementById('wbs').innerHTML = [...w].map((_, k) => `<div class="slot" data-k="${k}">${got[k] || ''}</div>`).join('');
-   document.querySelectorAll('#wbs .slot').forEach(s => s.onclick = () => { const k = +s.dataset.k; if (k !== got.length - 1) return; got.pop(); const t = [...document.querySelectorAll('#wbt .mag')].find(t => t.dataset.used == k); if (t) { t.style.visibility = 'visible'; delete t.dataset.used; } upd(); });
-   const f = document.getElementById('wbf'); if (got.length === w.length) f.innerHTML = got.join('') === w ? `<span class="good">✔ ${w}!</span>` : '<span class="bad">Try again ↺</span>'; else f.textContent = ''; if (got.join('') === w) say(w); };
-  document.getElementById('wbn').onclick = () => { if (n === W.length - 1) { go(i + 1); return; } n++; draw(); if (n === W.length - 1) document.getElementById('wbn').textContent = '✔ Done →'; }; draw(); } });
-// 16–17
-add({ t: 'Tricky words', html: () => `${lab('New tricky words')}<h1>Remember!</h1>
- <div class="row" style="gap:20px">${['said', 'are', 'you'].map(w => `<button class="tile word" data-step style="min-width:190px;padding:26px;color:var(--pur-d)" onclick="say('${w}')">${w}</button>`).join('')}</div>` });
-add({ t: 'Read', html: () => `${lab('New tricky words')}<h1>Read.</h1>
- <div class="row" style="gap:26px"><img src="${IMG}sam_surprised.webp" alt="" style="height:300px"><div class="story" style="font-size:clamp(28px,3.6vw,44px)">“<b style="color:var(--pur-d)">You</b> <b style="color:var(--pur-d)">are</b> a cat!”<br><b style="color:var(--pur-d)">said</b> Sam.</div></div>` });
-// 18
-add({ t: 'Dictation', html: () => `${lab('Dictation')}<h1>Listen and write.</h1>
- <div class="row">${['pen', 'cup', 'rat', 'kit'].map((w, k) => `<div class="tile" style="width:210px"><button class="btn soft" data-step="1" onclick="say('${w}')">🔊 ${k + 1}</button><div class="dw" style="min-height:220px;margin-top:10px"></div><button class="btn" data-step="2" onclick="this.previousElementSibling.innerHTML=pic('${w}')+'<div class=&quot;word&quot;>${w}</div>'">Check</button></div>`).join('')}</div>` });
-add({ t: 'Dictation +', plus: true, html: () => `${lab('+ Dictation', 'plus')}<h1>Listen and write.</h1>
- <div class="tile" style="max-width:520px;margin:0 auto;padding:24px"><button class="btn soft" data-step="1" onclick="say('a red cup')">🔊</button><div id="phr" style="min-height:90px;display:grid;place-items:center"></div><button class="btn" data-step="2" onclick="document.getElementById('phr').innerHTML='<div class=&quot;word&quot;>a red cup</div>'">Check</button></div>` });
-// 19–22
-add({ t: 'Phrases', html: () => `${lab('Reading')}<h1>Read.</h1>
- <div class="row" style="gap:18px">${[['a red cup', 'cup'], ['A PET RAT', 'rat'], ['Sam and Dan', null]].map(([p, im]) => `<div class="tile" style="width:290px">${im ? pic(im, 'max-width:170px') : `<div style="display:flex;justify-content:center;gap:4px"><img src="${IMG}sam_stand.webp" alt="" style="height:170px"><img src="${IMG}dan_stand.webp" alt="" style="height:170px"></div>`}<div class="word" style="font-size:36px">${p}</div></div>`).join('')}</div>` });
-add({ t: 'Decode', html: () => `${lab('🔐 Decode')}<h1>Tap the new code. Read!</h1>
- <div class="tile" style="padding:30px;background:var(--pur-s);border-color:#DCD3FF">${coded('Run! Get the red cup.', 'msg', 58, OLD)}</div><div class="fb" id="msgf"></div>`,
- after: () => { const left = () => document.querySelectorAll('#msg .gl.nw:not(.done)').length;
-  document.querySelectorAll('#msg .gl.nw').forEach(g => g.dataset.step = ''); document.querySelectorAll('#msg .gl.nw').forEach(g => g.onclick = () => { g.querySelector('.lt').textContent = g.dataset.c; g.classList.add('done'); sound(g.dataset.l); if (!left()) document.getElementById('msgf').innerHTML = '<span class="good" style="font-size:26px">🔓 Read the message!</span>'; }); } });
-add({ t: 'Story', html: () => `${lab('Story')}<h1>Read the story.</h1>
- <div class="row" style="gap:28px;align-items:center"><img src="${IMG}scene_cup.webp" alt="" style="width:min(420px,100%);border-radius:22px;box-shadow:var(--sh)">
- <div class="story" style="flex:1;min-width:280px">“Run! Get the red cup!” said Sam.<br>The red cup sits on a mat.<br>Dan gets it. In the cup — a map!<br>Sam and Dan run.</div></div>` });
-add({ t: 'True or false?', html: () => `${lab('Story')}<h1>True or false?</h1><div class="tfwrap"><div class="story tfstory">“Run! Get the red cup!” said Sam.<br>The red cup sits on a mat.<br>Dan gets it. In the cup — a map!<br>Sam and Dan run.</div><div class="tfq">
- ${[['The cup is red.', 1], ['The cup sits on a pen.', 0], ['In the cup — a map.', 1]].map(([q, y]) => `<div class="tf"><span>${q}</span><button class="btn ok" ${y ? 'data-step' : ''} onclick="tfAns(this,${y},1)">True</button><button class="btn no" ${y ? '' : 'data-step'} onclick="tfAns(this,${y},0)">False</button></div>`).join('')}</div></div>` });
-// 23–24
-add({ t: 'Chant', html: () => `${lab('Chant')}<h1>Read. Slow… then fast!</h1><div class="chant" id="ch3">Run, run, run in the sun!<br>Get a cup, get a nut!</div>${chantBtns('ch3')}` });
-add({ t: 'Now I can', html: () => `${lab('✔ Mission complete', 'ok')}<h1>Now I can…</h1>
- <div class="row" style="gap:26px;align-items:center">
-  <div style="max-width:560px;width:100%">${['read c, k, e, u, r', 'read cat, sun, red, cup…', 'write new letters and words', 'decode a secret message'].map(t => `<button class="tile" data-step style="display:flex;align-items:center;gap:14px;width:100%;margin:8px 0;text-align:left;font-size:24px;font-weight:700" onclick="this.querySelector('.ck').textContent='✅'"><span class="ck" style="font-size:30px">⬜</span>I can ${t}</button>`).join('')}</div>
-  <div class="tile" style="padding:22px 30px;text-align:center"><div style="font-weight:700;color:var(--mute)">Now you can read</div><div class="big" style="color:var(--pur)">70+</div><div style="font-weight:700;color:var(--mute)">words</div><div class="row" style="margin-top:12px;gap:6px">${NEW.map(l => glyph(l, 40)).join('')}</div></div>
- </div>` });
-add({ t: 'Homework', html: () => `${lab('Homework')}<h1>Your homework</h1>
- <div class="row" style="gap:26px"><div style="font-size:130px">📲</div><div class="tile" style="padding:24px 30px;text-align:left;font-size:24px;font-weight:700;line-height:1.7">Mission 3 · The Red Cup<br><span style="color:var(--mute);font-weight:500">8 tasks · new code · read · write</span></div></div>` });
-add({ t: 'Feedback', html: () => `${lab('Feedback')}<h1>How was the mission?</h1>
- <div class="row" style="gap:12px;margin-bottom:22px" id="stars">${[1, 2, 3, 4, 5].map(k => `<button style="font-size:64px;filter:grayscale(1);opacity:.45" onclick="[...this.parentElement.children].forEach((b,j)=>{b.style.filter=j<${k}?'none':'grayscale(1)';b.style.opacity=j<${k}?1:.45})">⭐</button>`).join('')}</div>
- <div class="row" style="gap:16px">${[['😎', 'Easy'], ['🙂', 'OK'], ['🤯', 'Hard']].map(([e, t]) => `<button class="tile" style="width:150px;font-size:56px" onclick="[...this.parentElement.children].forEach(b=>b.style.borderColor='');this.style.borderColor='var(--pur)'">${e}<div style="font-size:20px;font-weight:800">${t}</div></button>`).join('')}</div>
- <div class="row" style="gap:20px;margin-top:20px;align-items:flex-end"><img src="${IMG}sam_wave.webp" alt="" style="height:150px"><div style="text-align:center"><div class="word" style="color:var(--pur)">Bye, agent!</div><div style="font-weight:700;color:var(--mute);font-size:18px;margin-top:4px">🗺️ Next mission: where does the map go?</div></div><img src="${IMG}dan_wave.webp" alt="" style="height:150px"></div>` });
+// перетаскивание: dnd(карточки, цели, (карточка, цель) → true, если подошло). Работает и мышью/пальцем, и «нажал — нажал».
+function dnd(src, dst, drop) {
+ let sel = null; const go1 = (a, b) => { sel = null; src().forEach(x => x.classList.remove('pick')); if (drop(a, b) === false) miss(b); };
+ const live = a => src().includes(a);
+ src().forEach(a => { a.style.touchAction = 'none'; a.addEventListener('pointerdown', e => { if (!live(a)) return; e.preventDefault(); const r = a.getBoundingClientRect(), sx = e.clientX, sy = e.clientY; let c = null, over = null;
+   const mv = v => { if (!c && Math.hypot(v.clientX - sx, v.clientY - sy) < 6) return; if (!c) { c = a.cloneNode(true); c.removeAttribute('id'); c.classList.add('drg'); document.body.appendChild(c); const w = c.getBoundingClientRect(); const z = r.width / w.width; c.style.zoom = z; c._z = z; a.classList.add('ghost'); }
+    c.style.left = (v.clientX - (sx - r.left)) / c._z + 'px'; c.style.top = (v.clientY - (sy - r.top)) / c._z + 'px';
+    const t = dst().find(b => { const q = b.getBoundingClientRect(); return v.clientX > q.left - 8 && v.clientX < q.right + 8 && v.clientY > q.top - 8 && v.clientY < q.bottom + 8; }); if (over !== t) { over && over.classList.remove('over'); t && t.classList.add('over'); over = t; } };
+   const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); a.classList.remove('ghost'); if (c) { c.remove(); if (over) { over.classList.remove('over'); go1(a, over); } } else { src().forEach(x => x.classList.toggle('pick', x === a)); sel = a; } };
+   addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); }); });
+ dst().forEach(b => b.addEventListener('click', () => { if (sel && live(sel)) go1(sel, b); }));
+}
+// Next выполняет верный ответ: el.dataset.step = '1'…; для перетаскивания — auto(el, () => …) вешает «сделай сам»; вернул false — Next попробует ещё раз
+const auto = (el, f, n = 1) => { el.dataset.step = n; el.addEventListener('click', e => { if (!e.isTrusted) { if (f() === false) setTimeout(() => keep(el), 0); e.stopImmediatePropagation(); } else setTimeout(() => keep(el), 0); }, true); };
 
-const X = [];
-X.push({ t: 'Code breaker', html: () => `${lab('⭐ Extra', 'x')}<h1>Code breaker!</h1>
- <div class="tile" style="max-width:560px;margin:0 auto;padding:24px"><div id="cbw" style="min-height:80px"></div><div class="timer" id="cbt">0.0 s</div><input id="cbi" autocomplete="off" style="font:800 34px Lexend;width:220px;text-align:center;border:3px solid var(--line);border-radius:18px;padding:8px;margin-top:10px"><div class="fb" id="cbf"></div></div>`,
- after: () => { const W = ['cat', 'sun', 'pen', 'red', 'kid', 'cup']; let n = 0, t0 = Date.now(); window._tm = setInterval(() => document.getElementById('cbt').textContent = ((Date.now() - t0) / 1000).toFixed(1) + ' s', 100);
-  const show = () => { document.getElementById('cbw').innerHTML = coded(W[n], 'cbx', 58); const inp = document.getElementById('cbi'); inp.value = ''; inp.focus(); };
-  document.getElementById('cbi').oninput = e => { if (e.target.value.trim().toLowerCase() === W[n]) { say(W[n]); n++; if (n >= W.length) { clearInterval(window._tm); document.getElementById('cbw').innerHTML = '<div class="big">🏁</div>'; document.getElementById('cbf').innerHTML = '<span class="good">6 / 6 — cracked!</span>'; } else show(); } }; show(); } });
-X.push({ t: 'Missing letter', html: () => `${lab('⭐ Extra', 'x')}<h1>What's missing?</h1><div style="max-width:720px;margin:0 auto">
- ${[['c_t', 'a', 'cat'], ['s_n', 'u', 'sun'], ['r_d', 'e', 'red'], ['p_n', 'e', 'pen'], ['k_d', 'i', 'kid']].map(([m, a, w]) => `<div class="tf" style="grid-template-columns:110px 170px 1fr;margin:4px 0;padding-top:0;padding-bottom:0"><span><img src="${IMG}${w === 'red' ? 'red_paint' : w}.webp" alt="" style="max-height:62px;max-width:90px;object-fit:contain"></span><span class="word" style="font-size:40px">${m.replace('_', '<span style="color:var(--pink)">_</span>')}</span><span class="row" style="justify-content:flex-start;gap:8px">${['a', 'e', 'i', 'o', 'u'].map(o => `<button class="btn soft" style="padding:10px 16px" onclick="mlAns(this,'${o}','${a}','${w}')">${o}</button>`).join('')}</span></div>`).join('')}</div>` });
-X.push({ t: 'Word search', html: () => `${lab('⭐ Extra', 'x')}<h1>Find 5 words!</h1><div class="row" style="gap:30px"><div class="ws" id="ws"></div><div class="word" style="font-size:28px;line-height:1.5" id="wsl">cat<br>sun<br>red<br>cup<br>pen</div></div><div class="fb" id="wsf"></div>`, after: () => wsInit() });
+// ---------- общие экраны урока ----------
+const C = {
+ mission() { add({ t: 'Mission', html: () => `${lab('Mission ' + D.n)}${ins('look', 'read')}
+  <div class="row" style="gap:30px;align-items:center">${img(D.sceneMsg, 'width:430px;max-width:none;aspect-ratio:auto;flex:none;border-radius:24px;box-shadow:var(--sh)')}
+  <div class="phone" style="width:min(${D.message.length > 44 ? 520 : D.message.length > 20 ? 460 : 340}px,100%)"><div class="bub">${coded(D.message, 'brief', D.message.length > 20 ? 34 : 42, D.n >= 6 ? [] : OLD)}</div></div></div>`,
+  after: () => $$('#brief .gl').forEach(g => { if (!OLD.includes(g.dataset.l)) { g.classList.add('dim'); g.classList.remove('nw'); } }) }); },
+ // слова-исключения прошлых уроков: по одному; нажал — звучит и подсвечено
+ trickyOld(ws = D.trickyOld) { vo(ws); seq({ t: 'Tricky words', ins: ['read'], items: ws, view: w => `<button class="tile bigw" id="tk" data-step style="padding:34px 60px;color:var(--pur-d)">${w}</button>`, on: (w, b, k, done) => { $('tk').onclick = () => { say(w, $('tk')); done(); }; } }); },
+ hwCheck() { add({ t: 'Homework check', html: () => `${lab('Homework check')}${ins('look')}<div class="row">${prop('rekv/tetrad', 'height:220px', '<div style="font-size:150px">📝</div>')}</div>` }); },
+ // новая буква: сейф с замком
+ newCode() { vo(NEW.map(l => D.anchor[l][0])); NEW.forEach((l, n) => add({ t: 'New code · ' + l, newl: l, html: () => `${lab(`New code · ${n + 1} / ${NEW.length}`)}${ins('tap', 'ear', 'speak')}
+  <div class="nc2" id="nc" data-step><div class="tile nc-pic"><div class="sym" id="sym">${glyph(l, 230)}</div></div>
+  <div class="nc-safe"><div class="nc-lock"><div class="lk">🔒</div><div class="qq">?</div></div><div class="nc-op"><div class="nc-big">${UP(l)}<span>${LO(l)}</span></div>
+  <div class="row" style="gap:14px;margin-top:16px">${sndBtn(`sound('${l}',this)`)}</div></div></div></div>`,
+  after: () => { const nc = $('nc'); nc.onclick = () => { if (nc.classList.contains('open')) return; nc.classList.add('open'); $('sym').classList.add('unlock'); sound(l, $$('.nc-big')[0]); opened.add(l); flyToKey(l); }; } })); },
+ writeIt(ls = NEW) { seq({ t: 'Write it', ins: ['look', 'write'], items: ls, view: l => `<div class="tile w1" style="padding:10px"><img src="${MED}write2/${l}.svg" alt=""></div>` }); },
+ // новые слова-исключения: все на экране, звучащее подсвечено
+ trickyNew(ws = D.tricky) { vo(ws); add({ t: 'New tricky words', html: () => `${lab('New tricky words')}${ins('tap', 'ear', 'speak')}<div class="row" style="gap:24px">${ws.map(w => `<button class="tile word" data-step style="min-width:200px;padding:30px;color:var(--pur-d)" onclick="say('${w}',this)">${w}</button>`).join('')}</div>` }); },
+ // фразы с новыми словами: по одной, картинка показывает ВСЁ, что во фразе (замечание 11), или картинок нет ни у одной
+ phrases(rows = D.read) { vo(rows.map(r => r[0])); const pics = rows.every(r => has(r[1])); seq({ t: 'Read', ins: ['read'], items: rows, view: ([p, im]) => `<div style="display:grid;place-items:center;gap:14px">${pics ? img(im, 'max-width:460px;max-height:230px;border-radius:18px') : ''}<button class="tile midw" id="ph" data-step style="padding:16px 34px">${tw(p)}</button></div>`, on: ([p], b, k, done) => { $('ph').onclick = () => { say(p, $('ph')); done(); }; } }); },
+ decode() { const G6 = D.n >= 6; if (G6) vo(D.message.split(' ').map(w => w.replace(/[^a-z]/gi, '')).filter(w => !TRICKY.includes(w.toLowerCase())));
+  add({ t: 'Decode', html: () => `${lab('Decode')}${ins('tap', 'read')}<div class="tile" style="padding:34px;background:var(--pur-s);border-color:#DCD3FF">${coded(D.message, 'msg', G6 ? 54 : 66, G6 ? [] : OLD)}</div><div class="fb" id="msgf"></div>`,
+  after: () => { const L = $$('#msg .gl.nw'); L.forEach(g => { if (!G6 || g === g.closest('.w').querySelector('.gl')) g.dataset.step = ''; g.onclick = () => { const gs = G6 ? [...g.closest('.w').querySelectorAll('.gl')] : [g]; gs.forEach(x => { x.querySelector('.lt').textContent = x.dataset.c; x.classList.add('done'); }); if (G6) say(gs.map(x => x.dataset.c).join(''), g.closest('.w')); else sound(g.dataset.l, g); if (!$$('#msg .gl.nw:not(.done)').length) $('msgf').innerHTML = '<span style="font-size:44px">🔓</span>'; }; }); } }); },
+ // история по кусочкам: D.parts = [[картинка, [строки]], …], предыдущий кусок исчезает
+ story() { seq({ t: 'Story', ins: ['read'], items: D.parts, view: ([im, ls]) => `<div class="stp2">${img(im)}<div class="story">${ls.map(tw).join('<br>')}</div></div>` }); },
+ // True or false, вид D (выбор Анны 30.12.2026): items = [[утверждение, 1|0, номер куска истории], …]
+ tf(items = D.tf) { seq({ t: 'True or false', ins: ['read', 'tap'], items, view: ([q, y, p]) => `<div class="tfd"><div class="story">${D.parts[p][1].map(tw).join('<br>')}</div><div class="q"><div class="s">${tw(q)}</div><button class="btn ok" ${y ? 'data-step' : ''} data-v="1">True</button><button class="btn no" ${y ? '' : 'data-step'} data-v="0">False</button></div></div>`,
+  on: ([q, y], box, k, done) => box.querySelectorAll('.btn').forEach(b => b.onclick = () => { if (+b.dataset.v === y) { box.querySelector('.q').classList.add('hit'); box.querySelectorAll('.btn').forEach(x => { x.classList.add('stepped'); if (x !== b) x.style.opacity = .3; }); done(); } else miss(box.querySelector('.q')); }) }); },
+ // скороговорка: how — подача урока (together / roles / gaps / whisper), сами слова — D.chant / D.chantOld
+ chant(text, how = 'together', t = 'Chant') { const L = text.split('<br>'); add({ t, html: () => `${lab('Chant')}${ins('read', 'speak')}<div class="chant${L.some(l => l.length > 30) ? ' long' : ''}" id="cht">${how === 'roles' ? L.map((l, k) => `<div style="display:flex;gap:18px;align-items:center;justify-content:center;margin:8px 0">${img(k % 2 ? 'u3t/dan_wave' : 'u3t/sam_wave', 'height:110px')}<span>${l}</span></div>`).join('') : how === 'whisper' ? L.map((l, k) => `<div style="${k % 2 ? 'font-size:1.15em' : 'font-size:.72em;opacity:.7'};margin:12px 0">${l}</div>`).join('') : how === 'gaps' ? L.map(l => { const w = l.split(' '), g = w.findLastIndex(x => /[a-z]/i.test(x)); return w.map((x, j) => j === g ? `<button class="cgp" data-step data-w="${x}" style="font:inherit;min-width:2.2em;border-bottom:6px solid var(--or);color:transparent">${x}</button>` : x).join(' '); }).join('<br>') : L.join('<br>')}</div>`,
+  after: () => $$('.cgp').forEach(b => b.onclick = () => { b.style.color = 'var(--pink)'; }) }); },
+ nowICan(ls = D.can) { add({ t: 'Now I can', html: () => `${lab('Now I can', 'ok')}<h1>Now I can…</h1><div class="row" style="gap:26px;align-items:center"><div style="max-width:560px;width:100%">${ls.map(t => `<button class="tile" data-step style="display:flex;align-items:center;gap:14px;width:100%;margin:8px 0;text-align:left;font-size:26px;font-weight:700" onclick="this.querySelector('.ck').textContent='✅'"><span class="ck" style="font-size:30px">⬜</span>${t}</button>`).join('')}</div>
+  <div class="tile" style="padding:26px 40px;text-align:center"><div class="big" style="color:var(--pur)">${D.words}</div><div class="row" style="margin-top:12px;gap:6px">${(D.show || NEW).map(l => l.length > 1 && l !== 'qu' ? `<span class="dg">${[...l].map(c => glyph(c, 40)).join('')}</span>` : glyph(l[0], 44)).join('')}</div></div></div>` }); },
+ homework() { add({ t: 'Homework', html: () => `${lab('Homework')}${ins('look')}<div class="row" style="gap:30px;align-items:center">${prop('rekv/phone', 'height:240px', '<div style="font-size:150px">📲</div>')}<div class="tile" style="padding:28px 40px;font:800 34px Lexend">Homework ${D.n}</div></div>` }); },
+ feedback() { add({ t: 'Feedback', html: () => `${lab('Feedback')}<div class="row" style="gap:12px;margin:10px 0 26px" id="stars">${[1, 2, 3, 4, 5].map(k => `<button style="font-size:72px;filter:grayscale(1);opacity:.45" onclick="[...this.parentElement.children].forEach((b,j)=>{b.style.filter=j<${k}?'none':'grayscale(1)';b.style.opacity=j<${k}?1:.45})">⭐</button>`).join('')}</div>
+  <div class="row" style="gap:18px">${['😎', '🙂', '🤯'].map(e => `<button class="tile" style="width:150px;font-size:68px" onclick="[...this.parentElement.children].forEach(b=>b.style.borderColor='');this.style.borderColor='var(--pur)'">${e}</button>`).join('')}</div>
+  <div class="row" style="gap:40px;margin-top:22px;align-items:flex-end">${img('u3t/sam_wave', 'height:180px')}${img('u3t/dan_wave', 'height:180px')}</div>` }); },
+};
+function flyToKey(l) { const src = document.querySelector('#sym img'), slot = $('key').children[ALPHA.indexOf(l)]; if (!src || !slot) { renderKey([l]); return; }
+ const a = src.getBoundingClientRect(), b = slot.getBoundingClientRect(), c = src.cloneNode(); c.className = 'flyc'; Object.assign(c.style, { position: 'fixed', left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px', zIndex: 50, transition: 'all .9s cubic-bezier(.5,-0.2,.3,1)', pointerEvents: 'none' }); document.body.appendChild(c);
+ setTimeout(() => Object.assign(c.style, { left: (b.left + b.width / 2 - 17) + 'px', top: (b.top + 4) + 'px', width: '34px', height: '34px', opacity: .9 }), 350); setTimeout(() => { c.remove(); renderKey([l]); }, 1300); }
+const M = {};   // механики: mehaniki/*.js дописывают сюда M['имя'] = настройки => экран
+// Механики урока 3 «The Red Cup»: секундомер, две двери, карта, цепочка, три чашки, клавиатура, рваная строка.
+// секундомер: слово в циферблате, прочитал вслух — нажал — следующее; рекорд сравниваем только со своим
+M['stopwatch'] = (c) => add({ t: 'Stopwatch', plus: c.plus, html: () => `${lab('Stopwatch', c.plus ? 'plus' : '')}${ins('read', 'tap', 'fast')}<div style="display:flex;gap:50px;align-items:center;justify-content:center"><div style="width:150px;text-align:center"><button class="btn soft" id="a3a" style="font-size:30px;visibility:hidden">↺</button></div>
+ <button class="a3w" id="a3w" data-step><i class="k1"></i><i class="k2"></i><span id="a3o">▶</span></button><div style="width:150px;display:grid;gap:14px;text-align:center"><div class="timer" id="a3t">0.0</div><div class="a3b" id="a3b"></div></div></div>`,
+ after: () => { const w = $('a3w'), o = $('a3o'), KEY = 'rc10v2_best_u' + D.n; let n = -1, t0 = 0, best = null; try { best = +localStorage.getItem(KEY) || null; } catch (e) {} const showB = () => { $('a3b').textContent = best ? '🏆 ' + best.toFixed(1) : ''; }; showB();
+  w.onclick = () => { if (n >= c.items.length) return; if (n < 0) { t0 = Date.now(); window._tm = setInterval(() => { const x = $('a3t'); if (x) x.textContent = ((Date.now() - t0) / 1000).toFixed(1); }, 100); } n++; w.style.setProperty('--p', n / c.items.length); if (n < c.items.length) { o.textContent = c.items[n]; keep(w); return; }
+   clearInterval(window._tm); const s = Math.round((Date.now() - t0) / 100) / 10; $('a3t').textContent = s.toFixed(1); o.textContent = '🏁'; if (!best || s < best) { best = s; try { localStorage.setItem(KEY, s); } catch (e) {} $('a3b').classList.add('new'); } showB(); $('a3a').style.visibility = 'visible'; };
+  $('a3a').onclick = () => { n = -1; o.textContent = '▶'; $('a3t').textContent = '0.0'; w.style.setProperty('--p', 0); keep(w); $('a3b').classList.remove('new'); $('a3a').style.visibility = 'hidden'; }; } });
+// две двери: на двери только звук; услышал слово — открыл дверь с таким же звуком, за ней картинка
+M['two doors ear'] = (c) => { vo(c.items); allPic(c.items); seq({ t: 'Two doors', plus: c.plus, ins: ['ear', 'tap'], items: c.items,
+ view: (w, k) => `<div style="display:flex;gap:70px;align-items:center">${c.sounds.map((s, j) => `<div class="a3d" data-s="${s}"><div class="a3in">${w.includes(s) ? pic(w, 'width:170px;height:200px;aspect-ratio:auto') : ''}</div><div class="a3lf">${sndBtn(`sound('${s}',this)`, '', k ? '' : `data-step="${j + 1}"`)}<i></i></div></div>`).join(`<div style="order:0">${sndBtn(`say('${w}',this)`, 'a3say', 'data-step="3"')}</div>`)}</div>`,
+ on: (w, box, k, done) => box.querySelectorAll('.a3d').forEach(d => { if (w.includes(d.dataset.s)) d.dataset.step = 4; d.onclick = () => { if (d.classList.contains('open')) return say(w); if (!w.includes(d.dataset.s)) return miss(d.querySelector('.a3lf')); d.classList.add('open'); say(w, box.querySelector('.a3say')); done(); }; }) }); };
+// Blending «карта»: разворачиваешь сложенную карту — на каждом сгибе буква; развернул всю — проступила дорога, читаем слово
+M['blend map'] = (c) => { vo(c.items.map(w => w.toLowerCase())); const pics = allPic(c.items); seq({ t: 'Blending', ins: ['tap', 'speak', 'read'], items: c.items,
+ view: w => `<div style="display:flex;gap:44px;align-items:center"><div class="a3m" id="a3m" data-step>${units(w).map((u, j) => `<span class="a3pn"><b>${w === w.toUpperCase() ? u.toUpperCase() : u}</b></span>`).join('')}<svg class="a3rt" viewBox="0 0 480 40" preserveAspectRatio="none"><path pathLength="100" d="M20 20C90 -6 150 44 230 20S380 0 440 20"/></svg><em>✕</em></div><div class="a3p" id="a3p">?</div></div>`,
+ on: (w, box, k, done) => { const lw = w.toLowerCase(), m = $('a3m'), P = [...m.querySelectorAll('.a3pn')], U = units(w); let n = 0; m.onclick = () => { if (n < P.length) { P[n].classList.add('on'); sound(unitSound(U[n], w), P[n]); n++; keep(m); return; } say(lw, m); if (n++ > P.length) return; m.classList.add('all'); $('a3p').innerHTML = pics ? pic(w, 'max-height:200px;max-width:210px') : '✔'; done(); }; } }); };
+// цепочка: прочитал слово, услышал новое — нашёл, какую букву поменять, и поставил новую
+M['word chain'] = (c) => { vo(c.items); const pics = allPic(c.items), R = c.items.slice(1).map((w, j) => { const a = c.items[j], q = [...w].findIndex((x, i) => x !== a[i]); if ([...w].filter((x, i) => x !== a[i]).length !== 1) throw new Error('цепочка: ' + a + ' → ' + w); return [a, w, q]; });
+ seq({ t: 'Word chain', plus: c.plus, ins: ['read', 'ear', 'drag'], items: R,
+ view: ([a, w, q]) => `<div style="display:flex;gap:44px;align-items:center">${sndBtn(`say('${w}',this)`, '', 'data-step="1"')}<div style="display:grid;gap:34px;place-items:center"><div class="a3ch">${[...a].map((l, j) => `<span class="ltr a3l" data-j="${j}">${l}</span>`).join('<u></u>')}</div><button class="ltr a3n" id="a3n">${w[q]}</button></div><div class="a3p" id="a3p">?</div></div>`,
+ on: ([a, w, q], box, k, done) => { const put = (s, b) => { if (+b.dataset.j !== q) return false; b.textContent = w[q]; hit(b); s.style.visibility = 'hidden'; say(w, box.querySelector('.a3ch')); $('a3p').innerHTML = pics ? pic(w, 'max-height:200px;max-width:210px') : '✔'; done(); }, src = () => [$('a3n')].filter(x => x && x.style.visibility !== 'hidden'), dst = () => [...box.querySelectorAll('.a3l')]; dnd(src, dst, put); auto(dst()[q], () => { src()[0] && put(src()[0], dst()[q]); }, 2); } }); };
+// три чашки: на чашках похожие слова; услышал — прочитал все три — поднял нужную, под ней картинка
+M['three cups'] = (c) => { vo(c.items.map(r => r[0])); allPic(c.items.map(r => r[0])); seq({ t: 'Three cups', plus: c.plus, ins: ['ear', 'read', 'tap'], items: c.items,
+ view: ([w, ...o], k) => `<div style="display:flex;gap:46px;align-items:center">${sndBtn(`say('${w}',this)`, '', 'data-step="1"')}<div class="a3cs">${shuf([w, ...o], k * 3 + 2).map((x, j) => `<div class="a3c s${j}" data-w="${x}" ${x === w ? 'data-step="2"' : ''}><div class="a3u">${x === w ? pic(w, 'width:160px;height:150px;aspect-ratio:auto') : ''}</div><div class="a3cp"><svg viewBox="0 0 220 200"><path d="M46 14h128q8 0 10 9l22 156H14L36 23q2-9 10-9z" fill="#C4302B"/><path d="M46 14h34L58 179H14L36 23q2-9 10-9z" fill="#D9524B"/><rect x="4" y="172" width="212" height="22" rx="11" fill="#A32520"/><path d="M34 66h152l8 62H26z" fill="#FFF8EA"/></svg><b>${x}</b></div></div>`).join('')}</div></div>`,
+ on: ([w], box, k, done) => box.querySelectorAll('.a3c').forEach(t => t.onclick = () => { if (box.querySelector('.a3c.up')) return; if (t.dataset.w !== w) { t.classList.add('pk'); setTimeout(() => t.classList.remove('pk'), 900); return; } t.classList.add('up'); say(w, box.querySelector('.snd')); done(); }) }); };
+// фразы с новыми словами: на картинке всё, что во фразе, — картинок может быть две
+M['read pics'] = (c) => { vo(c.items.map(r => r[0])); seq({ t: 'Read', ins: ['read'], items: c.items, view: ([p, im]) => `<div style="display:grid;place-items:center;gap:18px"><div style="display:flex;gap:30px;align-items:flex-end">${im.map((x, j) => img(x, `height:${im.length > 1 && j ? 150 : 210}px;width:auto;max-width:none;aspect-ratio:auto;margin:0`)).join('')}</div><button class="tile midw" id="a3r" data-step style="padding:16px 34px">${tw(p)}</button></div>`, on: ([p], b, k, done) => { $('a3r').onclick = () => { say(p, $('a3r')); done(); }; } }); };
+// диктант с пропусками: слово звучит, часть букв уже стоит, остальные ребёнок набирает на клавиатуре по порядку
+M['dictation gaps'] = (c) => { vo(c.items.map(r => r[0])); const ws = c.items.map(r => r[0]), pics = allPic(ws); seq({ t: 'Dictation', ins: ['ear', 'write'], items: c.items,
+ view: ([w, m]) => { let n = 2; return `<div style="display:grid;gap:30px;place-items:center"><div class="row" style="gap:18px;flex-wrap:nowrap">${sndBtn(`say('${w}',this)`, '', 'data-step="1"')}${[...w].map((l, j) => m[j] === '_' ? `<span class="cell a3g" data-u="${l}"></span>` : `<span class="a3gv">${l}</span>`).join('')}<span id="a3q" style="width:180px;height:150px;display:grid;place-items:center"></span></div><div class="a3kb">${c.keys.map(l => { const q = [...w].map((x, j) => m[j] === '_' ? x : '').filter(Boolean).indexOf(l); return `<button data-u="${l}" ${q >= 0 ? `data-step="${q + 2}"` : ''}>${l}</button>`; }).join('')}</div></div>`; },
+ on: ([w], box, k, done) => { const G = [...box.querySelectorAll('.a3g')]; let n = 0; const cur = () => G.forEach((g, j) => g.classList.toggle('now', j === n)); cur(); box.querySelectorAll('.a3kb button').forEach(b => b.onclick = () => { if (n >= G.length) return; if (b.dataset.u !== G[n].dataset.u) return miss(b); G[n].textContent = b.dataset.u; G[n].classList.add('full'); n++; cur(); if (n < G.length) return sound(b.dataset.u, G[n - 1]); say(w, box.querySelector('.snd')); $('a3q').innerHTML = pics ? pic(w, 'max-height:150px;max-width:180px') : '✔'; done(); }); } }); };
+// закончи строку истории: полоска оторвана, из трёх кусочков подходит один (перетащить или нажать)
+M['finish the line'] = (c) => { vo(c.items.map(r => r[0] + ' ' + r[1])); seq({ t: 'Finish the line', plus: c.plus, ins: ['read', 'drag'], items: c.items,
+ view: ([a, w, ...o], k) => `<div style="display:grid;gap:52px;place-items:center"><div class="a3sl" id="a3s"><span>${tw(a)}</span><span class="a3sp" id="a3e"></span></div><div class="row" style="gap:34px">${shuf([w, ...o], k + 4).map(x => `<button class="a3pc" data-w="${x}">${x}</button>`).join('')}</div></div>`,
+ on: ([a, w], box, k, done) => { const e = $('a3e'), src = () => [...box.querySelectorAll('.a3pc')].filter(x => x.style.visibility !== 'hidden'), put = (s, b) => { if (e.classList.contains('ok')) return; if (s.dataset.w !== w) { miss(s); return; } e.textContent = w; e.classList.add('ok'); s.style.visibility = 'hidden'; say(a + ' ' + w, $('a3s')); done(); };
+  dnd(src, () => [$('a3s')], put); src().forEach(s => { s.addEventListener('click', x => { if (x.isTrusted) put(s, e); }); if (s.dataset.w === w) auto(s, () => put(s, e)); }); } }); };
+// поиск слов: слово звучит — найди его в сетке, проведи по буквам (или нажми первую и последнюю)
+M['word search'] = (c) => { vo(c.items.map(r => r[0])); const N = c.grid.length; c.items.forEach(([w, x, y, dx, dy]) => { if ([...w].some((l, j) => c.grid[y + dy * j][x + dx * j] !== l)) throw new Error('сетка: ' + w); });
+ bonus({ t: 'Word search', html: () => `${lab('Word search', 'x')}${ins('ear', 'look', 'drag')}<div style="display:flex;gap:70px;align-items:center;justify-content:center"><div class="a3ws" id="a3ws" style="grid-template-columns:repeat(${N},70px)">${c.grid.map((r, y) => [...r].map((l, x) => `<span data-x="${x}" data-y="${y}">${l}</span>`).join('')).join('')}</div><div class="a3wl">${c.items.map(([w], j) => `<div data-w="${w}" data-step="${2 * j + 2}">${sndBtn(`say('${w}',this)`, 's', `data-step="${2 * j + 1}"`)}<b>${w}</b>${pic(w, 'width:64px;height:56px;aspect-ratio:auto;margin:0')}</div>`).join('')}</div></div>`,
+ after: () => { const G = $('a3ws'), at = (x, y) => G.children[y * N + x]; let st = null, dn = false; G.style.touchAction = 'none';
+  const line = (a, b) => { const x = +a.dataset.x, y = +a.dataset.y, X = +b.dataset.x - x, Y = +b.dataset.y - y, n = Math.max(Math.abs(X), Math.abs(Y)); if (X && Y && Math.abs(X) !== Math.abs(Y)) return [a]; return Array.from({ length: n + 1 }, (_, j) => at(x + Math.sign(X) * j, y + Math.sign(Y) * j)); };
+  const paint = L => [...G.children].forEach(s => s.classList.toggle('sel', L.includes(s)));
+  const win = (w, L) => { const r = $$('.a3wl>div').find(x => x.dataset.w === w); if (r.classList.contains('on')) return; r.classList.add('on', 'stepped'); r.querySelector('.snd').classList.add('stepped'); L.forEach(s => s.classList.add('found')); say(w, r); };
+  const test = L => { const s = L.map(x => x.textContent).join(''), w = c.items.map(r => r[0]).find(w => w === s || w === [...s].reverse().join('')); if (w) win(w, L); else if (L.length > 1) L.forEach(miss); return !!w; };
+  const cell = e => { const t = document.elementFromPoint(e.clientX, e.clientY); return t && t.parentElement === G ? t : null; };
+  G.onpointerdown = e => { const s = cell(e); if (!s) return; e.preventDefault(); dn = true; if (st && st !== s) { const L = line(st, s); st = null; dn = false; paint([]); test(L); return; } st = s; paint([s]); };
+  G.onpointermove = e => { if (!dn || !st) return; const s = cell(e); if (s) paint(line(st, s)); };
+  G.onpointerup = e => { if (!dn) return; dn = false; const s = cell(e); if (!s || !st || s === st) return; const L = line(st, s); st = null; paint([]); test(L); };
+  c.items.forEach(([w, x, y, dx, dy], j) => { const r = $$('.a3wl>div')[j]; auto(r, () => win(w, [...w].map((_, q) => at(x + dx * q, y + dy * q))), 2 * j + 2); }); } }); };
+// пропущенная буква: в дощечке круглое окошко, слово звучит — вложи нужный кругляш
+M['missing letter'] = (c) => { vo(c.items.map(r => r[0])); const pics = allPic(c.items.map(r => r[0])); seq({ t: 'Missing letter', extra: c.extra, ins: ['ear', 'drag'], items: c.items,
+ view: ([w, q, ...o], k) => `<div style="display:grid;gap:34px;place-items:center"><div style="display:flex;gap:34px;align-items:center">${sndBtn(`say('${w}',this)`, '', 'data-step="1"')}<div class="a3bd">${[...w].map((l, j) => j === q ? '<span class="a3ho" id="a3h"></span>' : `<b>${l}</b>`).join('')}</div><div id="a3q" style="width:180px;height:160px;display:grid;place-items:center"></div></div><div class="row" style="gap:30px">${shuf([w[q], ...o], k + 6).map(l => `<button class="a3tk" data-u="${l}">${l}</button>`).join('')}</div></div>`,
+ on: ([w, q], box, k, done) => { const h = $('a3h'), src = () => [...box.querySelectorAll('.a3tk')].filter(x => x.style.visibility !== 'hidden'), put = (s, b) => { if (h.classList.contains('ok')) return; if (s.dataset.u !== w[q]) return false; h.textContent = w[q]; h.classList.add('ok'); s.style.visibility = 'hidden'; say(w, box.querySelector('.a3bd')); $('a3q').innerHTML = pics ? pic(w, 'max-height:160px;max-width:180px') : '✔'; done(); };
+  dnd(src, () => [h], put); auto(h, () => put(src().find(x => x.dataset.u === w[q]), h), 2); } }); };
+// домино: на конце костяшки — звук; подставь костяшку, которая начинается с этого слова
+M['domino'] = (c) => { vo(c.items.map(r => r[0])); const W = c.items.map(r => r[0]), tile = (l, r, x = '') => `<div class="a3dm ${x}"><b>${l}</b><b>${r}</b></div>`; seq({ t: 'Domino', extra: c.extra, ins: ['ear', 'read', 'drag'], items: c.items,
+ view: ([w, ...o], k) => `<div style="display:grid;gap:44px;place-items:center"><div style="display:flex;gap:10px;align-items:center">${tile(k ? W[k - 1] : glyph('s', 70), sndBtn(`say('${w}',this)`, 's', 'data-step="1"'))}<div class="a3dm slot" id="a3z"></div></div><div class="row" style="gap:26px">${shuf([w, ...o], k + 9).map(x => `<div class="a3dm op" data-w="${x}"><b>${x}</b><b>${k < W.length - 1 ? svg('snd') : '🏁'}</b></div>`).join('')}</div></div>`,
+ on: ([w], box, k, done) => { const z = $('a3z'), src = () => [...box.querySelectorAll('.op')].filter(x => x.style.visibility !== 'hidden'), put = (s, b) => { if (z.classList.contains('ok')) return; if (s.dataset.w !== w) return false; z.innerHTML = s.innerHTML; z.classList.remove('slot'); z.classList.add('ok'); s.style.visibility = 'hidden'; say(w, z); done(); }; dnd(src, () => [z], put); auto(z, () => put(src().find(x => x.dataset.w === w), z), 2); } }); };
 
-function hearAns(b, y, a, w) { b.closest('.tile').querySelector('.fb').innerHTML = y === a ? `<span class="good">✔ ${w}</span>` : `<span class="bad">✘ ${w}</span>`; }
-function tfAns(b, y, a) { b.parentElement.querySelectorAll('button').forEach(x => x.classList.add('stepped')); b.parentElement.querySelectorAll('button').forEach(x => x.style.opacity = .35); b.style.opacity = 1; b.textContent = (y === a ? '✔ ' : '✘ ') + b.textContent.replace(/^[✔✘] /, ''); }
-function rfAns(a) { if (rfN >= RF.length || window.rfBusy) return; window.rfBusy = true; if (rfN === RF.length - 1) document.getElementById('rfa').disabled = true; const [w, y] = RF[rfN]; if (a === y) rfOk++; document.getElementById('rff').innerHTML = (a === y ? '<span class="good">✔ ' : '<span class="bad">✘ ') + w + (y ? ' — real' : ' — fake') + '</span>'; rfN++; setTimeout(() => { window.rfBusy = false; if (!document.getElementById('rf')) return; if (rfN < RF.length) document.getElementById('rf').textContent = RF[rfN][0]; else { document.getElementById('rf').textContent = '🏁'; document.getElementById('rfa').disabled = true; document.getElementById('rfa').style.visibility = 'hidden'; document.getElementById('rff').innerHTML = `<span class="good">${rfOk} / ${RF.length}</span>`; } }, 900); }
-function mlAns(b, o, a, w) { const row = b.closest('.tf'); if (o === a) { row.querySelector('.word').textContent = w; say(w); row.querySelectorAll('button').forEach(x => x.disabled = true); b.style.background = 'var(--ok-s)'; } else b.style.background = 'var(--red-s)'; }
-function wsInit() { const G = ['catpo', 'mupen', 'cupso', 'sunig', 'redmt']; const el = document.getElementById('ws'); el.style.gridTemplateColumns = 'repeat(5,52px)'; let first = null, found = new Set();
- el.innerHTML = G.map((r, y) => [...r].map((c, x) => `<button data-x="${x}" data-y="${y}">${c}</button>`).join('')).join('');
- const cell = (x, y) => el.querySelector(`button[data-x="${x}"][data-y="${y}"]`);
- el.querySelectorAll('button').forEach(b => b.onclick = () => { const p = [+b.dataset.x, +b.dataset.y]; if (!first) { first = p; b.classList.add('sel'); return; }
-  cell(...first).classList.remove('sel'); const dx = Math.sign(p[0] - first[0]), dy = Math.sign(p[1] - first[1]), n = Math.max(Math.abs(p[0] - first[0]), Math.abs(p[1] - first[1])); let s = '', cs = [];
-  if (dx && dy && Math.abs(p[0] - first[0]) !== Math.abs(p[1] - first[1])) { first = null; return; }
-  for (let k = 0; k <= n; k++) { const c = cell(first[0] + dx * k, first[1] + dy * k); s += c.textContent; cs.push(c); } first = null;
-  const w = ['cat', 'pen', 'sun', 'red', 'cup'].find(w => w === s || w === [...s].reverse().join(''));
-  if (w && !found.has(w)) { found.add(w); cs.forEach(c => c.classList.add('found')); say(w); document.getElementById('wsl').innerHTML = ['cat', 'sun', 'red', 'cup', 'pen'].map(x => found.has(x) ? `<s style="color:var(--ok)">${x}</s>` : x).join('<br>'); document.getElementById('wsf').innerHTML = `<span class="good">${found.size} / 5</span>`; } }); }
-
-
+C.mission();
+C.trickyOld();
+C.chant('A dog, a pot, a map, a pan —<br>Dig it, Sam! Dig it, Dan!', 'whisper');
+M['stopwatch']({ plus: true, items: ['sat', 'PIN', 'dog', 'MAP', 'top', 'DIG', 'tap', 'PIG', 'man', 'TIN', 'mop', 'SAD'] });
+C.hwCheck();
+C.newCode();
+M['two doors ear']({ plus: true, sounds: ['e', 'u'], items: ['pen', 'sun', 'cup', 'ten', 'run', 'red'] });
+C.writeIt();
+M['blend map']({ items: ['cat', 'KID', 'pen', 'TEN', 'sun', 'CUP', 'red', 'RUN'] });
+M['word chain']({ plus: true, items: ['rat', 'cat', 'mat', 'map', 'man', 'pan', 'pen', 'ten'] });
+M['three cups']({ items: [['cup', 'cap', 'cut'], ['pen', 'pan', 'pin'], ['red', 'rod', 'rid'], ['sun', 'run', 'sum'], ['kid', 'kit', 'did']] });
+C.trickyNew();
+M['read pics']({ items: [['a red cup', ['u3t/cup']], ['a pet rat', ['u3t/rat']], ['“You are a cat!” said Sam', ['u3t/sam_surprised', 'u3t/cat']]] });
+M['dictation gaps']({ keys: [...'aceiknprtu'], items: [['pen', '__n'], ['cup', 'c__'], ['rat', '__t'], ['kit', 'k__']] });
+C.decode();
+C.story();
+M['finish the line']({ plus: true, items: [['Get the red', 'cup', 'cap', 'cut'], ['The cup sits on a', 'mat', 'map', 'man'], ['In the cup — a', 'map', 'mat', 'pan'], ['Sam and Dan', 'run', 'sun', 'red']] });
+C.chant('Run, run, run in the sun!<br>Get a cup, get a nut!', 'roles', 'New chant');
+C.nowICan();
+C.homework();
+C.feedback();
+M['word search']({ grid: ['catik', 'umgre', 'pened', 'okidm', 'sunta'], items: [['cat', 0, 0, 1, 0], ['cup', 0, 0, 0, 1], ['pen', 0, 2, 1, 0], ['red', 3, 1, 0, 1], ['kid', 1, 3, 1, 0], ['sun', 0, 4, 1, 0]] });
+M['missing letter']({ extra: true, items: [['cat', 1, 'u', 'o'], ['sun', 1, 'i', 'a'], ['red', 1, 'o', 'i'], ['pen', 1, 'a', 'i'], ['kid', 0, 'd', 'r']] });
+M['domino']({ extra: true, items: [['cat', 'cut', 'kit'], ['pen', 'pan', 'pin'], ['cup', 'cap', 'pup'], ['rat', 'rug', 'cat'], ['net', 'nut', 'ten']] });
 function fit() {
  const sc = document.getElementById('scr'), f = document.getElementById('fit'); if (!f) return;
  f.style.transform = ''; f.style.marginBottom = ''; f.style.minHeight = '0';
  // 34: содержимое задания (всё, кроме ярлыка и заголовка) растягиваем на свободное место доски, до 1.5 раза.
  // Внутри одного экрана масштаб только уменьшается — чтобы при открытии картинки задание не прыгало.
- const kids = [...f.children].filter(c => !c.matches('.lab,h1,script,style'));
+ const kids = [...f.children].filter(c => !c.matches('.lab,.ins,h1,script,style'));
  const cs = getComputedStyle(sc), avail = sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
  let z = +(f.dataset.z || 1.5);
  const set = k => kids.forEach(c => c.style.zoom = k);
- set(z); while (z > 1 && (f.scrollHeight > avail - 50 || f.scrollWidth > f.clientWidth + 1)) { z = Math.max(1, +(z - .05).toFixed(2)); set(z); }
+ set(z); while (z > 1 && (f.scrollHeight > avail - 16 || f.scrollWidth > f.clientWidth + 1)) { z = Math.max(1, +(z - .05).toFixed(2)); set(z); }
  f.dataset.z = z;
  const h = f.scrollHeight;
  if (h > avail) { const k = Math.max(.55, avail / h); f.style.transform = `scale(${k})`; f.style.marginBottom = `${-(h * (1 - k))}px`; }
@@ -382,10 +603,10 @@ function fit() {
 }
 addEventListener('resize', fit);
 new MutationObserver(() => requestAnimationFrame(fit)).observe(document.getElementById('scr'), { childList: true, subtree: true });
-document.addEventListener('load', e => { if (e.target.tagName === 'IMG') fit(); }, true);
+document.addEventListener('load', e => { if (e.target.tagName === 'IMG') { const f = $('fit'); if (f) delete f.dataset.z; fit(); } }, true);
 const list = () => extra ? X : S.filter(s => mode === 40 || !s.plus);
 function go(n) {
- clearInterval(window._tm); clearInterval(window._bt);
+ clearInterval(window._tm); clearInterval(window._bt); document.querySelectorAll('.flyc').forEach(x => x.remove());
  const L = list(); i = Math.max(0, Math.min(L.length - 1, n)); const s = L[i];
  opened = new Set(OLD); const si = S.indexOf(s); if (extra) NEW.forEach(l => opened.add(l)); else S.forEach((x, k) => { if (x.newl && k < si) opened.add(x.newl); });
  const sc = document.getElementById('scr'); sc.style.animation = 'none'; sc.offsetHeight; sc.style.animation = ''; sc.innerHTML = `<div id="fit">${s.html()}</div>` + (s.t === 'Mission' ? '<div class="stamp top">TOP SECRET</div>' : ''); if (s.after) s.after(); fit();
@@ -423,13 +644,8 @@ document.getElementById('extra').onclick = e => { extra = !extra; e.currentTarge
 document.querySelectorAll('#mode button').forEach(b => { b.classList.toggle('on', +b.dataset.m === mode); b.onclick = () => { const c = list()[i]; mode = +b.dataset.m; try { localStorage.setItem('rc10_mode', mode); } catch (e) {} document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x === b)); go(Math.max(0, list().indexOf(c))); }; });
 document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight') document.getElementById('next').click(); if (e.key === 'ArrowLeft' && i) go(i - 1); });
 go(0);
-// картинки следующих экранов грузим заранее, пока идёт первый экран (30.11.2026: «очень долго подгружаются»)
-setTimeout(() => {
- const L = [...'satpinmdogckeur'].map(l => CIP + l + '.webp')
-  .concat(['scene_cup', 'cat', 'kid', 'egg', 'umbrella', 'red_paint', 'pen', 'ten', 'sun', 'cup', 'run', 'rat', 'kit', 'sam_surprised', 'sam_stand', 'dan_stand', 'sam_wave', 'dan_wave'].map(f => IMG + f + '.webp'))
-  .concat([...'ckeur'].map(l => 'https://api.wowteach.ru/storage/v1/object/public/classroom-media/site/media/reading10/write2/' + l + '.svg'));
- window._pre = L.map(u => { const im = new Image(); im.src = u; return im; });
-}, 300);
+setTimeout(() => { const L = [...new Set([...OLD, ...NEW].map(l => CIP + l + '.webp').concat([D.sceneMsg, ...(D.parts || []).map(p => p[0]), ...Object.values(PIC), ...(D.preload || [])].map(f => MED + f + '.webp')).concat(NEW.map(l => MED + 'write2/' + l + '.svg')))];
+ window._pre = L.map(u => { const im = new Image(); im.src = u; return im; }); }, 300);
 </script>
 </body>
 </html>
